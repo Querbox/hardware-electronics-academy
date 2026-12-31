@@ -1,9 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Battery, Cable, Cpu, Lightbulb, Plus, RotateCw, Trash2, Zap, Radio, ToggleLeft, Gauge, CircuitBoard } from 'lucide-react'
 
 type Kind = 'battery' | 'led' | 'resistor' | 'capacitor' | 'switch' | 'xiao' | 'sensor'
+type Side = 'left' | 'right'
 type Part = { id: number; kind: Kind; x: number; y: number; rotation: number; value: string }
-type Wire = { id: number; from: number; to: number }
+type PinRef = { partId: number; side: Side }
+type Wire = { id: number; from: PinRef; to: PinRef }
+type DragState = { id: number; offsetX: number; offsetY: number }
+
+const BOARD_WIDTH = 850
+const BOARD_HEIGHT = 460
 
 const catalog: { kind: Kind; name: string; detail: string; value: string; icon: typeof Battery }[] = [
   { kind: 'battery', name: 'Batterie', detail: 'Spannungsquelle', value: '5 V', icon: Battery },
@@ -15,7 +22,23 @@ const catalog: { kind: Kind; name: string; detail: string; value: string; icon: 
   { kind: 'sensor', name: 'Sensor', detail: 'Sensoreingang', value: 'Analog', icon: Radio },
 ]
 
-const labels: Record<Kind, string> = { battery: 'BAT', led: 'LED', resistor: '330 Ω', capacitor: '100 µF', switch: 'SW', xiao: 'XIAO', sensor: 'SENSOR' }
+function pinKey(pin: PinRef) {
+  return `${pin.partId}:${pin.side}`
+}
+
+function pinPosition(part: Part, side: Side) {
+  const localX = side === 'left' ? 7 : 77
+  const localY = 67
+  const centerX = 42
+  const centerY = 34
+  const radians = part.rotation * Math.PI / 180
+  const dx = localX - centerX
+  const dy = localY - centerY
+  return {
+    x: part.x + centerX + dx * Math.cos(radians) - dy * Math.sin(radians),
+    y: part.y + centerY + dx * Math.sin(radians) + dy * Math.cos(radians),
+  }
+}
 
 export default function Sandbox() {
   const [parts, setParts] = useState<Part[]>([
@@ -25,70 +48,182 @@ export default function Sandbox() {
   ])
   const [wires, setWires] = useState<Wire[]>([])
   const [selected, setSelected] = useState<number | null>(null)
-  const [wireStart, setWireStart] = useState<number | null>(null)
+  const [wireStart, setWireStart] = useState<PinRef | null>(null)
   const [nextId, setNextId] = useState(4)
   const [tool, setTool] = useState<'select' | 'wire'>('select')
-  const [drag, setDrag] = useState<{ id: number; dx: number; dy: number } | null>(null)
+  const [drag, setDrag] = useState<DragState | null>(null)
 
   const selectedPart = parts.find(part => part.id === selected)
-  const placed = useMemo(() => parts.length, [parts])
+
   function addPart(kind: Kind) {
-    const item = catalog.find(entry => entry.kind === kind)!
-    setParts(previous => [...previous, { id: nextId, kind, x: 75 + ((nextId - 1) % 4) * 145, y: 85 + (Math.floor((nextId - 1) / 4) % 3) * 115, rotation: 0, value: item.value }])
-    setSelected(nextId); setNextId(value => value + 1)
+    const item = catalog.find(entry => entry.kind === kind)
+    if (!item) return
+    const id = nextId
+    setParts(previous => [...previous, {
+      id,
+      kind,
+      x: 45 + ((id - 1) % 4) * 145,
+      y: 55 + (Math.floor((id - 1) / 4) % 3) * 112,
+      rotation: 0,
+      value: item.value,
+    }])
+    setSelected(id)
+    setNextId(value => value + 1)
   }
+
   function movePart(id: number, x: number, y: number) {
-    setParts(previous => previous.map(part => part.id === id ? { ...part, x: Math.max(35, Math.min(780, x)), y: Math.max(45, Math.min(390, y)) } : part))
+    setParts(previous => previous.map(part => part.id === id
+      ? { ...part, x: Math.max(8, Math.min(BOARD_WIDTH - 92, x)), y: Math.max(8, Math.min(BOARD_HEIGHT - 82, y)) }
+      : part))
   }
-  function pointerDown(event: React.PointerEvent<HTMLButtonElement>, part: Part) {
-    if (tool === 'wire') return
-    const rect = event.currentTarget.closest('.sandbox-board')!.getBoundingClientRect()
+
+  function pointerDown(event: ReactPointerEvent<HTMLButtonElement>, part: Part) {
+    if (tool !== 'select') return
+    const board = event.currentTarget.closest('.sandbox-board') as HTMLDivElement | null
+    if (!board) return
+    const rect = board.getBoundingClientRect()
+    const scaleX = BOARD_WIDTH / rect.width
+    const scaleY = BOARD_HEIGHT / rect.height
     setSelected(part.id)
-    setDrag({ id: part.id, dx: event.clientX - rect.left - part.x, dy: event.clientY - rect.top - part.y })
-    event.currentTarget.setPointerCapture(event.pointerId)
+    setDrag({
+      id: part.id,
+      offsetX: (event.clientX - rect.left) * scaleX - part.x,
+      offsetY: (event.clientY - rect.top) * scaleY - part.y,
+    })
+    board.setPointerCapture(event.pointerId)
+    event.preventDefault()
   }
-  function pointerMove(event: React.PointerEvent<HTMLDivElement>) {
+
+  function pointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (!drag) return
     const rect = event.currentTarget.getBoundingClientRect()
-    movePart(drag.id, event.clientX - rect.left - drag.dx, event.clientY - rect.top - drag.dy)
+    const scaleX = BOARD_WIDTH / rect.width
+    const scaleY = BOARD_HEIGHT / rect.height
+    movePart(
+      drag.id,
+      (event.clientX - rect.left) * scaleX - drag.offsetX,
+      (event.clientY - rect.top) * scaleY - drag.offsetY,
+    )
   }
-  function pinClick(id: number) {
-    if (wireStart === null) setWireStart(id)
-    else if (wireStart !== id) {
-      setWires(previous => [...previous, { id: Date.now(), from: wireStart, to: id }])
+
+  function connectPin(pin: PinRef) {
+    if (!wireStart) {
+      setWireStart(pin)
+      return
+    }
+    if (pinKey(wireStart) === pinKey(pin)) {
       setWireStart(null)
-    } else setWireStart(null)
+      return
+    }
+    const duplicate = wires.some(wire =>
+      (pinKey(wire.from) === pinKey(wireStart) && pinKey(wire.to) === pinKey(pin)) ||
+      (pinKey(wire.to) === pinKey(wireStart) && pinKey(wire.from) === pinKey(pin)),
+    )
+    if (!duplicate) setWires(previous => [...previous, { id: Date.now(), from: wireStart, to: pin }])
+    setWireStart(null)
   }
+
   function deleteSelected() {
     if (selected === null) return
     setParts(previous => previous.filter(part => part.id !== selected))
-    setWires(previous => previous.filter(wire => wire.from !== selected && wire.to !== selected))
+    setWires(previous => previous.filter(wire => wire.from.partId !== selected && wire.to.partId !== selected))
+    if (wireStart?.partId === selected) setWireStart(null)
     setSelected(null)
   }
 
+  function clearBoard() {
+    setParts([])
+    setWires([])
+    setSelected(null)
+    setWireStart(null)
+    setDrag(null)
+  }
+
   return <section className="sandbox">
-    <div className="sandbox-topline"><div><div className="eyebrow">FREIE ELEKTRONIK-WERKSTATT</div><h2>Deine Sandbox</h2><p>Platziere Bauteile frei auf der Arbeitsfläche und verbinde ihre Anschlüsse.</p></div><div className="sandbox-actions"><button type="button" className={tool === 'select' ? 'active' : ''} onClick={() => { setTool('select'); setWireStart(null) }}> <CircuitBoard size={15}/> Auswählen</button><button type="button" className={tool === 'wire' ? 'active' : ''} onClick={() => { setTool('wire'); setWireStart(null) }}><Cable size={15}/> Kabel ziehen</button><button type="button" onClick={() => { setParts([]); setWires([]); setSelected(null); setWireStart(null) }}><Trash2 size={15}/> Leeren</button></div></div>
+    <div className="sandbox-topline">
+      <div><div className="eyebrow">FREIE ELEKTRONIK-WERKSTATT</div><h2>Deine Sandbox</h2><p>Platziere Bauteile frei auf der Arbeitsfläche und verbinde konkrete Anschlüsse.</p></div>
+      <div className="sandbox-actions">
+        <button type="button" className={tool === 'select' ? 'active' : ''} onClick={() => { setTool('select'); setWireStart(null) }}><CircuitBoard size={15}/> Auswählen</button>
+        <button type="button" className={tool === 'wire' ? 'active' : ''} onClick={() => { setTool('wire'); setWireStart(null) }}><Cable size={15}/> Kabel ziehen</button>
+        <button type="button" onClick={clearBoard}><Trash2 size={15}/> Leeren</button>
+      </div>
+    </div>
+
     <div className="sandbox-layout">
-      <aside className="sandbox-library"><div className="sandbox-section-label">BAUTEILBIBLIOTHEK</div>{catalog.map(item => { const Icon = item.icon; return <button type="button" className="sandbox-library-item" key={item.kind} onClick={() => addPart(item.kind)}><span><Icon size={17}/></span><span><b>{item.name}</b><small>{item.detail}</small></span><Plus size={14}/></button> })}<p>Weitere Bauteile und Modelle werden schrittweise ergänzt.</p></aside>
+      <aside className="sandbox-library">
+        <div className="sandbox-section-label">BAUTEILBIBLIOTHEK</div>
+        {catalog.map(item => {
+          const Icon = item.icon
+          return <button type="button" className="sandbox-library-item" key={item.kind} onClick={() => addPart(item.kind)}>
+            <span><Icon size={17}/></span><span><b>{item.name}</b><small>{item.detail}</small></span><Plus size={14}/>
+          </button>
+        })}
+        <p>Weitere Bauteile und Modelle werden schrittweise ergänzt.</p>
+      </aside>
+
       <div className="sandbox-workarea">
-        <div className="sandbox-canvas-toolbar"><span>ARBEITSFLÄCHE · {placed} BAUTEILE · {wires.length} KABEL</span><span>{tool === 'wire' ? (wireStart === null ? 'Ersten Anschluss auswählen' : 'Zweiten Anschluss auswählen') : 'Bauteile ziehen und ablegen'}</span></div>
-        <div className="sandbox-board" onPointerMove={pointerMove} onPointerUp={() => setDrag(null)} onPointerLeave={() => setDrag(null)}>
+        <div className="sandbox-canvas-toolbar">
+          <span>ARBEITSFLÄCHE · {parts.length} BAUTEILE · {wires.length} KABEL</span>
+          <span>{tool === 'wire' ? (wireStart ? 'Jetzt den zweiten Anschluss wählen' : 'Ersten Anschluss auswählen') : 'Bauteile ziehen und ablegen'}</span>
+        </div>
+        <div
+          className="sandbox-board"
+          onPointerMove={pointerMove}
+          onPointerUp={() => setDrag(null)}
+          onPointerCancel={() => setDrag(null)}
+        >
           <div className="sandbox-grid"/>
-          <svg className="sandbox-wires" viewBox="0 0 850 460" preserveAspectRatio="none" aria-label="Verbindungen">
-            {wires.map(wire => { const a = parts.find(part => part.id === wire.from); const b = parts.find(part => part.id === wire.to); return a && b ? <path key={wire.id} d={`M ${a.x + 42} ${a.y + 32} C ${a.x + 90} ${a.y + 32}, ${b.x - 20} ${b.y + 32}, ${b.x + 42} ${b.y + 32}`} fill="none" stroke="#dc6868" strokeWidth="4" strokeLinecap="round"/> : null })}
+          <svg className="sandbox-wires" viewBox={`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`} preserveAspectRatio="none" aria-label="Kabelverbindungen">
+            {wires.map(wire => {
+              const fromPart = parts.find(part => part.id === wire.from.partId)
+              const toPart = parts.find(part => part.id === wire.to.partId)
+              if (!fromPart || !toPart) return null
+              const from = pinPosition(fromPart, wire.from.side)
+              const to = pinPosition(toPart, wire.to.side)
+              const curve = Math.max(35, Math.abs(to.x - from.x) * 0.35)
+              return <g key={wire.id}>
+                <path d={`M ${from.x} ${from.y} C ${from.x + (to.x >= from.x ? curve : -curve)} ${from.y}, ${to.x - (to.x >= from.x ? curve : -curve)} ${to.y}, ${to.x} ${to.y}`} fill="none" stroke="#dc6868" strokeWidth="4" strokeLinecap="round"/>
+                <circle cx={from.x} cy={from.y} r="4" fill="#b84f4f"/><circle cx={to.x} cy={to.y} r="4" fill="#b84f4f"/>
+              </g>
+            })}
+            {wireStart && parts.find(part => part.id === wireStart.partId) && (() => {
+              const part = parts.find(item => item.id === wireStart.partId)!
+              const point = pinPosition(part, wireStart.side)
+              return <circle cx={point.x} cy={point.y} r="7" fill="#e3a84e"/>
+            })()}
           </svg>
+
           {parts.map(part => <div key={part.id} className={selected === part.id ? 'sandbox-part selected' : 'sandbox-part'} style={{ left: part.x, top: part.y, transform: `rotate(${part.rotation}deg)` }}>
-            <button type="button" className={`sandbox-part-body ${part.kind}`} onPointerDown={event => pointerDown(event, part)} onClick={() => { if (tool === 'wire') pinClick(part.id); else setSelected(part.id) }} aria-label={`${labels[part.kind]} auswählen`}>
+            <button type="button" className={`sandbox-part-body ${part.kind}`} onPointerDown={event => pointerDown(event, part)} onClick={() => setSelected(part.id)} aria-label={`${catalog.find(item => item.kind === part.kind)?.name ?? 'Bauteil'} auswählen`}>
               {part.kind === 'battery' ? <Battery size={25}/> : part.kind === 'led' ? <Lightbulb size={25}/> : part.kind === 'xiao' ? <Cpu size={25}/> : part.kind === 'sensor' ? <Radio size={25}/> : part.kind === 'switch' ? <ToggleLeft size={25}/> : part.kind === 'capacitor' ? <Gauge size={25}/> : <Zap size={25}/>}
-              <b>{labels[part.kind]}</b>
+              <b>{part.value}</b>
             </button>
-            <div className="sandbox-pins"><button type="button" aria-label={`Anschluss links von ${labels[part.kind]}`} className={wireStart === part.id ? 'pin active' : 'pin'} onClick={() => pinClick(part.id)}/><button type="button" aria-label={`Anschluss rechts von ${labels[part.kind]}`} className="pin" onClick={() => pinClick(part.id)}/></div>
+            <div className="sandbox-pins">
+              {(['left', 'right'] as Side[]).map(side => <button
+                key={side}
+                type="button"
+                aria-label={`Anschluss ${side === 'left' ? 'links' : 'rechts'} von ${part.value}`}
+                className={wireStart && pinKey(wireStart) === pinKey({ partId: part.id, side }) ? 'pin active' : 'pin'}
+                onPointerDown={event => event.stopPropagation()}
+                onClick={event => { event.stopPropagation(); if (tool === 'wire') connectPin({ partId: part.id, side }); else setSelected(part.id) }}
+              />)}
+            </div>
           </div>)}
+
           {parts.length === 0 && <div className="sandbox-empty"><CircuitBoard size={35}/><b>Deine Werkbank ist leer</b><span>Wähle links ein Bauteil aus, um loszulegen.</span></div>}
         </div>
-        <div className="sandbox-footnote">Hinweis: Dies ist zunächst ein interaktiver Schaltungseditor. Eine elektrische Simulation mit berechneten Netzen und Messwerten folgt als eigener Entwicklungsschritt.</div>
+        <div className="sandbox-footnote">Die Kabel verbinden jetzt einzelne Anschlusspunkte. Die elektrische Netzberechnung und Simulation wird als nächster Schritt ergänzt.</div>
       </div>
-      <aside className="sandbox-inspector"><div className="sandbox-section-label">EIGENSCHAFTEN</div>{selectedPart ? <><div className="sandbox-inspector-name"><b>{catalog.find(item => item.kind === selectedPart.kind)?.name}</b><small>Bauteil #{selectedPart.id}</small></div><label>Bezeichnung / Wert<input value={selectedPart.value} onChange={event => setParts(previous => previous.map(part => part.id === selectedPart.id ? { ...part, value: event.target.value } : part))}/></label><button type="button" onClick={() => setParts(previous => previous.map(part => part.id === selectedPart.id ? { ...part, rotation: part.rotation + 90 } : part))}><RotateCw size={15}/> 90° drehen</button><button type="button" className="danger" onClick={deleteSelected}><Trash2 size={15}/> Bauteil entfernen</button></> : <p>Wähle ein Bauteil auf der Werkbank aus, um seine Eigenschaften zu bearbeiten.</p>}</aside>
+
+      <aside className="sandbox-inspector">
+        <div className="sandbox-section-label">EIGENSCHAFTEN</div>
+        {selectedPart ? <>
+          <div className="sandbox-inspector-name"><b>{catalog.find(item => item.kind === selectedPart.kind)?.name}</b><small>Bauteil #{selectedPart.id}</small></div>
+          <label>Bezeichnung / Wert<input value={selectedPart.value} onChange={event => setParts(previous => previous.map(part => part.id === selectedPart.id ? { ...part, value: event.target.value } : part))}/></label>
+          <button type="button" onClick={() => setParts(previous => previous.map(part => part.id === selectedPart.id ? { ...part, rotation: (part.rotation + 90) % 360 } : part))}><RotateCw size={15}/> 90° drehen</button>
+          <button type="button" className="danger" onClick={deleteSelected}><Trash2 size={15}/> Bauteil entfernen</button>
+        </> : <p>Wähle ein Bauteil auf der Werkbank aus, um seine Eigenschaften zu bearbeiten.</p>}
+      </aside>
     </div>
   </section>
 }
