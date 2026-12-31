@@ -8,6 +8,7 @@ type Part = { id: number; kind: Kind; x: number; y: number; rotation: number; va
 type PinRef = { partId: number; side: Side }
 type Wire = { id: number; from: PinRef; to: PinRef }
 type DragState = { id: number; offsetX: number; offsetY: number }
+type PanState = { startX: number; startY: number; originX: number; originY: number }
 
 const BOARD_WIDTH = 850
 const BOARD_HEIGHT = 460
@@ -56,6 +57,9 @@ export default function Sandbox() {
   const [nextWireId, setNextWireId] = useState(1)
   const [drag, setDrag] = useState<DragState | null>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [panDrag, setPanDrag] = useState<PanState | null>(null)
 
   useEffect(() => {
     if (!isFullscreen) return
@@ -97,13 +101,13 @@ export default function Sandbox() {
     const board = event.currentTarget.closest('.sandbox-board') as HTMLDivElement | null
     if (!board) return
     const rect = board.getBoundingClientRect()
-    const scaleX = BOARD_WIDTH / rect.width
-    const scaleY = BOARD_HEIGHT / rect.height
+    const scaleX = 1 / zoom
+    const scaleY = 1 / zoom
     setSelected(part.id)
     setDrag({
       id: part.id,
-      offsetX: (event.clientX - rect.left) * scaleX - part.x,
-      offsetY: (event.clientY - rect.top) * scaleY - part.y,
+      offsetX: (event.clientX - rect.left - pan.x) * scaleX - part.x,
+      offsetY: (event.clientY - rect.top - pan.y) * scaleY - part.y,
     })
     board.setPointerCapture(event.pointerId)
     event.preventDefault()
@@ -112,13 +116,23 @@ export default function Sandbox() {
   function pointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (!drag) return
     const rect = event.currentTarget.getBoundingClientRect()
-    const scaleX = BOARD_WIDTH / rect.width
-    const scaleY = BOARD_HEIGHT / rect.height
     movePart(
       drag.id,
-      (event.clientX - rect.left) * scaleX - drag.offsetX,
-      (event.clientY - rect.top) * scaleY - drag.offsetY,
+      (event.clientX - rect.left - pan.x) / zoom - drag.offsetX,
+      (event.clientY - rect.top - pan.y) / zoom - drag.offsetY,
     )
+  }
+
+  function startPan(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget && !(event.target as HTMLElement).classList.contains('sandbox-grid')) return
+    if (event.button !== 0) return
+    setPanDrag({ startX: event.clientX, startY: event.clientY, originX: pan.x, originY: pan.y })
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function movePan(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!panDrag) return
+    setPan({ x: panDrag.originX + event.clientX - panDrag.startX, y: panDrag.originY + event.clientY - panDrag.startY })
   }
 
   function connectPin(pin: PinRef) {
@@ -170,6 +184,9 @@ export default function Sandbox() {
         <button type="button" className={tool === 'delete-wire' ? 'active' : ''} onClick={() => { setTool('delete-wire'); setWireStart(null) }}><Trash2 size={15}/> Kabel löschen</button>
         <button type="button" className={snapToGrid ? 'active' : ''} aria-pressed={snapToGrid} onClick={() => setSnapToGrid(value => !value)}>Raster {snapToGrid ? 'an' : 'aus'}</button>
         <button type="button" onClick={clearBoard}><Trash2 size={15}/> Leeren</button>
+        <button type="button" onClick={() => setZoom(value => Math.max(0.5, Math.round((value - 0.1) * 10) / 10))} title="Herauszoomen">−</button>
+        <button type="button" onClick={() => setZoom(value => Math.min(2, Math.round((value + 0.1) * 10) / 10))} title="Hereinzoomen">+</button>
+        <button type="button" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }) }} title="Ansicht zurücksetzen">{Math.round(zoom * 100)}% · Reset</button>
         <button type="button" className="sandbox-expand-button" onClick={() => setIsFullscreen(value => !value)} aria-label={isFullscreen ? "Vollbildansicht schließen" : "Sandbox vergrößern"} title={isFullscreen ? "Vollbild schließen (Esc)" : "Arbeitsfläche vergrößern"}>{isFullscreen ? <Minimize2 size={15}/> : <Maximize2 size={15}/>} {isFullscreen ? "Verkleinern" : "Vollbild"}</button>
       </div>
     </div>
@@ -193,10 +210,13 @@ export default function Sandbox() {
         </div>
         <div
           className="sandbox-board"
-          onPointerMove={pointerMove}
-          onPointerUp={() => setDrag(null)}
-          onPointerCancel={() => setDrag(null)}
+          onPointerDown={startPan}
+          onPointerMove={event => { pointerMove(event); movePan(event) }}
+          onPointerUp={() => { setDrag(null); setPanDrag(null) }}
+          onPointerCancel={() => { setDrag(null); setPanDrag(null) }}
+          onWheel={event => { if (event.ctrlKey || event.metaKey) { event.preventDefault(); setZoom(value => Math.max(0.5, Math.min(2, value + (event.deltaY < 0 ? 0.1 : -0.1)))) } }}
         >
+          <div className="sandbox-stage" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
           <div className="sandbox-grid"/>
           <svg className="sandbox-wires" viewBox={`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`} preserveAspectRatio="none" aria-label="Kabelverbindungen">
             {wires.map(wire => {
@@ -236,8 +256,9 @@ export default function Sandbox() {
           </div>)}
 
           {parts.length === 0 && <div className="sandbox-empty"><CircuitBoard size={35}/><b>Deine Werkbank ist leer</b><span>Wähle links ein Bauteil aus, um loszulegen.</span></div>}
+          </div>
         </div>
-        <div className="sandbox-footnote">Rasterausrichtung, einzelne Kabel-Löschung und Anschlussverbindungen sind verfügbar. Die elektrische Netzberechnung und Simulation ist noch nicht implementiert.</div>
+        <div className="sandbox-footnote">Zoom, Arbeitsflächen-Verschieben, Rasterausrichtung, einzelne Kabel-Löschung und Anschlussverbindungen sind verfügbar. Die elektrische Netzberechnung und Simulation ist noch nicht implementiert.</div>
       </div>
 
       <aside className="sandbox-inspector">
