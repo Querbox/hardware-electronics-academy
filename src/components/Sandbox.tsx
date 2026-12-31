@@ -113,8 +113,6 @@ export default function Sandbox() {
     const board = event.currentTarget.closest('.sandbox-board') as HTMLDivElement | null
     if (!board) return
     const rect = board.getBoundingClientRect()
-    const scaleX = 1 / zoom
-    const scaleY = 1 / zoom
     setSelected(part.id)
     setDrag({
       id: part.id,
