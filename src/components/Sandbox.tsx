@@ -54,6 +54,7 @@ export default function Sandbox() {
   const [wires, setWires] = useState<Wire[]>([])
   const [selected, setSelected] = useState<number | null>(null)
   const [wireStart, setWireStart] = useState<PinRef | null>(null)
+  const [selectedHole, setSelectedHole] = useState<string | null>(null)
   const [nextId, setNextId] = useState(4)
   const [tool, setTool] = useState<'select' | 'wire' | 'delete-wire'>('select')
   const [snapToGrid, setSnapToGrid] = useState(true)
@@ -148,6 +149,17 @@ export default function Sandbox() {
     setPan({ x: panDrag.originX + event.clientX - panDrag.startX, y: panDrag.originY + event.clientY - panDrag.startY })
   }
 
+  function selectBreadboardHole(row: string, column: number) {
+    setSelectedHole(`${row}${column}`)
+  }
+
+  function holeIsSelected(row: string, column: number) {
+    if (!selectedHole) return false
+    const selectedRow = selectedHole[0]
+    const selectedColumn = Number(selectedHole.slice(1))
+    return selectedColumn === column && ((selectedRow <= 'E' && row <= 'E') || (selectedRow >= 'F' && row >= 'F'))
+  }
+
   function connectPin(pin: PinRef) {
     if (!wireStart) {
       setWireStart(pin)
@@ -233,15 +245,15 @@ export default function Sandbox() {
           <div className="sandbox-stage" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${boardScale.x * zoom}, ${boardScale.y * zoom})` }}>
           <div className="sandbox-grid"/>
           <div className="sandbox-breadboard" aria-label="Darstellung eines Steckboards mit Stromschienen und Kontaktfeldern">
-            <div className="breadboard-rail"><span>+</span>{breadboardColumns.map(column => <i key={column}/>)}</div>
-            <div className="breadboard-rail negative"><span>−</span>{breadboardColumns.map(column => <i key={column}/>)}</div>
+            <div className="breadboard-rail"><span>+</span>{breadboardColumns.map(column => <button type="button" key={column} className={selectedHole === `+${column}` ? "selected" : ""} aria-label={`Plus-Schiene Kontakt ${column}`} title={`Plus-Schiene ${column}`} onClick={() => setSelectedHole(`+${column}`)}/>)}</div>
+            <div className="breadboard-rail negative"><span>−</span>{breadboardColumns.map(column => <button type="button" key={column} className={selectedHole === `-${column}` ? "selected" : ""} aria-label={`Minus-Schiene Kontakt ${column}`} title={`Minus-Schiene ${column}`} onClick={() => setSelectedHole(`-${column}`)}/>)}</div>
             <div className="breadboard-terminal-area">
-              <div className="breadboard-hole-bank">{breadboardRows.slice(0, 5).map(row => <div className="breadboard-hole-row" key={row}><b>{row}</b>{breadboardColumns.map(column => <i key={column} title={`${row}${column}`}/>)}</div>)}</div>
+              <div className="breadboard-hole-bank">{breadboardRows.slice(0, 5).map(row => <div className="breadboard-hole-row" key={row}><b>{row}</b>{breadboardColumns.map(column => <button type="button" key={column} className={holeIsSelected(row, column) ? "selected" : ""} aria-label={`Breadboard Kontakt ${row}${column}`} title={`${row}${column} · verbunden mit ${row <= "E" ? "A–E" : "F–J"}${column}`} onClick={() => selectBreadboardHole(row, column)}/>)}</div>)}</div>
               <div className="breadboard-center-gap"><span>IC-MITTELSTEG</span></div>
               <div className="breadboard-hole-bank">{breadboardRows.slice(5).map(row => <div className="breadboard-hole-row" key={row}><b>{row}</b>{breadboardColumns.map(column => <i key={column} title={`${row}${column}`}/>)}</div>)}</div>
             </div>
-            <div className="breadboard-rail"><span>+</span>{breadboardColumns.map(column => <i key={column}/>)}</div>
-            <div className="breadboard-rail negative"><span>−</span>{breadboardColumns.map(column => <i key={column}/>)}</div>
+            <div className="breadboard-rail"><span>+</span>{breadboardColumns.map(column => <button type="button" key={column} className={selectedHole === `+${column}` ? "selected" : ""} aria-label={`Plus-Schiene Kontakt ${column}`} title={`Plus-Schiene ${column}`} onClick={() => setSelectedHole(`+${column}`)}/>)}</div>
+            <div className="breadboard-rail negative"><span>−</span>{breadboardColumns.map(column => <button type="button" key={column} className={selectedHole === `-${column}` ? "selected" : ""} aria-label={`Minus-Schiene Kontakt ${column}`} title={`Minus-Schiene ${column}`} onClick={() => setSelectedHole(`-${column}`)}/>)}</div>
           </div>
           <svg className="sandbox-wires" viewBox={`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`} preserveAspectRatio="none" aria-label="Kabelverbindungen">
             {wires.map(wire => {
@@ -283,7 +295,7 @@ export default function Sandbox() {
           {parts.length === 0 && <div className="sandbox-empty"><CircuitBoard size={35}/><b>Deine Werkbank ist leer</b><span>Wähle links ein Bauteil aus, um loszulegen.</span></div>}
           </div>
         </div>
-        <div className="sandbox-footnote">Zoom, Arbeitsflächen-Verschieben, Rasterausrichtung, einzelne Kabel-Löschung und Anschlussverbindungen sind verfügbar. Das Steckboard zeigt die typische Kontaktstruktur; Bauteile werden noch frei platziert und sind noch nicht elektrisch mit den Stecklöchern verbunden. Netzberechnung und Simulation folgen später.</div>
+        <div className="sandbox-footnote">{selectedHole ? `Ausgewählter Kontakt: ${selectedHole}. ${selectedHole.startsWith("+") || selectedHole.startsWith("-") ? "Die markierte Stromschiene ist als gemeinsamer Kontakt modelliert." : `Alle fünf Löcher ${selectedHole[0] <= "E" ? "A–E" : "F–J"} in Spalte ${selectedHole.slice(1)} sind intern verbunden.`}` : "Klicke ein Breadboard-Loch an, um die intern verbundenen Kontakte hervorzuheben."} Bauteile werden noch frei platziert und sind noch nicht elektrisch mit den Stecklöchern verbunden; Netzberechnung und Simulation folgen später.</div>
       </div>
 
       <aside className="sandbox-inspector">
