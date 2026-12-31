@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Battery, Cable, Cpu, Lightbulb, Plus, RotateCw, Trash2, Zap, Radio, ToggleLeft, Gauge, CircuitBoard, Maximize2, Minimize2 } from 'lucide-react'
 
@@ -60,6 +60,18 @@ export default function Sandbox() {
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [panDrag, setPanDrag] = useState<PanState | null>(null)
+  const boardRef = useRef<HTMLDivElement>(null)
+  const [boardScale, setBoardScale] = useState({ x: 1, y: 1 })
+
+  useEffect(() => {
+    const board = boardRef.current
+    if (!board) return
+    const updateScale = () => setBoardScale({ x: board.clientWidth / BOARD_WIDTH, y: board.clientHeight / BOARD_HEIGHT })
+    updateScale()
+    const observer = new ResizeObserver(updateScale)
+    observer.observe(board)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!isFullscreen) return
@@ -106,8 +118,8 @@ export default function Sandbox() {
     setSelected(part.id)
     setDrag({
       id: part.id,
-      offsetX: (event.clientX - rect.left - pan.x) * scaleX - part.x,
-      offsetY: (event.clientY - rect.top - pan.y) * scaleY - part.y,
+      offsetX: (event.clientX - rect.left - pan.x) / (boardScale.x * zoom) - part.x,
+      offsetY: (event.clientY - rect.top - pan.y) / (boardScale.y * zoom) - part.y,
     })
     board.setPointerCapture(event.pointerId)
     event.preventDefault()
@@ -118,8 +130,8 @@ export default function Sandbox() {
     const rect = event.currentTarget.getBoundingClientRect()
     movePart(
       drag.id,
-      (event.clientX - rect.left - pan.x) / zoom - drag.offsetX,
-      (event.clientY - rect.top - pan.y) / zoom - drag.offsetY,
+      (event.clientX - rect.left - pan.x) / (boardScale.x * zoom) - drag.offsetX,
+      (event.clientY - rect.top - pan.y) / (boardScale.y * zoom) - drag.offsetY,
     )
   }
 
@@ -209,6 +221,7 @@ export default function Sandbox() {
           <span>{tool === 'wire' ? (wireStart ? 'Jetzt den zweiten Anschluss wählen' : 'Ersten Anschluss auswählen') : tool === 'delete-wire' ? 'Kabel anklicken, um es zu löschen' : `Bauteile ziehen · Raster ${snapToGrid ? '18 px' : 'frei'}`}</span>
         </div>
         <div
+          ref={boardRef}
           className="sandbox-board"
           onPointerDown={startPan}
           onPointerMove={event => { pointerMove(event); movePan(event) }}
@@ -216,7 +229,7 @@ export default function Sandbox() {
           onPointerCancel={() => { setDrag(null); setPanDrag(null) }}
           onWheel={event => { if (event.ctrlKey || event.metaKey) { event.preventDefault(); setZoom(value => Math.max(0.5, Math.min(2, value + (event.deltaY < 0 ? 0.1 : -0.1)))) } }}
         >
-          <div className="sandbox-stage" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
+          <div className="sandbox-stage" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${boardScale.x * zoom}, ${boardScale.y * zoom})` }}>
           <div className="sandbox-grid"/>
           <svg className="sandbox-wires" viewBox={`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`} preserveAspectRatio="none" aria-label="Kabelverbindungen">
             {wires.map(wire => {
