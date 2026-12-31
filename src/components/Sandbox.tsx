@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { Battery, Cable, Cpu, Lightbulb, Plus, RotateCw, Trash2, Zap, Radio, ToggleLeft, Gauge, CircuitBoard } from 'lucide-react'
+import { Battery, Cable, Cpu, Lightbulb, Plus, RotateCw, Trash2, Zap, Radio, ToggleLeft, Gauge, CircuitBoard, Maximize2, Minimize2 } from 'lucide-react'
 
 type Kind = 'battery' | 'led' | 'resistor' | 'capacitor' | 'switch' | 'xiao' | 'sensor'
 type Side = 'left' | 'right'
@@ -55,6 +55,16 @@ export default function Sandbox() {
   const [snapToGrid, setSnapToGrid] = useState(true)
   const [nextWireId, setNextWireId] = useState(1)
   const [drag, setDrag] = useState<DragState | null>(null)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+
+  useEffect(() => {
+    if (!isFullscreen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsFullscreen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isFullscreen])
 
   const selectedPart = parts.find(part => part.id === selected)
 
@@ -151,7 +161,7 @@ export default function Sandbox() {
     setWires(previous => previous.filter(wire => wire.id !== id))
   }
 
-  return <section className="sandbox">
+  return <section className={isFullscreen ? "sandbox sandbox-fullscreen" : "sandbox"}>
     <div className="sandbox-topline">
       <div><div className="eyebrow">FREIE ELEKTRONIK-WERKSTATT</div><h2>Deine Sandbox</h2><p>Platziere Bauteile frei auf der Arbeitsfläche und verbinde konkrete Anschlüsse.</p></div>
       <div className="sandbox-actions">
@@ -160,6 +170,7 @@ export default function Sandbox() {
         <button type="button" className={tool === 'delete-wire' ? 'active' : ''} onClick={() => { setTool('delete-wire'); setWireStart(null) }}><Trash2 size={15}/> Kabel löschen</button>
         <button type="button" className={snapToGrid ? 'active' : ''} aria-pressed={snapToGrid} onClick={() => setSnapToGrid(value => !value)}>Raster {snapToGrid ? 'an' : 'aus'}</button>
         <button type="button" onClick={clearBoard}><Trash2 size={15}/> Leeren</button>
+        <button type="button" className="sandbox-expand-button" onClick={() => setIsFullscreen(value => !value)} aria-label={isFullscreen ? "Vollbildansicht schließen" : "Sandbox vergrößern"} title={isFullscreen ? "Vollbild schließen (Esc)" : "Arbeitsfläche vergrößern"}>{isFullscreen ? <Minimize2 size={15}/> : <Maximize2 size={15}/>} {isFullscreen ? "Verkleinern" : "Vollbild"}</button>
       </div>
     </div>
 
