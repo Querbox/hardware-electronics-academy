@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { academyModules, firstLesson } from './data/academy'
 import {
   Activity, BookOpen, Box, CircuitBoard, Compass, FlaskConical,
-  FolderKanban, Gauge, Lightbulb, Menu, Search, Settings2, Zap,
+  FolderKanban, Lightbulb, Menu, Search, Settings2, Zap,
 } from 'lucide-react'
 
 type Section = 'overview' | 'academy' | 'lab' | 'components' | 'projects'
