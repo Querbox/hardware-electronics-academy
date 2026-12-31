@@ -42,7 +42,7 @@ export default function Sandbox() {
   }
   function pointerDown(event: React.PointerEvent<HTMLButtonElement>, part: Part) {
     if (tool === 'wire') return
-    const rect = event.currentTarget.parentElement!.getBoundingClientRect()
+    const rect = event.currentTarget.closest('.sandbox-board')!.getBoundingClientRect()
     setSelected(part.id)
     setDrag({ id: part.id, dx: event.clientX - rect.left - part.x, dy: event.clientY - rect.top - part.y })
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -77,7 +77,7 @@ export default function Sandbox() {
           <svg className="sandbox-wires" viewBox="0 0 850 460" preserveAspectRatio="none" aria-label="Verbindungen">
             {wires.map(wire => { const a = parts.find(part => part.id === wire.from); const b = parts.find(part => part.id === wire.to); return a && b ? <path key={wire.id} d={`M ${a.x + 42} ${a.y + 32} C ${a.x + 90} ${a.y + 32}, ${b.x - 20} ${b.y + 32}, ${b.x + 42} ${b.y + 32}`} fill="none" stroke="#dc6868" strokeWidth="4" strokeLinecap="round"/> : null })}
           </svg>
-          {parts.map(part => <div key={part.id} className={selected === part.id ? 'sandbox-part selected' : 'sandbox-part'} style={{ left: part.x, top: part.y }}>
+          {parts.map(part => <div key={part.id} className={selected === part.id ? 'sandbox-part selected' : 'sandbox-part'} style={{ left: part.x, top: part.y, transform: `rotate(${part.rotation}deg)` }}>
             <button type="button" className={`sandbox-part-body ${part.kind}`} onPointerDown={event => pointerDown(event, part)} onClick={() => { if (tool === 'wire') pinClick(part.id); else setSelected(part.id) }} aria-label={`${labels[part.kind]} auswählen`}>
               {part.kind === 'battery' ? <Battery size={25}/> : part.kind === 'led' ? <Lightbulb size={25}/> : part.kind === 'xiao' ? <Cpu size={25}/> : part.kind === 'sensor' ? <Radio size={25}/> : part.kind === 'switch' ? <ToggleLeft size={25}/> : part.kind === 'capacitor' ? <Gauge size={25}/> : <Zap size={25}/>}
               <b>{labels[part.kind]}</b>
