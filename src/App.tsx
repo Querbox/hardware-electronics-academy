@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import VirtualLab from './components/VirtualLab'
 import { academyModules, firstLesson } from './data/academy'
 import {
-  Activity, BookOpen, Box, CircuitBoard, Compass, FlaskConical,
+  Activity, BookOpen, CircuitBoard, Compass, FlaskConical,
   FolderKanban, Lightbulb, Menu, Search, Settings2, Zap,
 } from 'lucide-react'
 
@@ -92,7 +93,7 @@ function App() {
             </section>
           </div>}
         </div>}
-        {section === 'lab' && <div className="page"><div className="eyebrow">EXPERIMENTIEREN</div><h1>Virtual Lab</h1><p className="lead">Hier entsteht dein virtueller Elektronik-Arbeitsplatz.</p><div className="placeholder-panel"><div className="lab-preview"><div className="board"><div className="board-holes">{Array.from({length:80},(_,i)=><i key={i}/>)}</div><div className="board-rail red"/><div className="board-rail blue"/></div><div className="floating-part"><Box size={28}/></div></div><div><span className="pill current">IN ENTWICKLUNG</span><h2>Die Werkbank wird aufgebaut.</h2><p>Als Erstes kommen Breadboard, Batterie, LED, Widerstand und Verbindungskabel. Danach ergänzen wir echte elektrische Berechnungen.</p><div className="feature-chips"><span>3D-Bauteile</span><span>Schaltungen</span><span>Messgeräte</span></div></div></div></div>}
+        {section === 'lab' && <div className="page"><div className="eyebrow">INTERAKTIV LERNEN</div><h1>Virtual Lab</h1><p className="lead">Deine virtuelle Werkbank. Experimentiere mit Spannung und Widerstand und beobachte die Auswirkungen direkt in 3D.</p><VirtualLab /></div>}
         {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne die wichtigsten elektronischen Bauteile und ihre Aufgaben kennen.</p><div className="component-grid">{[['LED','Macht Strom sichtbar – sie leuchtet.','◉'],['Widerstand','Begrenzt den Strom in einem Stromkreis.','〰'],['Batterie','Stellt elektrische Spannung bereit.','▣'],['Kondensator','Speichert elektrische Ladung kurzzeitig.','Ⅱ']].map(([name,desc,symbol])=><div className="component-card" key={name}><div className="component-symbol">{symbol}</div><h3>{name}</h3><p>{desc}</p><span>Grundlagen · Bauteil</span></div>)}</div></div>}
         {section === 'projects' && <div className="page"><div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen.</p><div className="empty-project"><FolderKanban size={32}/><h2>Noch keine Projekte</h2><p>Dein erstes Projekt legen wir an, sobald die Grundlagen sitzen.</p></div></div>}
         <footer>HARDWARE & ELECTRONICS ACADEMY <span>Eine Idee. Viele Experimente.</span></footer>
