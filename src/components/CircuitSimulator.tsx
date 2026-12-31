@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ExternalLink, Info, Lightbulb, Play, RotateCcw, CheckCircle2, ChevronRight } from 'lucide-react'
+import { ExternalLink, Info, Lightbulb, RotateCcw, CheckCircle2, ChevronRight } from 'lucide-react'
 
 const simulatorUrl = 'https://www.falstad.com/circuit/circuitjs.html'
 
