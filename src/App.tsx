@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { academyModules, firstLesson } from './data/academy'
 import {
   Activity, BookOpen, Box, CircuitBoard, Compass, FlaskConical,
   FolderKanban, Gauge, Lightbulb, Menu, Search, Settings2, Zap,
@@ -14,15 +15,13 @@ const navigation = [
   { id: 'projects', label: 'Projekte', icon: FolderKanban },
 ] as const
 
-const modules = [
-  { number: '01', title: 'Elektronik verstehen', detail: 'Spannung, Strom, Widerstand und einfache Stromkreise', progress: 20, status: 'Aktuell' },
-  { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Widerstände, Kondensatoren und Multimeter', progress: 0, status: 'Als Nächstes' },
-  { number: '03', title: 'Mikrocontroller', detail: 'XIAO, GPIO, Sensoren und erste Programme', progress: 0, status: 'Geplant' },
-]
+const modules = academyModules
 
 function App() {
   const [section, setSection] = useState<Section>('overview')
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [showLesson, setShowLesson] = useState(false)
+  const [answer, setAnswer] = useState<number | null>(null)
   const current = navigation.find(item => item.id === section)
 
   return (
@@ -67,7 +66,24 @@ function App() {
           <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">AUSPROBIEREN</div><h2>Dein virtuelles Labor wartet</h2><p>Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
         </div>}
 
-        {section === 'academy' && <div className="page"><div className="eyebrow">WISSEN AUFBAUEN</div><h1>Die Academy</h1><p className="lead">Sechs Lernmodule führen dich von den Grundlagen bis zum eigenen Hardwareprodukt.</p><div className="module-list academy-list">{modules.map(m => <div className="module-card" key={m.number}><div className="module-number">{m.number}</div><div className="module-info"><h3>{m.title}</h3><p>{m.detail}</p><div className="module-progress"><div><span>{m.progress}% abgeschlossen</span></div><div className="mini-track"><i style={{width:`${m.progress}%`}} /></div></div></div></div>)}</div><div className="note-panel">Weitere Module zu Kommunikation, PCB-Design und eigenen Produkten werden im Lernpfad ergänzt.</div></div>}
+        {section === 'academy' && <div className="page">
+          <div className="eyebrow">WISSEN AUFBAUEN</div>
+          <h1>Die Academy</h1>
+          <p className="lead">Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.</p>
+          {!showLesson && <div className="module-list academy-list">{modules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index === 0) { setShowLesson(true); setAnswer(null) } }} disabled={index !== 0}>
+            <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-progress"><div><span>{m.progress}% abgeschlossen</span><span>{index === 0 ? 'Lektion öffnen →' : 'Wird später ergänzt'}</span></div><div className="mini-track"><i style={{width:`${m.progress}%`}} /></div></div></div><span className="module-arrow">{index === 0 ? '→' : '·'}</span>
+          </button>)}</div>}
+          {showLesson && <div className="lesson-view">
+            <button className="text-button back-button" onClick={() => setShowLesson(false)}>← Zurück zu den Modulen</button>
+            <div className="lesson-heading"><span className="pill current">MODUL 01 · LEKTION 01</span><h2>{firstLesson.title}</h2><p>{firstLesson.duration}</p></div>
+            <p className="lesson-intro">{firstLesson.introduction}</p>
+            {firstLesson.sections.map((item, index) => <section className="lesson-section" key={item.heading}><div className="lesson-section-number">0{index + 1}</div><div><h3>{item.heading}</h3><p>{item.body}</p>{item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}</div></section>)}
+            <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{firstLesson.question}</p><div className="quiz-options">{firstLesson.answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => setAnswer(index)}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
+              {answer !== null && <div className={answer === firstLesson.correctAnswer ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === firstLesson.correctAnswer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Formel noch einmal an.'}<p>{firstLesson.explanation}</p></div>}
+              <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => setShowLesson(false)}>Lektion abschließen <span>→</span></button>
+            </section>
+          </div>}
+        </div>}
         {section === 'lab' && <div className="page"><div className="eyebrow">EXPERIMENTIEREN</div><h1>Virtual Lab</h1><p className="lead">Hier entsteht dein virtueller Elektronik-Arbeitsplatz.</p><div className="placeholder-panel"><div className="lab-preview"><div className="board"><div className="board-holes">{Array.from({length:80},(_,i)=><i key={i}/>)}</div><div className="board-rail red"/><div className="board-rail blue"/></div><div className="floating-part"><Box size={28}/></div></div><div><span className="pill current">IN ENTWICKLUNG</span><h2>Die Werkbank wird aufgebaut.</h2><p>Als Erstes kommen Breadboard, Batterie, LED, Widerstand und Verbindungskabel. Danach ergänzen wir echte elektrische Berechnungen.</p><div className="feature-chips"><span>3D-Bauteile</span><span>Schaltungen</span><span>Messgeräte</span></div></div></div></div>}
         {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne die wichtigsten elektronischen Bauteile und ihre Aufgaben kennen.</p><div className="component-grid">{[['LED','Macht Strom sichtbar – sie leuchtet.','◉'],['Widerstand','Begrenzt den Strom in einem Stromkreis.','〰'],['Batterie','Stellt elektrische Spannung bereit.','▣'],['Kondensator','Speichert elektrische Ladung kurzzeitig.','Ⅱ']].map(([name,desc,symbol])=><div className="component-card" key={name}><div className="component-symbol">{symbol}</div><h3>{name}</h3><p>{desc}</p><span>Grundlagen · Bauteil</span></div>)}</div></div>}
         {section === 'projects' && <div className="page"><div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen.</p><div className="empty-project"><FolderKanban size={32}/><h2>Noch keine Projekte</h2><p>Dein erstes Projekt legen wir an, sobald die Grundlagen sitzen.</p></div></div>}
