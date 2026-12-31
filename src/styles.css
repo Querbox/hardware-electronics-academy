@@ -38,3 +38,43 @@
 .simulator-attribution a{color:#b8adff;text-decoration:none}
 .simulator-attribution a:hover{text-decoration:underline}
 @media(max-width:650px){.lab-mode-switch{width:100%}.lab-mode-switch button{flex:1;justify-content:center;padding:9px 7px;font-size:10px}.circuit-simulator{padding:13px}.circuit-simulator-heading{display:grid}.simulator-external-link{width:max-content}.simulator-frame-wrap{height:68vh;min-height:420px}}
+
+/* Guided electronics experiment */
+.experiment-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;margin:18px 0 30px}
+.experiment-guide,.experiment-calculator{min-width:0;border:1px solid var(--line);border-radius:10px;background:#111923;padding:15px}
+.experiment-progress{display:flex;justify-content:space-between;gap:10px;color:#8591a2;font-size:9px;letter-spacing:1px}
+.experiment-progress b{color:#c7bcff;letter-spacing:0;font-size:10px}
+.experiment-step-list{display:grid;gap:6px;margin-top:12px}
+.experiment-step{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:10px;width:100%;padding:10px;border:1px solid transparent;border-radius:8px;background:#18212d;color:#dfe5ee;text-align:left;font:inherit;cursor:pointer}
+.experiment-step.active{border-color:#5a508b;background:#24213a}
+.experiment-step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#293344;color:#c5bbff;font-size:10px;font-weight:700}
+.experiment-step>span:last-child{display:grid;gap:4px}
+.experiment-step b{font-size:11px}
+.experiment-step small{font-size:10px;line-height:1.55;color:#8f9cad}
+.experiment-current-step{margin-top:13px;padding:14px;border:1px solid #34304e;border-radius:8px;background:#1a1b2b}
+.experiment-current-step h3{font-size:15px;margin:7px 0}
+.experiment-current-step>p{font-size:11px;line-height:1.7;color:#aab5c4;margin:0}
+.experiment-check{display:flex;align-items:flex-start;gap:8px;margin-top:13px;color:#c9c3e9;font-size:10px;line-height:1.5}
+.experiment-check input{accent-color:#a394ff;margin:1px 0 0}
+.experiment-step-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.experiment-step-actions button,.experiment-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #3a4351;border-radius:7px;background:#202a37;color:#c7d0dc;padding:8px 10px;font:inherit;font-size:10px;cursor:pointer}
+.experiment-step-actions button:last-child{border-color:#5b518d;background:#302b4c;color:#ded7ff}
+.experiment-step-actions button:disabled{opacity:.35;cursor:not-allowed}
+.experiment-calculator{background:#141c26}
+.calculator-title{display:flex;align-items:center;gap:8px;color:#c8beff;font-size:12px}
+.experiment-calculator>p{font-size:10px;line-height:1.6;color:#929eae;margin:10px 0 17px}
+.experiment-calculator>label{display:flex;justify-content:space-between;gap:8px;margin:13px 0 8px;color:#9da9b8;font-size:10px}
+.experiment-calculator>label b{color:#f0f3f8;font-size:11px}
+.experiment-calculator>input[type=range]{width:100%;accent-color:#a394ff}
+.experiment-result{display:grid;grid-template-columns:1fr auto;gap:4px;margin-top:17px;padding:13px;border:1px solid #38334f;border-radius:8px;background:#1b1b2b}
+.experiment-result span{font-size:10px;color:#9da9b8}
+.experiment-result strong{grid-row:span 2;color:#d8d0ff;font-size:22px;font-variant-numeric:tabular-nums}
+.experiment-result small{font-size:9px;color:#8995a6}
+.experiment-reset{margin-top:12px;width:100%}
+.experiment-caution{display:flex;align-items:flex-start;gap:8px;margin-top:13px;color:#b9b1df}
+.experiment-caution svg{flex:0 0 auto}
+.experiment-caution span{font-size:9px;line-height:1.6;color:#9da7b7}
+.simulator-launch-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-top:24px}
+.simulator-launch-heading h3{font-size:17px;margin:6px 0}
+.simulator-launch-heading p{font-size:10px;line-height:1.6;color:#929eae;margin:0}
+@media(max-width:800px){.experiment-layout{grid-template-columns:1fr}.simulator-launch-heading{align-items:flex-start;flex-direction:column}}
