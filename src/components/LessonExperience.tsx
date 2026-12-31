@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Eye, Lightbulb, Play, RotateCcw, Zap } from 'lucide-react'
+import { BookOpen, Lightbulb, Play, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
 
 type Props = { sections: readonly LessonSection[] }
