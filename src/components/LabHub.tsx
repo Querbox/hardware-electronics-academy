@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import { CircuitBoard, Cuboid } from 'lucide-react'
+import { CircuitBoard, Cuboid, Boxes } from 'lucide-react'
+import Sandbox from './Sandbox'
 import VirtualLab from './VirtualLab'
 import CircuitSimulator from './CircuitSimulator'
 
-type LabMode = '3d' | 'circuit'
+type LabMode = 'sandbox' | '3d' | 'circuit'
 
 export default function LabHub() {
-  const [mode, setMode] = useState<LabMode>('3d')
+  const [mode, setMode] = useState<LabMode>('sandbox')
 
   return (
     <div className="lab-hub">
       <div className="lab-mode-switch" role="tablist" aria-label="Labor auswählen">
+        <button id="lab-tab-sandbox" type="button" role="tab" aria-selected={mode === 'sandbox'} aria-controls="lab-panel-sandbox" className={mode === 'sandbox' ? 'active' : ''} onClick={() => setMode('sandbox')}><Boxes size={16}/> Sandbox</button>
         <button
           id="lab-tab-3d"
           type="button"
@@ -35,7 +37,9 @@ export default function LabHub() {
         </button>
       </div>
 
-      {mode === '3d' ? (
+      {mode === 'sandbox' ? (
+        <div id="lab-panel-sandbox" role="tabpanel" aria-labelledby="lab-tab-sandbox"><Sandbox /></div>
+      ) : mode === '3d' ? (
         <div id="lab-panel-3d" role="tabpanel" aria-labelledby="lab-tab-3d">
           <VirtualLab />
         </div>
