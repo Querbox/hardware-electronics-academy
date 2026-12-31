@@ -78,3 +78,26 @@
 .simulator-launch-heading h3{font-size:17px;margin:6px 0}
 .simulator-launch-heading p{font-size:10px;line-height:1.6;color:#929eae;margin:0}
 @media(max-width:800px){.experiment-layout{grid-template-columns:1fr}.simulator-launch-heading{align-items:flex-start;flex-direction:column}}
+
+/* Module 02: interactive components and measurement lesson */
+.component-demo{padding:18px;border:1px solid #303b4b;border-radius:10px;background:#121a25;min-height:210px}
+.component-demo-title{display:flex;align-items:center;gap:8px;color:#c5bbff;font-size:12px;font-weight:700}
+.component-demo>p{font-size:11px;line-height:1.7;color:#aab5c4;margin:14px auto 0;max-width:560px;text-align:center}
+.led-demo-visual{display:flex;justify-content:center;align-items:center;gap:16px;padding:20px}
+.led-leg{font-size:12px;color:#9da9b8;font-weight:700}
+.led-bulb{width:62px;height:62px;border:2px solid #9a6d72;border-radius:50% 50% 42% 42%;display:grid;place-items:center;background:#472b34;color:#9d626c;font-size:28px}
+.led-bulb.lit{background:#713d48;color:#ffe1a0;box-shadow:0 0 25px #ff5b6b99;border-color:#ff9a9a}
+.component-demo-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.component-demo-actions button{border:1px solid #3a4351;border-radius:7px;background:#202a37;color:#c7d0dc;padding:8px 11px;font:inherit;font-size:10px;cursor:pointer}
+.component-demo-actions button.active{border-color:#5b518d;background:#302b4c;color:#ded7ff}
+.capacitor-visual{display:flex;align-items:center;justify-content:center;gap:13px;padding:25px}
+.capacitor-plate{width:9px;height:65px;border-radius:3px;background:#b9c5d5}
+.capacitor-gap{width:100px;height:48px;border:1px dashed #596a7e;border-radius:7px;display:grid;place-items:center}
+.capacitor-gap i{width:70%;height:5px;border-radius:5px;background:#9c8bff;box-shadow:0 0 14px #9c8bff}
+.component-range{display:grid;grid-template-columns:1fr auto;gap:9px;color:#aab5c4;font-size:10px}
+.component-range b{color:#f0f3f8}
+.component-range input{grid-column:1/-1;width:100%;accent-color:#a394ff}
+.meter-visual{width:190px;margin:17px auto;padding:13px;border:2px solid #687487;border-radius:12px;background:#303c4c;text-align:center}
+.meter-screen{padding:12px 5px;border-radius:5px;background:#b9d1b3;color:#17231b;font:700 19px ui-monospace,monospace}
+.meter-dial{font-size:35px;color:#d4dbe4;margin:8px}
+.meter-label{font-size:8px;letter-spacing:2px;color:#b9c4d2}
