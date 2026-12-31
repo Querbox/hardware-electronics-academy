@@ -1,0 +1,100 @@
+import { useState } from 'react'
+import { BookOpen, Eye, Lightbulb, Play, RotateCcw, Zap } from 'lucide-react'
+import type { LessonSection } from '../data/academy'
+
+type Props = { sections: readonly LessonSection[] }
+
+function CircuitVisual({ active }: { active: boolean }) {
+  return <div className={active ? 'lesson-circuit is-closed' : 'lesson-circuit'}>
+    <div className="circuit-node battery-node"><span>+</span><small>Batterie</small></div>
+    <div className="circuit-wire top-wire" />
+    <div className="circuit-node lamp-node"><span className="lamp-glow">✦</span><small>Verbraucher</small></div>
+    <div className="circuit-wire right-wire" />
+    <div className="circuit-node switch-node"><span>{active ? '●' : '○'}</span><small>{active ? 'Geschlossen' : 'Offen'}</small></div>
+    <div className="circuit-wire bottom-wire" />
+    <div className="circuit-node return-node"><span>↩</span><small>Rückleitung</small></div>
+    <div className="circuit-wire left-wire" />
+    <div className="circuit-caption">{active ? 'Geschlossener Stromkreis – Strom kann fließen.' : 'Unterbrochener Stromkreis – kein geschlossener Weg.'}</div>
+  </div>
+}
+
+function OhmsLaw() {
+  const [voltage, setVoltage] = useState(6)
+  const [resistance, setResistance] = useState(1000)
+  const current = voltage / resistance * 1000
+  return <div className="interactive-demo">
+    <div className="demo-heading"><Zap size={17}/> <strong>Experiment: Ohmsches Gesetz</strong></div>
+    <p>Ändere Spannung und Widerstand. Beobachte, wie sich die Stromstärke verändert.</p>
+    <div className="demo-controls">
+      <label>Spannung <b>{voltage} V</b><input aria-label="Spannung" type="range" min="1" max="12" value={voltage} onChange={e => setVoltage(Number(e.target.value))}/></label>
+      <label>Widerstand <b>{resistance} Ω</b><input aria-label="Widerstand" type="range" min="100" max="2200" step="100" value={resistance} onChange={e => setResistance(Number(e.target.value))}/></label>
+    </div>
+    <div className="demo-result"><span>Stromstärke I</span><strong>{current.toFixed(2).replace('.', ',')} mA</strong><small>I = U / R = {voltage} V / {resistance} Ω</small></div>
+    <div className="demo-bar"><i style={{ width: Math.min(current / 60 * 100, 100) + '%' }}/></div>
+    <div className="demo-observation">{resistance >= 1500 ? 'Mehr Widerstand: weniger Strom.' : voltage >= 9 ? 'Mehr Spannung: mehr Strom.' : 'Probiere aus, wie sich beide Größen gegenseitig beeinflussen.'}</div>
+  </div>
+}
+
+function ChargeVisual() {
+  return <div className="concept-visual">
+    <div className="charge-flow">{Array.from({ length: 7 }, (_, i) => <span key={i} style={{ animationDelay: i * 0.18 + 's' }}>−</span>)}</div>
+    <div className="concept-equation">I = ΔQ / Δt</div>
+    <p>Stromstärke beschreibt, wie viel elektrische Ladung pro Zeit durch einen Querschnitt fließt.</p>
+  </div>
+}
+
+function VoltageVisual() {
+  return <div className="concept-visual voltage-visual">
+    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">ΔV →</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
+    <div className="concept-equation">1 V = 1 J / C</div>
+    <p>Spannung ist Energie pro Ladungsmenge – gemessen zwischen zwei Punkten.</p>
+  </div>
+}
+
+function WaterVisual() {
+  return <div className="concept-visual water-visual">
+    <div className="water-tanks"><div className="water-tank high"><i/></div><span>→</span><div className="water-pipe"><i/></div><span>→</span><div className="water-tank low"><i/></div></div>
+    <p>Als Analogie: Druckunterschied ≈ Spannung, Durchfluss ≈ Stromstärke, Engstelle ≈ Widerstand.</p>
+    <small>Das ist ein Vergleich zum Einstieg, keine exakte physikalische Entsprechung.</small>
+  </div>
+}
+
+export default function LessonExperience({ sections }: Props) {
+  const [mode, setMode] = useState<'interactive' | 'reading'>('interactive')
+  const [activeSection, setActiveSection] = useState(0)
+  const [circuitClosed, setCircuitClosed] = useState(true)
+  const section = sections[activeSection]
+
+  return <div className="lesson-experience">
+    <div className="lesson-mode-switch" role="tablist" aria-label="Lernmodus">
+      <button role="tab" aria-selected={mode === 'interactive'} className={mode === 'interactive' ? 'selected' : ''} onClick={() => setMode('interactive')}><Play size={15}/> Interaktiv lernen</button>
+      <button role="tab" aria-selected={mode === 'reading'} className={mode === 'reading' ? 'selected' : ''} onClick={() => setMode('reading')}><BookOpen size={15}/> Ausführlich nachlesen</button>
+    </div>
+    <div className="lesson-topic-nav" aria-label="Lektionsabschnitte">
+      {sections.map((item, index) => <button key={item.heading} className={activeSection === index ? 'active' : ''} onClick={() => setActiveSection(index)}><span>{String(index + 1).padStart(2, '0')}</span>{item.heading.replace(/^\d+\.\s*/, '')}</button>)}
+    </div>
+    {mode === 'interactive' ? <section className="lesson-interactive-panel">
+      <div className="lesson-panel-kicker">ABSCHNITT {String(activeSection + 1).padStart(2, '0')} VON {String(sections.length).padStart(2, '0')}</div>
+      <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
+      {activeSection === 0 && <ChargeVisual/>}
+      {activeSection === 1 && <VoltageVisual/>}
+      {activeSection === 2 && <div className="concept-visual"><div className="resistor-visual"><span/> <b>R</b> <span/></div><div className="concept-equation">R = U / I</div><p>Ein größerer Widerstand begrenzt bei gleicher Spannung den Strom stärker.</p></div>}
+      {activeSection === 3 && <OhmsLaw/>}
+      {activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}
+      {activeSection === 5 && <WaterVisual/>}
+      <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway ?? 'Beobachte das Modell und vergleiche es mit der Erklärung.'}</span></div>
+      {section.example && <div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
+      <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => setActiveSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : setActiveSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
+    </section> : <div className="lesson-reading-list">
+      <div className="reading-intro"><BookOpen size={18}/><span>Ausführliche Erklärungen, Beispiele, typische Denkfehler und weiterführende Quellen.</span></div>
+      {sections.map((item, index) => <article className="reading-article" key={item.heading}>
+        <div className="reading-number">{String(index + 1).padStart(2, '0')}</div><div><h3>{item.heading.replace(/^\d+\.\s*/, '')}</h3><p>{item.body}</p>
+          {item.example && <div className="example-card"><strong>Praxisbeispiel</strong><p>{item.example}</p></div>}
+          {item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}
+          {item.commonMistake && <div className="mistake-card"><strong>Typischer Denkfehler</strong><p>{item.commonMistake}</p></div>}
+          {item.resources && item.resources.length > 0 && <div className="resource-list"><strong>Weiterlernen in diesem Abschnitt</strong>{item.resources.map(resource => <a className="resource-link" href={resource.url} key={resource.title} target="_blank" rel="noreferrer"><span className="resource-kind">{resource.kind}</span><span className="resource-copy"><b>{resource.title}</b><small>{resource.note}</small></span><span className="resource-arrow">↗</span></a>)}</div>}
+        </div>
+      </article>)}
+    </div>}
+  </div>
+}
