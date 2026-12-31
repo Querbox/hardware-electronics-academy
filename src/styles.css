@@ -206,13 +206,13 @@
 .sandbox-breadboard{position:absolute;left:54px;top:66px;width:742px;height:326px;padding:13px 15px;display:grid;grid-template-rows:24px 24px 1fr 24px 24px;gap:7px;border:1px solid #c8c9c4;border-radius:13px;background:linear-gradient(145deg,#f8f8f4,#e9eae5);box-shadow:0 7px 20px #0002,inset 0 1px #fff;z-index:0;color:#6b7480}
 .breadboard-rail{display:grid;grid-template-columns:18px repeat(30,minmax(0,1fr));align-items:center;gap:3px;padding:2px 6px;border-radius:5px;background:#e2e5df;border:1px solid #d3d7d0}
 .breadboard-rail span{font-size:11px;font-weight:800;color:#d34f55;text-align:center}.breadboard-rail.negative span{color:#4d8bc5}
-.breadboard-rail i{height:8px;width:8px;justify-self:center;border-radius:50%;background:#aab1b2;box-shadow:inset 0 1px 2px #59636b}
-.breadboard-rail.negative i{background:#aab1b2}
+.breadboard-rail button{height:9px;width:9px;min-width:0;padding:0;border:0;justify-self:center;border-radius:50%;background:#aab1b2;box-shadow:inset 0 1px 2px #59636b;cursor:pointer}.breadboard-rail button.selected{background:#e5a33b;box-shadow:0 0 0 3px #e5a33b55,inset 0 1px 2px #76521d}
+.breadboard-rail.negative button{background:#aab1b2}
 .breadboard-terminal-area{display:grid;grid-template-rows:1fr 16px 1fr;gap:6px;padding:5px 5px 3px;border:1px solid #d6d8d2;border-radius:6px;background:#f1f2ed}
 .breadboard-hole-bank{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:2px}
 .breadboard-hole-row{display:grid;grid-template-columns:18px repeat(30,minmax(0,1fr));align-items:center;gap:3px}
 .breadboard-hole-row b{font-size:8px;color:#7e858b;text-align:center;font-weight:650}
-.breadboard-hole-row i{width:8px;height:8px;justify-self:center;border-radius:50%;background:#68717a;box-shadow:inset 0 1px 2px #252d35,0 1px 0 #fff}
+.breadboard-hole-row button{width:9px;height:9px;min-width:0;padding:0;border:0;justify-self:center;border-radius:50%;background:#68717a;box-shadow:inset 0 1px 2px #252d35,0 1px 0 #fff;cursor:pointer}.breadboard-hole-row button.selected{background:#e5a33b;box-shadow:0 0 0 3px #e5a33b66,inset 0 1px 2px #76521d}
 .breadboard-center-gap{display:flex;align-items:center;justify-content:center;border-top:1px dashed #c5c9c3;border-bottom:1px dashed #c5c9c3;color:#a1a7a0;font-size:7px;letter-spacing:2px}
-.sandbox-stage .sandbox-breadboard{pointer-events:none}
+.sandbox-stage .sandbox-breadboard{pointer-events:auto}
 @media(max-width:900px){.sandbox-breadboard{left:54px;top:66px}}
