@@ -180,3 +180,79 @@ export const secondLesson = {
     { title: 'Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/', note: 'Nachschlagewerk für Bauteile und Messpraxis.' }
   ]
 }
+
+
+export const thirdLesson = {
+  title: 'Mikrocontroller programmieren: Dein erster GPIO',
+  duration: 'ca. 50–70 Minuten inklusive Simulation und Übungen',
+  introduction: 'Ein Mikrocontroller ist ein kleiner programmierbarer Rechner für elektronische Geräte. Du lernst die Rolle des XIAO nRF52840 Sense kennen, steuerst einen digitalen Ausgang und verstehst, wie Sensoren Messwerte liefern. Die interaktiven Anzeigen sind Lernmodelle – sie steuern kein angeschlossenes Board.',
+  learningGoals: [
+    'Mikrocontroller, Prozessor, Speicher und Ein-/Ausgänge unterscheiden.',
+    'Die wichtigsten Anschlüsse des XIAO nRF52840 Sense zuordnen.',
+    'GPIO als digitalen Eingang oder Ausgang verstehen.',
+    'Ein einfaches Arduino-Programm lesen und die LED-Steuerung nachvollziehen.',
+    'Erklären, wie ein Sensor Messwerte an den Mikrocontroller übergibt.'
+  ],
+  sections: [
+    {
+      heading: '1. Was ist ein Mikrocontroller?',
+      body: 'Ein Mikrocontroller (MCU) vereint Recheneinheit, Speicher und Ein-/Ausgabefunktionen in einem integrierten Schaltkreis. Ein Programm legt fest, wie er auf Eingänge reagiert und Ausgänge ansteuert. Anders als ein PC ist er typischerweise für eine klar umrissene Aufgabe in einem Gerät gedacht. Er kann beispielsweise Tasten abfragen, LEDs schalten, Sensorwerte verarbeiten und über Funk kommunizieren.',
+      example: 'Ein einfacher Temperaturwarner liest regelmäßig einen Sensor. Überschreitet die Temperatur einen festgelegten Grenzwert, schaltet der Mikrocontroller einen Ausgang und damit beispielsweise eine LED ein.',
+      takeaway: 'Ein Mikrocontroller liest Eingaben, verarbeitet sie nach einem Programm und steuert Ausgaben.',
+      commonMistake: 'Ein Mikrocontroller ist nicht automatisch ein vollständiger Computer mit Betriebssystem und Bildschirm. Er führt meist ein gezieltes, direkt auf die Hardware abgestimmtes Programm aus.'
+    },
+    {
+      heading: '2. Dein Board: Seeed Studio XIAO nRF52840 Sense',
+      body: 'Das XIAO nRF52840 Sense ist ein sehr kleines Entwicklungsboard mit dem Nordic nRF52840. Der Mikrocontroller nutzt einen Arm Cortex-M4F mit bis zu 64 MHz, 1 MB Flash und 256 kB RAM. Das Board bietet 11 digitale I/O-Pins, die auch PWM unterstützen, sowie 6 Analogeingänge. Es unterstützt unter anderem UART, I²C und SPI. Die Sense-Version ergänzt ein 6-Achsen-IMU und ein digitales PDM-Mikrofon. Die I/O-Pins arbeiten mit 3,3 V – mehr als 3,3 V am Pin kann den Chip beschädigen.',
+      example: 'D0 bis D10 sind die herausgeführten digitalen Pins. D4 ist zusätzlich SDA und D5 ist SCL für I²C. D6 und D7 dienen auch als UART TX/RX. D8, D9 und D10 sind SPI-Signale.',
+      takeaway: 'Das Board ist ein 3,3-V-Mikrocontroller mit BLE, vielseitigen Pins und bei der Sense-Version mit IMU und Mikrofon.',
+      commonMistake: 'Die 5-V-Versorgung am USB-Anschluss bedeutet nicht, dass die GPIO-Pins 5-V-tolerant sind. Lege niemals 5 V direkt an einen GPIO-Eingang.',
+      resources: [
+        { title: 'Seeed Studio: XIAO nRF52840 – Getting Started und Pinout', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Pinbelegung, Board-Varianten und Einstieg.' },
+        { title: 'Seeed Studio: Pin Multiplexing', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO-BLE-Sense-Pin-Multiplexing/', note: 'Zuordnung von GPIO, ADC, PWM, UART, I²C und SPI.' }
+      ]
+    },
+    {
+      heading: '3. GPIO: Ein Pin wird zum Eingang oder Ausgang',
+      body: 'GPIO steht für General Purpose Input/Output. Ein digitaler Eingang liest einen logischen Zustand – LOW oder HIGH. Ein digitaler Ausgang setzt einen solchen Zustand und kann damit beispielsweise eine geeignete LED-Schaltung steuern. In Arduino-Sketches werden Pins mit pinMode() konfiguriert, mit digitalWrite() gesetzt und mit digitalRead() gelesen. Ein GPIO ist kein beliebig belastbarer Stromausgang: beachte die elektrischen Grenzwerte des Boards und verwende bei einer externen LED einen passend berechneten Vorwiderstand.',
+      example: 'pinMode( D0, OUTPUT ) konfiguriert D0 als Ausgang. digitalWrite( D0, HIGH ) setzt den Ausgang auf HIGH. Beim XIAO entspricht HIGH am GPIO ungefähr dem 3,3-V-Logikpegel – nicht 5 V.',
+      takeaway: 'INPUT liest einen Zustand, OUTPUT gibt einen Zustand aus. HIGH und LOW sind digitale Logikpegel.',
+      commonMistake: 'Eine LED niemals ohne Vorwiderstand direkt an einen GPIO hängen. Auch einen GPIO nicht direkt mit 5 V beaufschlagen.'
+    },
+    {
+      heading: '4. Dein erstes Programm: LED blinken lassen',
+      body: 'Ein Arduino-Sketch enthält typischerweise setup() und loop(). setup() läuft einmal beim Start und eignet sich zum Einrichten der Hardware. loop() wird danach fortlaufend wiederholt. Im Beispiel wird D0 als Ausgang eingerichtet, eingeschaltet, eine Sekunde gewartet, ausgeschaltet und erneut gewartet. Für eine externe LED brauchst du eine geeignete Reihenschaltung mit Vorwiderstand zwischen GPIO und GND. Prüfe vor dem Aufbau Pinbelegung, LED-Polung und Stromgrenzen.',
+      example: 'const int ledPin = D0;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(1000);\n  digitalWrite(ledPin, LOW);\n  delay(1000);\n}',
+      takeaway: 'setup() richtet ein, loop() wiederholt. Mit digitalWrite() schaltest du einen digitalen Ausgang.',
+      commonMistake: 'Pinbezeichnungen und Board-Varianten nicht ungeprüft übertragen. Dieses Beispiel verwendet den Arduino-Pinnamen D0 des XIAO und setzt ein passendes Boardpaket voraus.',
+      resources: [
+        { title: 'Arduino Language Reference', kind: 'Dokumentation', url: 'https://docs.arduino.cc/language-reference/', note: 'Referenz zu pinMode(), digitalWrite(), digitalRead() und delay().' },
+        { title: 'Seeed Studio: XIAO nRF52840 – Getting Started', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Board in der Arduino IDE einrichten und Beispielprogramme starten.' }
+      ]
+    },
+    {
+      heading: '5. Sensoren: Die Umgebung messbar machen',
+      body: 'Ein Sensor wandelt eine physikalische Größe wie Bewegung, Beschleunigung, Temperatur, Licht oder Schall in ein elektrisches Signal um. Der Mikrocontroller liest dieses Signal über einen passenden Eingang oder eine digitale Schnittstelle. Beim XIAO nRF52840 Sense sind ein 6-Achsen-IMU und ein digitales PDM-Mikrofon integriert. Das IMU-Modul kombiniert Beschleunigungs- und Drehratensensorik. Das Mikrofon liefert digitale Audiodaten über PDM. Für viele Sensoren werden Daten über I²C oder SPI übertragen.',
+      example: 'Ein Bewegungserkenner kann Beschleunigungswerte aus dem IMU auslesen. Ändern sich die Werte deutlich, kann das Programm eine Bewegung melden oder per Bluetooth Low Energy übertragen.',
+      takeaway: 'Sensor = Eingang zur realen Welt. Der Mikrocontroller liest, verarbeitet und reagiert auf die Messdaten.',
+      commonMistake: 'Ein Sensor liefert nicht automatisch eine fertige Aussage wie „Person ist gegangen“. Rohdaten müssen passend eingelesen, kalibriert und interpretiert werden.',
+      resources: [
+        { title: 'Seeed Studio: XIAO nRF52840 Sense', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Pinout und Informationen zu integriertem IMU und PDM-Mikrofon.' }
+      ]
+    }
+  ] satisfies LessonSection[],
+  practice: [
+    { prompt: 'Was macht ein GPIO im Modus OUTPUT?', solution: 'Er gibt einen digitalen Logikzustand aus, zum Beispiel HIGH oder LOW.' },
+    { prompt: 'Warum darfst du am GPIO des XIAO nRF52840 Sense nicht einfach 5 V anlegen?', solution: 'Die I/O-Pins arbeiten mit 3,3 V. Mehr als 3,3 V kann den Mikrocontroller beschädigen.' },
+    { prompt: 'Welche Aufgabe hat setup() in einem Arduino-Sketch?', solution: 'setup() wird einmal beim Start ausgeführt und richtet typischerweise Pins und Hardware ein.' }
+  ],
+  question: 'Welche Aussage über die GPIO-Pins des XIAO nRF52840 Sense ist richtig?',
+  answers: ['Sie sind 5-V-tolerant.', 'Sie arbeiten mit 3,3-V-Logik.', 'Sie können nur als Ausgänge genutzt werden.'],
+  correctAnswer: 1,
+  explanation: 'Die GPIOs arbeiten mit 3,3-V-Logik. Die 5-V-Versorgung über USB macht die Pins nicht 5-V-tolerant.',
+  furtherReading: [
+    { title: 'Seeed Studio: XIAO nRF52840 Getting Started', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Anleitung und Pinout.' },
+    { title: 'Seeed Studio: Pin Multiplexing', url: 'https://wiki.seeedstudio.com/XIAO-BLE-Sense-Pin-Multiplexing/', note: 'Pin-Funktionen und Schnittstellen.' },
+    { title: 'Arduino Language Reference', url: 'https://docs.arduino.cc/language-reference/', note: 'Sprachreferenz für die ersten Programme.' }
+  ]
+}
