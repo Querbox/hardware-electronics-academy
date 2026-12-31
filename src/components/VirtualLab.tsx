@@ -7,7 +7,7 @@ import * as THREE from 'three'
 function Breadboard() {
   const holes = useMemo(() => Array.from({ length: 10 * 18 }, (_, i) => ({
     x: (i % 18 - 8.5) * 0.19,
-    z: (Math.floor(i / 18) - 4.5) * 0.19,
+    z: Math.floor(i / 18) < 5 ? -0.56 + Math.floor(i / 18) * 0.14 : 0.28 + (Math.floor(i / 18) - 5) * 0.14,
   })), [])
 
   return <group>
@@ -15,7 +15,7 @@ function Breadboard() {
       <boxGeometry args={[4.2, 0.22, 2.25]} />
       <meshStandardMaterial color="#e5e8e4" roughness={0.78} />
     </mesh>
-    {holes.map((hole, i) => <mesh key={i} position={[hole.x, -0.008, hole.z]} rotation={[-Math.PI / 2, 0, 0]}>
+    {holes.map((hole, i) => <mesh key={i} position={[hole.x, -0.017, hole.z]}>
       <cylinderGeometry args={[0.027, 0.027, 0.012, 12]} />
       <meshStandardMaterial color="#48515a" metalness={0.25} roughness={0.55} />
     </mesh>)}
