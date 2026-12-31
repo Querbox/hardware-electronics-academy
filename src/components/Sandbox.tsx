@@ -11,6 +11,7 @@ type DragState = { id: number; offsetX: number; offsetY: number }
 
 const BOARD_WIDTH = 850
 const BOARD_HEIGHT = 460
+const GRID_SIZE = 18
 
 const catalog: { kind: Kind; name: string; detail: string; value: string; icon: typeof Battery }[] = [
   { kind: 'battery', name: 'Batterie', detail: 'Spannungsquelle', value: '5 V', icon: Battery },
@@ -50,7 +51,9 @@ export default function Sandbox() {
   const [selected, setSelected] = useState<number | null>(null)
   const [wireStart, setWireStart] = useState<PinRef | null>(null)
   const [nextId, setNextId] = useState(4)
-  const [tool, setTool] = useState<'select' | 'wire'>('select')
+  const [tool, setTool] = useState<'select' | 'wire' | 'delete-wire'>('select')
+  const [snapToGrid, setSnapToGrid] = useState(true)
+  const [nextWireId, setNextWireId] = useState(1)
   const [drag, setDrag] = useState<DragState | null>(null)
 
   const selectedPart = parts.find(part => part.id === selected)
@@ -72,8 +75,10 @@ export default function Sandbox() {
   }
 
   function movePart(id: number, x: number, y: number) {
+    const snappedX = snapToGrid ? Math.round(x / GRID_SIZE) * GRID_SIZE : x
+    const snappedY = snapToGrid ? Math.round(y / GRID_SIZE) * GRID_SIZE : y
     setParts(previous => previous.map(part => part.id === id
-      ? { ...part, x: Math.max(8, Math.min(BOARD_WIDTH - 92, x)), y: Math.max(8, Math.min(BOARD_HEIGHT - 82, y)) }
+      ? { ...part, x: Math.max(0, Math.min(BOARD_WIDTH - 84, snappedX)), y: Math.max(0, Math.min(BOARD_HEIGHT - 72, snappedY)) }
       : part))
   }
 
@@ -119,7 +124,10 @@ export default function Sandbox() {
       (pinKey(wire.from) === pinKey(wireStart) && pinKey(wire.to) === pinKey(pin)) ||
       (pinKey(wire.to) === pinKey(wireStart) && pinKey(wire.from) === pinKey(pin)),
     )
-    if (!duplicate) setWires(previous => [...previous, { id: Date.now(), from: wireStart, to: pin }])
+    if (!duplicate) {
+      setWires(previous => [...previous, { id: nextWireId, from: wireStart, to: pin }])
+      setNextWireId(value => value + 1)
+    }
     setWireStart(null)
   }
 
@@ -139,12 +147,18 @@ export default function Sandbox() {
     setDrag(null)
   }
 
+  function removeWire(id: number) {
+    setWires(previous => previous.filter(wire => wire.id !== id))
+  }
+
   return <section className="sandbox">
     <div className="sandbox-topline">
       <div><div className="eyebrow">FREIE ELEKTRONIK-WERKSTATT</div><h2>Deine Sandbox</h2><p>Platziere Bauteile frei auf der Arbeitsfläche und verbinde konkrete Anschlüsse.</p></div>
       <div className="sandbox-actions">
         <button type="button" className={tool === 'select' ? 'active' : ''} onClick={() => { setTool('select'); setWireStart(null) }}><CircuitBoard size={15}/> Auswählen</button>
         <button type="button" className={tool === 'wire' ? 'active' : ''} onClick={() => { setTool('wire'); setWireStart(null) }}><Cable size={15}/> Kabel ziehen</button>
+        <button type="button" className={tool === 'delete-wire' ? 'active' : ''} onClick={() => { setTool('delete-wire'); setWireStart(null) }}><Trash2 size={15}/> Kabel löschen</button>
+        <button type="button" className={snapToGrid ? 'active' : ''} aria-pressed={snapToGrid} onClick={() => setSnapToGrid(value => !value)}>Raster {snapToGrid ? 'an' : 'aus'}</button>
         <button type="button" onClick={clearBoard}><Trash2 size={15}/> Leeren</button>
       </div>
     </div>
@@ -164,7 +178,7 @@ export default function Sandbox() {
       <div className="sandbox-workarea">
         <div className="sandbox-canvas-toolbar">
           <span>ARBEITSFLÄCHE · {parts.length} BAUTEILE · {wires.length} KABEL</span>
-          <span>{tool === 'wire' ? (wireStart ? 'Jetzt den zweiten Anschluss wählen' : 'Ersten Anschluss auswählen') : 'Bauteile ziehen und ablegen'}</span>
+          <span>{tool === 'wire' ? (wireStart ? 'Jetzt den zweiten Anschluss wählen' : 'Ersten Anschluss auswählen') : tool === 'delete-wire' ? 'Kabel anklicken, um es zu löschen' : `Bauteile ziehen · Raster ${snapToGrid ? '18 px' : 'frei'}`}</span>
         </div>
         <div
           className="sandbox-board"
@@ -182,7 +196,7 @@ export default function Sandbox() {
               const to = pinPosition(toPart, wire.to.side)
               const curve = Math.max(35, Math.abs(to.x - from.x) * 0.35)
               return <g key={wire.id}>
-                <path d={`M ${from.x} ${from.y} C ${from.x + (to.x >= from.x ? curve : -curve)} ${from.y}, ${to.x - (to.x >= from.x ? curve : -curve)} ${to.y}, ${to.x} ${to.y}`} fill="none" stroke="#dc6868" strokeWidth="4" strokeLinecap="round"/>
+                <path d={`M ${from.x} ${from.y} C ${from.x + (to.x >= from.x ? curve : -curve)} ${from.y}, ${to.x - (to.x >= from.x ? curve : -curve)} ${to.y}, ${to.x} ${to.y}`} fill="none" stroke="#dc6868" strokeWidth="7" strokeLinecap="round" className={tool === 'delete-wire' ? 'sandbox-wire-hitbox' : undefined} onClick={() => { if (tool === 'delete-wire') removeWire(wire.id) }} style={{ pointerEvents: tool === 'delete-wire' ? 'stroke' : 'none', cursor: tool === 'delete-wire' ? 'pointer' : 'default' }}/>
                 <circle cx={from.x} cy={from.y} r="4" fill="#b84f4f"/><circle cx={to.x} cy={to.y} r="4" fill="#b84f4f"/>
               </g>
             })}
@@ -205,14 +219,14 @@ export default function Sandbox() {
                 aria-label={`Anschluss ${side === 'left' ? 'links' : 'rechts'} von ${part.value}`}
                 className={wireStart && pinKey(wireStart) === pinKey({ partId: part.id, side }) ? 'pin active' : 'pin'}
                 onPointerDown={event => event.stopPropagation()}
-                onClick={event => { event.stopPropagation(); if (tool === 'wire') connectPin({ partId: part.id, side }); else setSelected(part.id) }}
+                onClick={event => { event.stopPropagation(); if (tool === 'wire') connectPin({ partId: part.id, side }); else if (tool === 'select') setSelected(part.id) }}
               />)}
             </div>
           </div>)}
 
           {parts.length === 0 && <div className="sandbox-empty"><CircuitBoard size={35}/><b>Deine Werkbank ist leer</b><span>Wähle links ein Bauteil aus, um loszulegen.</span></div>}
         </div>
-        <div className="sandbox-footnote">Die Kabel verbinden jetzt einzelne Anschlusspunkte. Die elektrische Netzberechnung und Simulation wird als nächster Schritt ergänzt.</div>
+        <div className="sandbox-footnote">Rasterausrichtung, einzelne Kabel-Löschung und Anschlussverbindungen sind verfügbar. Die elektrische Netzberechnung und Simulation ist noch nicht implementiert.</div>
       </div>
 
       <aside className="sandbox-inspector">
