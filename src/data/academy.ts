@@ -1,6 +1,6 @@
 export type LearningResource = {
   title: string
-  kind: 'Video' | 'Lesetext'
+  kind: string
   url: string
   note: string
   duration?: string
