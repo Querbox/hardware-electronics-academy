@@ -121,7 +121,8 @@ export default function VirtualLab() {
   const [voltage, setVoltage] = useState(9)
   const [resistance, setResistance] = useState(1000)
   const [connected, setConnected] = useState(true)
-  const currentMa = connected ? voltage / resistance * 1000 : 0
+  const ledForwardVoltage = 2
+  const currentMa = connected ? Math.max(voltage - ledForwardVoltage, 0) / resistance * 1000 : 0
   const lit = connected && currentMa > 1.5 && currentMa < 25
 
   return <div className="virtual-lab">
@@ -154,6 +155,6 @@ export default function VirtualLab() {
       <div><span><Zap size={14}/> Spannung</span><strong>{voltage} V</strong><small>Spannungsquelle</small></div>
       <div><span><Lightbulb size={14}/> LED-Status</span><strong>{lit ? 'Leuchtet' : 'Aus'}</strong><small>{lit ? 'Modellbereich erreicht' : 'Kein sichtbares Leuchten'}</small></div>
     </div>
-    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V und {resistance} Ω ergibt das Ohmsche Gesetz rechnerisch {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird hier als Anzeige mit einem vereinfachten Strombereich dargestellt. Eine reale LED benötigt eine passende Vorwärtsspannung und Strombegrenzung; die exakte Kennlinie wird in einem späteren Experiment ergänzt.</small></div>
+    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V, einer vereinfachten LED-Flussspannung von 2 V und {resistance} Ω ergibt sich näherungsweise I = (U − 2 V) / R = {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird mit einer vereinfachten festen Flussspannung von 2 V modelliert; die restliche Spannung fällt am Vorwiderstand ab. Reale LEDs haben je nach Typ und Strom eine eigene Kennlinie. Das Modell ersetzt keine Bauteildaten oder Sicherheitsprüfung.</small></div>
   </div>
 }
