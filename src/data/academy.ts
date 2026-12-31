@@ -132,7 +132,7 @@ export const secondLesson = {
       commonMistake: 'Eine LED nicht direkt an eine Spannungsquelle anschließen. Die Flussspannung ist kein eingebauter Strombegrenzer.',
       resources: [
         { title: 'LED – Grundlagen und Anschluss', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Funktion und Kennwerte einer Leuchtdiode.' },
-        { title: 'Diode – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 what.htm', note: 'Weiterführende Erklärung zu Dioden; Link vor Veröffentlichung fachlich prüfen.' }
+        { title: 'Diode – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Weiterführende Erklärung zu Dioden; Link vor Veröffentlichung fachlich prüfen.' }
       ]
     },
     {
@@ -142,7 +142,7 @@ export const secondLesson = {
       takeaway: 'Nicht nur den Ohm-Wert prüfen: Auch die Verlustleistung zählt.',
       commonMistake: 'Die Farbringe nicht aus einer beliebigen Richtung lesen. Toleranzring und Abstände helfen, Anfang und Ende zu erkennen.',
       resources: [
-        { title: 'Widerstand – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 ohm.htm', note: 'Grundlagen und Kennzeichnung von Widerständen.' }
+        { title: 'Widerstand – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Grundlagen und Kennzeichnung von Widerständen.' }
       ]
     },
     {
@@ -152,7 +152,7 @@ export const secondLesson = {
       takeaway: 'Kapazität beschreibt, wie viel Ladung pro Volt gespeichert wird: C = Q / U.',
       commonMistake: 'Kondensatoren können nach dem Ausschalten noch geladen sein. Vor dem Berühren oder Messen geeignete Entladeprozedur und Bauteilvorgaben beachten.',
       resources: [
-        { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 mis.htm', note: 'Grundlagen zu Kapazität und Kondensatorarten.' }
+        { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Grundlagen zu Kapazität und Kondensatorarten.' }
       ]
     },
     {
@@ -162,7 +162,7 @@ export const secondLesson = {
       takeaway: 'Spannung parallel, Strom in Reihe, Widerstand nur spannungsfrei messen.',
       commonMistake: 'Niemals eine Spannungsquelle messen, während die rote Leitung noch in einer Strommessbuchse steckt. Das kann einen Kurzschluss verursachen.',
       resources: [
-        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/grd/ praktikum-multimeter.htm', note: 'Messarten und grundlegende Bedienung.' }
+        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Messarten und grundlegende Bedienung.' }
       ]
     }
   ] satisfies LessonSection[],
