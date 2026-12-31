@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import LabHub from './components/LabHub'
 import LessonExperience from './components/LessonExperience'
+import ComponentsLessonExperience from './components/ComponentsLessonExperience'
 import { academyModules, firstLesson, secondLesson } from './data/academy'
 import {
   Activity, BookOpen, CircuitBoard, Compass, FlaskConical,
@@ -77,7 +78,7 @@ function App() {
             <div className="lesson-heading"><span className="pill current">MODUL 0{activeModule} · LEKTION 01</span><h2>{(activeModule === 1 ? firstLesson : secondLesson).title}</h2><p>{(activeModule === 1 ? firstLesson : secondLesson).duration}</p></div>
             <p className="lesson-intro">{(activeModule === 1 ? firstLesson : secondLesson).introduction}</p>
             <section className="goals-card"><h3>Das wirst du danach können</h3><ul>{(activeModule === 1 ? firstLesson : secondLesson).learningGoals.map(goal => <li key={goal}>{goal}</li>)}</ul></section>
-            <LessonExperience sections={(activeModule === 1 ? firstLesson : secondLesson).sections} />
+            {activeModule === 1 ? <LessonExperience sections={firstLesson.sections} /> : <ComponentsLessonExperience sections={secondLesson.sections} />}
             <section className="practice-card"><div className="eyebrow">SELBST ÜBEN</div><h2>Rechne selbst nach</h2>{(activeModule === 1 ? firstLesson : secondLesson).practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
             <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{(activeModule === 1 ? firstLesson : secondLesson).furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>
             <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{(activeModule === 1 ? firstLesson : secondLesson).question}</p><div className="quiz-options">{(activeModule === 1 ? firstLesson : secondLesson).answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => setAnswer(index)}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
