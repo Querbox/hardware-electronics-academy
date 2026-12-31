@@ -101,3 +101,47 @@
 .meter-screen{padding:12px 5px;border-radius:5px;background:#b9d1b3;color:#17231b;font:700 19px ui-monospace,monospace}
 .meter-dial{font-size:35px;color:#d4dbe4;margin:8px}
 .meter-label{font-size:8px;letter-spacing:2px;color:#b9c4d2}
+
+/* Module 03: microcontroller and GPIO learning playground */
+.mcu-demo{padding:18px;border:1px solid #303b4b;border-radius:10px;background:#121a25;min-height:210px}
+.mcu-demo-title{display:flex;align-items:center;gap:8px;color:#c5bbff;font-size:12px;font-weight:700;flex-wrap:wrap}
+.mcu-demo>p{font-size:11px;line-height:1.7;color:#aab5c4;margin:13px auto 16px;max-width:620px}
+.simulation-label{padding:4px 7px;border:1px solid #655b91;border-radius:5px;color:#c9c0ff;font-size:8px;letter-spacing:.8px}
+.mcu-flow{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,28px);padding:24px 8px}
+.mcu-flow>span,.mcu-flow>strong{display:grid;place-items:center;min-width:76px;min-height:54px;padding:8px;border:1px solid #53647b;border-radius:9px;background:#202d40;color:#d8e2f0;font-size:11px;text-align:center}
+.mcu-flow>strong{min-width:100px;background:#302b4c;border-color:#62568f;color:#ded7ff;font-size:16px}
+.mcu-flow small{font-size:9px;font-weight:400;color:#a99aff}
+.mcu-pin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0}
+.mcu-pin-row label{display:grid;gap:6px;color:#9da9b8;font-size:10px}
+.mcu-pin-row select{min-width:90px;padding:8px;border:1px solid #465267;border-radius:7px;background:#202a37;color:#f0f3f8;font:inherit}
+.mcu-pin-chip{display:grid;gap:4px;text-align:right}.mcu-pin-chip span{font-size:18px;font-weight:750;color:#e3ddff}.mcu-pin-chip small{font-size:9px;color:#91a0b1}
+.mcu-toggle-row{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.mcu-toggle-row button,.mcu-state-panel button{padding:8px 11px;border:1px solid #3a4351;border-radius:7px;background:#202a37;color:#c7d0dc;font:inherit;font-size:10px;cursor:pointer}
+.mcu-toggle-row button.active{border-color:#5b518d;background:#302b4c;color:#ded7ff}
+.mcu-state-panel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px;border:1px solid #343d4c;border-radius:8px;background:#192330}
+.mcu-state-panel>div:nth-child(2){display:grid;gap:4px;flex:1;min-width:120px}.mcu-state-panel b{font-size:11px;color:#e2e8f0}.mcu-state-panel small{font-size:9px;line-height:1.5;color:#98a5b5}
+.mcu-led{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a424c;color:#6d7886;font-size:20px}
+.mcu-led.on{background:#594b2e;color:#ffe08a;box-shadow:0 0 18px #ffcf5b88}
+.mcu-input-indicator{display:grid;place-items:center;min-width:55px;height:34px;border-radius:7px;background:#3a424c;color:#aab5c4;font-size:11px;font-weight:800}
+.mcu-input-indicator.high{background:#244b3e;color:#a4f0ca}
+.mcu-code-line{margin-top:12px;padding:11px;border:1px solid #303b4b;border-radius:7px;background:#0d141d;color:#c8beff;font:10px ui-monospace,monospace;overflow-wrap:anywhere}
+.mcu-disclaimer{display:block;margin-top:10px;color:#8794a5;font-size:9px;line-height:1.6}
+.xiao-board{display:flex;justify-content:center;align-items:stretch;gap:7px;margin:18px auto;max-width:400px}
+.xiao-chip{display:grid;place-content:center;gap:5px;min-width:120px;min-height:125px;border:2px solid #607c72;border-radius:9px;background:linear-gradient(145deg,#29463d,#172c28);color:#e2f1e9;text-align:center;font-size:12px;letter-spacing:1px}
+.xiao-chip b{font-size:14px;letter-spacing:0}.xiao-chip small{font-size:8px;color:#a4cbb7;letter-spacing:2px}
+.xiao-pin-side{display:flex;flex-direction:column;justify-content:space-around;gap:5px}
+.xiao-pin-side span{padding:5px 7px;border:1px solid #465267;border-radius:5px;background:#222d3a;color:#c4cfdd;font-size:9px;text-align:center}
+.blink-board{display:flex;align-items:center;justify-content:center;gap:28px;padding:20px}
+.blink-chip{display:grid;place-content:center;width:95px;height:75px;border:2px solid #607c72;border-radius:8px;background:#203d34;color:#e1f0e8;text-align:center;font-size:13px;font-weight:800}
+.blink-chip small{font-size:9px;font-weight:400}
+.blink-led{display:grid;place-items:center;width:52px;height:52px;border:2px solid #785f48;border-radius:50%;background:#40352d;color:#806a4c;font-size:25px}
+.blink-led.active{background:#594b2e;color:#ffe08a;box-shadow:0 0 24px #ffcf5b99}
+.mcu-code{margin:14px 0 0;padding:13px;border:1px solid #303b4b;border-radius:8px;background:#0d141d;color:#cbd5e1;font:10px/1.7 ui-monospace,monospace;overflow-x:auto}
+.mcu-range{display:grid;grid-template-columns:1fr auto;gap:9px;margin:17px 0;color:#aab5c4;font-size:10px}
+.mcu-range b{color:#f0f3f8}.mcu-range input{grid-column:1/-1;width:100%;accent-color:#a394ff}
+.sensor-meter{height:8px;border-radius:8px;background:#293444;overflow:hidden}.sensor-meter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7465c4,#b8aaff);transition:width .15s}
+.sensor-meter.sound i{background:linear-gradient(90deg,#4c9e8a,#a2dfc8)}
+.sensor-readout{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.sensor-readout span{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid #303b4b;border-radius:7px;background:#192330;color:#9da9b8;font-size:9px}
+.sensor-readout b{color:#e5e9f0;font-size:11px}
+@media(max-width:650px){.mcu-demo{padding:13px}.mcu-flow{gap:7px}.mcu-flow>span{min-width:55px;font-size:9px}.mcu-flow>strong{min-width:72px;font-size:13px}.mcu-state-panel{gap:8px}.sensor-readout{grid-template-columns:1fr}.xiao-chip{min-width:95px}.xiao-pin-side span{padding:5px 4px;font-size:8px}}
