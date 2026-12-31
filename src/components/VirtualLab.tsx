@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls, Text } from '@react-three/drei'
 import { Activity, Lightbulb, RotateCcw, Zap } from 'lucide-react'
@@ -19,15 +19,15 @@ function Breadboard() {
       <cylinderGeometry args={[0.027, 0.027, 0.012, 12]} />
       <meshStandardMaterial color="#48515a" metalness={0.25} roughness={0.55} />
     </mesh>)}
-    <mesh position={[0, -0.008, -0.99]}>
+    <mesh position={[0, -0.017, -0.99]}>
       <boxGeometry args={[3.8, 0.012, 0.025]} />
       <meshStandardMaterial color="#d85d5d" />
     </mesh>
-    <mesh position={[0, -0.008, 0.99]}>
+    <mesh position={[0, -0.017, 0.99]}>
       <boxGeometry args={[3.8, 0.012, 0.025]} />
       <meshStandardMaterial color="#5889c5" />
     </mesh>
-    <mesh position={[0, -0.005, 0]}>
+    <mesh position={[0, -0.017, 0]}>
       <boxGeometry args={[0.08, 0.012, 1.8]} />
       <meshStandardMaterial color="#c6cbc8" />
     </mesh>
@@ -94,6 +94,7 @@ function Battery({ voltage }: { voltage: number }) {
 function Jumper({ points, color }: { points: [number, number, number][], color: string }) {
   const curve = useMemo(() => new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), [points])
   const geometry = useMemo(() => new THREE.TubeGeometry(curve, 32, 0.025, 8, false), [curve])
+  useEffect(() => () => geometry.dispose(), [geometry])
   return <mesh geometry={geometry}><meshStandardMaterial color={color} metalness={0.18} roughness={0.38} /></mesh>
 }
 
@@ -134,7 +135,7 @@ export default function VirtualLab() {
     <div className="lab-workspace">
       <div className="lab-canvas-wrap">
         <div className="canvas-hint">3D-ANSICHT · ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</div>
-        <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }}>
+        <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }} fallback={<div className="lab-webgl-fallback">3D wird von diesem Browser nicht unterstützt.</div}>
           <Scene voltage={voltage} connected={connected} lit={lit} />
         </Canvas>
         <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{status === 'on' ? 'LED leuchtet · Strom im Modellbereich' : status === 'overcurrent' ? 'Warnung: LED-Strom zu hoch' : status === 'dim' ? 'LED möglicherweise sehr schwach' : status === 'off' ? 'Spannung reicht im Modell nicht aus' : 'Stromkreis unterbrochen'}</div>
@@ -142,10 +143,10 @@ export default function VirtualLab() {
       <aside className="lab-controls">
         <div className="control-heading"><Zap size={17}/> <strong>Schaltung steuern</strong></div>
         <label className="lab-range-label"><span>Spannung</span><b>{voltage} V</b></label>
-        <input type="range" min="3" max="12" step="1" value={voltage} onChange={e => setVoltage(Number(e.target.value))}/>
+        <input aria-label="Spannung in Volt" type="range" min="3" max="12" step="1" value={voltage} onChange={e => setVoltage(Number(e.target.value))}/>
         <div className="range-ends"><span>3 V</span><span>12 V</span></div>
         <label className="lab-range-label"><span>Widerstand</span><b>{resistance >= 1000 ? (resistance / 1000).toFixed(1) + ' kΩ' : resistance + ' Ω'}</b></label>
-        <input type="range" min="220" max="2200" step="10" value={resistance} onChange={e => setResistance(Number(e.target.value))}/>
+        <input aria-label="Widerstand in Ohm" type="range" min="220" max="2200" step="10" value={resistance} onChange={e => setResistance(Number(e.target.value))}/>
         <div className="range-ends"><span>220 Ω</span><span>2,2 kΩ</span></div>
         <button className={connected ? 'circuit-toggle connected' : 'circuit-toggle'} onClick={() => setConnected(!connected)}>{connected ? 'Stromkreis unterbrechen' : 'Stromkreis schließen'}</button>
         <button className="reset-lab" onClick={() => { setVoltage(9); setResistance(1000); setConnected(true) }}><RotateCcw size={14}/> Zurücksetzen</button>
