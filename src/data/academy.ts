@@ -19,8 +19,8 @@ export const academyModules = [
   { number: '01', title: 'Elektronik verstehen', detail: 'Ladung, Spannung, Strom, Widerstand und einfache Stromkreise' , status: 'Verfügbar' },
   { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren, Transistoren und Multimeter' , status: 'In Vorbereitung' },
   { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme' , status: 'In Vorbereitung' },
-  { number: '04', title: 'Kommunikation & Systeme', detail: 'Bluetooth LE, I²C, SPI, UART und Funk', progress: 0, status: 'Geplant' },
-  { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', progress: 0, status: 'Geplant' },
+  { number: '04', title: 'Kommunikation & Systeme', detail: 'Bluetooth LE, I²C, SPI, UART und Funk' , status: 'In Vorbereitung' },
+  { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', progress: 0, status: 'In Vorbereitung' },
   { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und systematische Fehlersuche', progress: 0, status: 'Geplant' },
 ] as const
 
