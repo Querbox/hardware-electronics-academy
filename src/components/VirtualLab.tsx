@@ -135,7 +135,7 @@ export default function VirtualLab() {
     <div className="lab-workspace">
       <div className="lab-canvas-wrap">
         <div className="canvas-hint">3D-ANSICHT · ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</div>
-        <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }} fallback={<div className="lab-webgl-fallback">3D wird von diesem Browser nicht unterstützt.</div}>
+        <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }} fallback={<div className="lab-webgl-fallback">3D wird von diesem Browser nicht unterstützt.</div>}>
           <Scene voltage={voltage} connected={connected} lit={lit} />
         </Canvas>
         <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{status === 'on' ? 'LED leuchtet · Strom im Modellbereich' : status === 'overcurrent' ? 'Warnung: LED-Strom zu hoch' : status === 'dim' ? 'LED möglicherweise sehr schwach' : status === 'off' ? 'Spannung reicht im Modell nicht aus' : 'Stromkreis unterbrochen'}</div>
