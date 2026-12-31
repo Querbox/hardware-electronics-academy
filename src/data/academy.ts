@@ -20,8 +20,8 @@ export const academyModules = [
   { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren, Transistoren und Multimeter' , status: 'In Vorbereitung' },
   { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme' , status: 'In Vorbereitung' },
   { number: '04', title: 'Kommunikation & Systeme', detail: 'Bluetooth LE, I²C, SPI, UART und Funk' , status: 'In Vorbereitung' },
-  { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', progress: 0, status: 'In Vorbereitung' },
-  { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und systematische Fehlersuche', progress: 0, status: 'Geplant' },
+  { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', status: 'In Vorbereitung' },
+  { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und systematische Fehlersuche', status: 'In Vorbereitung' },
 ] as const
 
 export const firstLesson = {
@@ -109,5 +109,74 @@ export const firstLesson = {
     { title: 'Ohmsches Gesetz – Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/sites/grd/0201113.htm', note: 'Fachliche Vertiefung mit Messreihen und Kennlinien.' },
     { title: 'Elektrotechnik einfach erklärt – Videoübersicht', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Thematisch sortierte Videos zu Grundlagen, Bauteilen, Arduino und Messgeräten.' },
     { title: 'Serlo: Stromkreis und Ohmsches Gesetz', url: 'https://de.serlo.org/mathe/24417/stromkreis-das-ohmsche-gesetz', note: 'Kostenlose Lernressource mit CC BY-SA 4.0 gekennzeichnetem Material.' }
+  ]
+}
+
+
+export const secondLesson = {
+  title: 'Bauteile verstehen und mit dem Multimeter messen',
+  duration: 'ca. 45–60 Minuten inklusive Experimente und Übungen',
+  introduction: 'Du lernst vier zentrale Bauteile kennen und übst, wie du Spannung, Widerstand und Durchgang mit einem Multimeter misst. Die Beispiele sind für einfache, stromlose Übungsschaltungen gedacht.',
+  learningGoals: [
+    'LEDs anhand ihrer Polarität richtig einordnen und mit Vorwiderstand betreiben.',
+    'Widerstände lesen und ihre Leistung nicht überschreiten.',
+    'Kondensatoren als Energiespeicher verstehen und sicher behandeln.',
+    'Das Multimeter für Spannung, Widerstand und Durchgang richtig einstellen.'
+  ],
+  sections: [
+    {
+      heading: '1. LEDs und Dioden – Strom nur in einer Richtung',
+      body: 'Eine Diode leitet in Durchlassrichtung und sperrt in Gegenrichtung – das reale Verhalten ist nicht ideal. Eine LED (Leuchtdiode) gibt bei Stromfluss in Durchlassrichtung Licht ab. Das längere Anschlussbein ist bei vielen bedrahteten LEDs die Anode (+), das kürzere die Kathode (−); die abgeflachte Gehäuseseite markiert häufig die Kathode. Prüfe im Zweifel das Datenblatt. Eine LED wird in einer einfachen Schaltung mit einem passenden Vorwiderstand betrieben.',
+      example: 'Bei einer 5-V-Versorgung, einer roten LED mit beispielhaft 2 V Flussspannung und 10 mA Zielstrom ergibt sich R = (5 V − 2 V) / 0,01 A = 300 Ω. Ein nächster höherer Normwert wie 330 Ω ergibt etwa 9,1 mA.',
+      takeaway: 'LED-Polarität beachten und den Strom mit einem Vorwiderstand begrenzen.',
+      commonMistake: 'Eine LED nicht direkt an eine Spannungsquelle anschließen. Die Flussspannung ist kein eingebauter Strombegrenzer.',
+      resources: [
+        { title: 'LED – Grundlagen und Anschluss', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Funktion und Kennwerte einer Leuchtdiode.' },
+        { title: 'Diode – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 what.htm', note: 'Weiterführende Erklärung zu Dioden; Link vor Veröffentlichung fachlich prüfen.' }
+      ]
+    },
+    {
+      heading: '2. Widerstände – Wert und Belastbarkeit',
+      body: 'Ein Widerstand begrenzt den Strom und setzt elektrische Energie in Wärme um. Sein Nennwert wird in Ohm (Ω) angegeben. Bei bedrahteten Widerständen codieren Farbringe den Wert und die Toleranz. Die Verlustleistung berechnest du mit P = U · I oder P = I² · R. Der Widerstand muss für die entstehende Wärme ausreichend dimensioniert sein; die zulässige Leistung steht im Datenblatt.',
+      example: 'An einem 330-Ω-Widerstand fallen 3 V ab und es fließen 10 mA. P = U · I = 3 V · 0,01 A = 0,03 W. Ein 0,25-W-Widerstand hat dafür rechnerisch ausreichend Nennleistung – Umgebungstemperatur und Datenblatt bleiben relevant.',
+      takeaway: 'Nicht nur den Ohm-Wert prüfen: Auch die Verlustleistung zählt.',
+      commonMistake: 'Die Farbringe nicht aus einer beliebigen Richtung lesen. Toleranzring und Abstände helfen, Anfang und Ende zu erkennen.',
+      resources: [
+        { title: 'Widerstand – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 ohm.htm', note: 'Grundlagen und Kennzeichnung von Widerständen.' }
+      ]
+    },
+    {
+      heading: '3. Kondensatoren – Ladung speichern',
+      body: 'Ein Kondensator speichert elektrische Ladung und Energie in einem elektrischen Feld. Die Kapazität C wird in Farad (F) angegeben, in der Praxis oft in µF, nF oder pF. Ein idealer Kondensator sperrt Gleichstrom nach dem Ladevorgang, während sich seine Spannung beim Laden und Entladen verändert. Elektrolytkondensatoren sind meist gepolt; falsche Polung oder Überspannung kann sie beschädigen.',
+      example: 'Ein 100-µF-Kondensator kann in einer einfachen RC-Schaltung eine zeitliche Verzögerung erzeugen. Die Zeitkonstante lautet τ = R · C; bei 10 kΩ und 100 µF ergibt sich τ = 1 s.',
+      takeaway: 'Kapazität beschreibt, wie viel Ladung pro Volt gespeichert wird: C = Q / U.',
+      commonMistake: 'Kondensatoren können nach dem Ausschalten noch geladen sein. Vor dem Berühren oder Messen geeignete Entladeprozedur und Bauteilvorgaben beachten.',
+      resources: [
+        { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/020 mis.htm', note: 'Grundlagen zu Kapazität und Kondensatorarten.' }
+      ]
+    },
+    {
+      heading: '4. Multimeter – sicher und richtig messen',
+      body: 'Für eine Spannungsmessung wird das Multimeter parallel zum Bauteil angeschlossen. Für eine Strommessung muss der Stromkreis geöffnet und das Messgerät in Reihe eingefügt werden. Widerstand und Durchgang misst du nur an einer spannungsfreien Schaltung. Beginne bei unbekannten Größen mit einem passenden hohen Messbereich oder nutze Autorange. Achte auf die richtige Buchse: Spannung/Widerstand meist VΩ, Strom nur in der dafür vorgesehenen A- oder mA-Buchse.',
+      example: 'Um die Spannung einer Batterie zu messen, wähle Gleichspannung (V⎓), stecke Schwarz in COM und Rot in VΩ und halte die Messspitzen an Minus und Plus. Das Gerät zeigt die Potenzialdifferenz an.',
+      takeaway: 'Spannung parallel, Strom in Reihe, Widerstand nur spannungsfrei messen.',
+      commonMistake: 'Niemals eine Spannungsquelle messen, während die rote Leitung noch in einer Strommessbuchse steckt. Das kann einen Kurzschluss verursachen.',
+      resources: [
+        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/grd/ praktikum-multimeter.htm', note: 'Messarten und grundlegende Bedienung.' }
+      ]
+    }
+  ] satisfies LessonSection[],
+  practice: [
+    { prompt: 'Eine LED hat beispielhaft 2 V Flussspannung. Du versorgst sie mit 5 V und möchtest etwa 10 mA. Welcher Vorwiderstand ergibt sich rechnerisch?', solution: 'R = (5 V − 2 V) / 0,01 A = 300 Ω. Ein passender nächsthöherer Normwert ist beispielsweise 330 Ω.' },
+    { prompt: 'An einem Widerstand liegen 4 V an, durch ihn fließen 20 mA. Wie groß ist die Verlustleistung?', solution: 'P = U · I = 4 V · 0,02 A = 0,08 W.' },
+    { prompt: 'Wie schließt du ein Multimeter an, um die Spannung an einem Widerstand zu messen?', solution: 'Im Spannungsmessbereich parallel zu den beiden Anschlüssen des Widerstands.' }
+  ],
+  question: 'Wie wird die Spannung an einem Bauteil mit dem Multimeter gemessen?',
+  answers: ['In Reihe zum Bauteil', 'Parallel zum Bauteil', 'Mit der Strommessbuchse direkt an Plus und Minus'],
+  correctAnswer: 1,
+  explanation: 'Spannung wird zwischen zwei Punkten gemessen. Deshalb wird das Multimeter parallel zum Bauteil angeschlossen.',
+  furtherReading: [
+    { title: 'LED – Grundlagen', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Polarität und Betrieb.' },
+    { title: 'Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/', note: 'Nachschlagewerk für Bauteile und Messpraxis.' }
   ]
 }
