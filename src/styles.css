@@ -145,3 +145,26 @@
 .sensor-readout span{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid #303b4b;border-radius:7px;background:#192330;color:#9da9b8;font-size:9px}
 .sensor-readout b{color:#e5e9f0;font-size:11px}
 @media(max-width:650px){.mcu-demo{padding:13px}.mcu-flow{gap:7px}.mcu-flow>span{min-width:55px;font-size:9px}.mcu-flow>strong{min-width:72px;font-size:13px}.mcu-state-panel{gap:8px}.sensor-readout{grid-template-columns:1fr}.xiao-chip{min-width:95px}.xiao-pin-side span{padding:5px 4px;font-size:8px}}
+
+
+/* First LED experiment visual and knowledge check */
+.experiment-led-preview{display:grid;grid-template-columns:58px minmax(150px,.8fr) minmax(220px,1.2fr);align-items:center;gap:14px;margin:18px 0;padding:14px;border:1px solid #303b4b;border-radius:10px;background:#111923}
+.experiment-led-bulb{display:grid;place-items:center;width:52px;height:52px;border:2px solid #785f48;border-radius:50%;background:#40352d;color:#806a4c}
+.experiment-led-bulb.lit{background:#594b2e;color:#ffe08a;box-shadow:0 0 25px #ffcf5b99;border-color:#d6ad62}
+.experiment-led-preview>div:nth-child(2) strong{font-size:11px;color:#e5e9f0}
+.experiment-led-preview>div:nth-child(2) p{font-size:9px;line-height:1.55;color:#929eae;margin:5px 0 0}
+.experiment-schematic{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;color:#aab5c4;font-size:10px}
+.experiment-schematic b,.experiment-schematic span{padding:7px 8px;border:1px solid #465267;border-radius:6px;background:#202a37;color:#dfe5ee}
+.experiment-schematic span.lit{border-color:#8b7446;color:#ffe08a;background:#403722}
+.experiment-schematic i{font-style:normal;color:#8f9cad}
+.experiment-power-label{grid-column:1;color:#9da9b8;font-size:9px}
+.experiment-result .experiment-power-value{grid-column:2;color:#d8d0ff;font-size:12px;text-align:right}
+.experiment-knowledge-check{margin:22px 0;padding:16px;border:1px solid #34304e;border-radius:10px;background:#1a1b2b}
+.experiment-knowledge-check h3{font-size:14px;margin:8px 0 13px;color:#e5e9f0}
+.experiment-answer-options{display:grid;gap:7px}
+.experiment-answer-options button{padding:10px 12px;border:1px solid #3a4351;border-radius:7px;background:#202a37;color:#c7d0dc;text-align:left;font:inherit;font-size:10px;cursor:pointer}
+.experiment-answer-options button.selected{border-color:#7567b5;background:#302b4c;color:#eeeaff}
+.experiment-knowledge-check>p{margin:12px 0 0;font-size:10px;line-height:1.6}
+.experiment-knowledge-check>p.correct{color:#8ed7b2}
+.experiment-knowledge-check>p.incorrect{color:#e6b48a}
+@media(max-width:650px){.experiment-led-preview{grid-template-columns:48px minmax(0,1fr);gap:10px}.experiment-led-bulb{width:44px;height:44px}.experiment-schematic{grid-column:1/-1;justify-content:flex-start}}
