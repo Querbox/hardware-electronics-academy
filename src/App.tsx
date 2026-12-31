@@ -77,7 +77,19 @@ function App() {
             <button className="text-button back-button" onClick={() => setShowLesson(false)}>← Zurück zu den Modulen</button>
             <div className="lesson-heading"><span className="pill current">MODUL 01 · LEKTION 01</span><h2>{firstLesson.title}</h2><p>{firstLesson.duration}</p></div>
             <p className="lesson-intro">{firstLesson.introduction}</p>
-            {firstLesson.sections.map((item, index) => <section className="lesson-section" key={item.heading}><div className="lesson-section-number">0{index + 1}</div><div><h3>{item.heading}</h3><p>{item.body}</p>{item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}</div></section>)}
+            <section className="goals-card"><h3>Das wirst du danach können</h3><ul>{firstLesson.learningGoals.map(goal => <li key={goal}>{goal}</li>)}</ul></section>
+            {firstLesson.sections.map((item, index) => <section className="lesson-section" key={item.heading}>
+              <div className="lesson-section-number">{String(index + 1).padStart(2, '0')}</div>
+              <div className="lesson-section-content">
+                <h3>{item.heading}</h3><p>{item.body}</p>
+                {item.example && <div className="example-card"><strong>Praxisbeispiel</strong><p>{item.example}</p></div>}
+                {item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}
+                {item.commonMistake && <div className="mistake-card"><strong>Typischer Denkfehler</strong><p>{item.commonMistake}</p></div>}
+                {item.resources && item.resources.length > 0 && <div className="resource-list"><strong>Weiterlernen in diesem Abschnitt</strong>{item.resources.map(resource => <a className="resource-link" href={resource.url} key={resource.title} target="_blank" rel="noreferrer"><span className="resource-kind">{resource.kind}</span><span className="resource-copy"><b>{resource.title}</b><small>{resource.note}</small></span><span className="resource-arrow">↗</span></a>)}</div>}
+              </div>
+            </section>)}
+            <section className="practice-card"><div className="eyebrow">SELBST ÜBEN</div><h2>Rechne selbst nach</h2>{firstLesson.practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
+            <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{firstLesson.furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>
             <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{firstLesson.question}</p><div className="quiz-options">{firstLesson.answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => setAnswer(index)}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
               {answer !== null && <div className={answer === firstLesson.correctAnswer ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === firstLesson.correctAnswer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Formel noch einmal an.'}<p>{firstLesson.explanation}</p></div>}
               <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => setShowLesson(false)}>Lektion abschließen <span>→</span></button>
