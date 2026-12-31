@@ -73,7 +73,7 @@ function Led({ lit }: { lit: boolean }) {
   </group>
 }
 
-function Battery() {
+function Battery({ voltage }: { voltage: number }) {
   return <group position={[-1.65, 0.28, 0.52]}>
     <mesh castShadow>
       <boxGeometry args={[0.58, 0.48, 0.8]} />
@@ -87,7 +87,7 @@ function Battery() {
       <cylinderGeometry args={[0.075, 0.075, 0.08, 16]} />
       <meshStandardMaterial color="#aab4bf" metalness={0.75} />
     </mesh>
-    <Text position={[0, 0.251, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.13} color="#f0f3f6">9V</Text>
+    <Text position={[0, 0.251, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.13} color="#f0f3f6">{voltage}V</Text>
   </group>
 }
 
@@ -97,7 +97,7 @@ function Jumper({ points, color }: { points: [number, number, number][], color: 
   return <mesh geometry={geometry}><meshStandardMaterial color={color} metalness={0.18} roughness={0.38} /></mesh>
 }
 
-function Scene({ lit }: { lit: boolean }) {
+function Scene({ voltage, connected, lit }: { voltage: number; connected: boolean; lit: boolean }) {
   return <>
     <color attach="background" args={['#111925']} />
     <ambientLight intensity={0.85} />
@@ -105,11 +105,11 @@ function Scene({ lit }: { lit: boolean }) {
     <pointLight position={[-3, 3, -2]} intensity={1.2} color="#9182ff" />
     <group position={[0, 0, 0]}>
       <Breadboard />
-      <Battery />
+      <Battery voltage={voltage} />
       <Resistor />
       <Led lit={lit} />
       <Jumper color="#d94e4e" points={[[-1.65, 0.55, 0.52], [-1.4, 0.8, 0.52], [-1.2, 0.8, -0.12], [-1.08, 0.25, -0.12]]} />
-      <Jumper color="#477fc4" points={[[1.0, 0.25, -0.12], [1.35, 0.25, -0.12], [1.55, 0.25, 0.65], [-1.65, 0.25, 0.65]]} />
+      {connected && <Jumper color="#477fc4" points={[[1.0, 0.25, -0.12], [1.35, 0.25, -0.12], [1.55, 0.25, 0.65], [-1.65, 0.25, 0.65]]} />}
       <Jumper color="#d94e4e" points={[[-0.5, 0.25, -0.12], [0.48, 0.25, -0.12]]} />
     </group>
     <ContactShadows position={[0, -0.26, 0]} opacity={0.4} scale={7} blur={2.5} />
@@ -123,7 +123,8 @@ export default function VirtualLab() {
   const [connected, setConnected] = useState(true)
   const ledForwardVoltage = 2
   const currentMa = connected ? Math.max(voltage - ledForwardVoltage, 0) / resistance * 1000 : 0
-  const lit = connected && currentMa > 1.5 && currentMa < 25
+  const status = !connected ? 'open' : voltage <= ledForwardVoltage ? 'off' : currentMa < 1 ? 'dim' : currentMa <= 20 ? 'on' : 'overcurrent'
+  const lit = status === 'on' || status === 'overcurrent'
 
   return <div className="virtual-lab">
     <div className="lab-intro-row">
@@ -134,9 +135,9 @@ export default function VirtualLab() {
       <div className="lab-canvas-wrap">
         <div className="canvas-hint">3D-ANSICHT · ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</div>
         <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }}>
-          <Scene lit={lit} />
+          <Scene voltage={voltage} connected={connected} lit={lit} />
         </Canvas>
-        <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{lit ? 'LED leuchtet' : connected ? 'LED aus – Strom prüfen' : 'Stromkreis unterbrochen'}</div>
+        <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{status === 'on' ? 'LED leuchtet · Strom im Modellbereich' : status === 'overcurrent' ? 'Warnung: LED-Strom zu hoch' : status === 'dim' ? 'LED möglicherweise sehr schwach' : status === 'off' ? 'Spannung reicht im Modell nicht aus' : 'Stromkreis unterbrochen'}</div>
       </div>
       <aside className="lab-controls">
         <div className="control-heading"><Zap size={17}/> <strong>Schaltung steuern</strong></div>
@@ -151,10 +152,10 @@ export default function VirtualLab() {
       </aside>
     </div>
     <div className="lab-readouts">
-      <div><span><Activity size={14}/> Stromstärke</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I = U / R</small></div>
+      <div><span><Activity size={14}/> Stromstärke</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I = (U − U_F) / R</small></div>
       <div><span><Zap size={14}/> Spannung</span><strong>{voltage} V</strong><small>Spannungsquelle</small></div>
-      <div><span><Lightbulb size={14}/> LED-Status</span><strong>{lit ? 'Leuchtet' : 'Aus'}</strong><small>{lit ? 'Modellbereich erreicht' : 'Kein sichtbares Leuchten'}</small></div>
+      <div><span><Lightbulb size={14}/> LED-Status</span><strong>{status === 'on' ? 'Leuchtet' : status === 'overcurrent' ? 'Überstrom' : status === 'dim' ? 'Schwach' : 'Aus'}</strong><small>{status === 'on' ? '1–20 mA · vereinfachtes Modell' : status === 'overcurrent' ? 'Über 20 mA · zu hoher Strom' : status === 'dim' ? 'Unter 1 mA · sehr schwach' : 'Kein ausreichender Strom'}</small></div>
     </div>
-    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V, einer vereinfachten LED-Flussspannung von 2 V und {resistance} Ω ergibt sich näherungsweise I = (U − 2 V) / R = {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird mit einer vereinfachten festen Flussspannung von 2 V modelliert; die restliche Spannung fällt am Vorwiderstand ab. Reale LEDs haben je nach Typ und Strom eine eigene Kennlinie. Das Modell ersetzt keine Bauteildaten oder Sicherheitsprüfung.</small></div>
+    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V, einer angenommenen LED-Flussspannung U_F = 2 V und {resistance} Ω ergibt sich näherungsweise I = (U − U_F) / R = {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird mit einer festen Modell-Flussspannung von 2 V angenähert; die restliche Spannung fällt am Vorwiderstand ab. Unter 1 mA ist sie im Modell sehr schwach, zwischen 1 und 20 mA leuchtet sie, oberhalb von 20 mA wird eine Überstromwarnung angezeigt. Reale LEDs haben je nach Typ eine eigene Kennlinie und zulässige Grenzwerte. Das ist eine Lernnäherung, keine reale Bauteilfreigabe.</small></div>
   </div>
 }
