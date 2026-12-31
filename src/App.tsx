@@ -43,7 +43,7 @@ function App() {
         <div className="sidebar-bottom">
           <div className="help-card"><Lightbulb size={18} /><div><strong>Neugierig bleiben.</strong><p>Jeder Profi hat einmal bei null angefangen.</p></div></div>
           <button className="nav-item"><Settings2 size={18} /><span>Einstellungen</span></button>
-          <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Einsteiger · Level 1</span></div></div>
+          <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Dein persönlicher Bereich</span></div></div>
         </div>
       </aside>
 
@@ -56,13 +56,9 @@ function App() {
 
         {section === 'overview' && <div className="page">
           <div className="welcome-row"><div><div className="eyebrow">DEIN EINSTIEG IN DIE ELEKTRONIK</div><h1>Hallo Fabi. <span>Bereit, etwas zu bauen?</span></h1><p className="lead">Verstehe, wie elektronische Dinge funktionieren – und entwickle Schritt für Schritt deine eigenen Ideen.</p></div><div className="hero-symbol"><CircuitBoard size={54} strokeWidth={1.1} /><span className="symbol-pulse" /></div></div>
-          <section className="stats-grid">
-            <div className="stat-card"><div className="stat-icon purple"><Activity size={19} /></div><span className="stat-label">Lernfortschritt</span><strong>20<span>%</span></strong><div className="mini-track"><i style={{width:'20%'}} /></div></div>
-            <div className="stat-card"><div className="stat-icon blue"><BookOpen size={19} /></div><span className="stat-label">Module gestartet</span><strong>1<span> / 6</span></strong><p>Deine Lernreise beginnt</p></div>
-            <div className="stat-card"><div className="stat-icon amber"><Gauge size={19} /></div><span className="stat-label">Lernzeit</span><strong>0<span> Std.</span></strong><p>Dein erstes Lernziel wartet</p></div>
-          </section>
+          <section className="progress-honesty"><div className="stat-icon purple"><Activity size={19} /></div><div><strong>Lernfortschritt wird noch nicht erfasst</strong><p>Wir zeigen erst dann Prozentwerte und Lernzeiten an, wenn abgeschlossene Lektionen tatsächlich gespeichert werden.</p></div></section>
           <section className="section-heading"><div><div className="eyebrow">WEITERLERNEN</div><h2>Dein Lernpfad</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
-          <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-progress"><div><span>{module.progress}% abgeschlossen</span><span>{index === 0 ? 'Weiterlernen' : 'Noch offen'}</span></div><div className="mini-track"><i style={{width:`${module.progress}%`}} /></div></div></div><span className="module-arrow">→</span></button>)}</div>
+          <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{index === 0 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung'}</div></div><span className="module-arrow">→</span></button>)}</div>
           <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">AUSPROBIEREN</div><h2>Dein virtuelles Labor wartet</h2><p>Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
         </div>}
 
@@ -71,7 +67,7 @@ function App() {
           <h1>Die Academy</h1>
           <p className="lead">Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.</p>
           {!showLesson && <div className="module-list academy-list">{modules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index === 0) { setShowLesson(true); setAnswer(null) } }} disabled={index !== 0}>
-            <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-progress"><div><span>{m.progress}% abgeschlossen</span><span>{index === 0 ? 'Lektion öffnen →' : 'Wird später ergänzt'}</span></div><div className="mini-track"><i style={{width:`${m.progress}%`}} /></div></div></div><span className="module-arrow">{index === 0 ? '→' : '·'}</span>
+            <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-state">{index === 0 ? 'Lektion verfügbar · Fortschritt nicht gespeichert' : 'In Vorbereitung'}</div></div><span className="module-arrow">{index === 0 ? '→' : '·'}</span>
           </button>)}</div>}
           {showLesson && <div className="lesson-view">
             <button className="text-button back-button" onClick={() => setShowLesson(false)}>← Zurück zu den Modulen</button>
