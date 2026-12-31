@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls, Text } from '@react-three/drei'
 import { Activity, Lightbulb, RotateCcw, Zap } from 'lucide-react'
