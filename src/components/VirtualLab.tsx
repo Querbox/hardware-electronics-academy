@@ -1,0 +1,159 @@
+import { useMemo, useState } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { ContactShadows, OrbitControls, Text } from '@react-three/drei'
+import { Activity, Lightbulb, RotateCcw, Zap } from 'lucide-react'
+import * as THREE from 'three'
+
+function Breadboard() {
+  const holes = useMemo(() => Array.from({ length: 10 * 18 }, (_, i) => ({
+    x: (i % 18 - 8.5) * 0.19,
+    z: (Math.floor(i / 18) - 4.5) * 0.19,
+  })), [])
+
+  return <group>
+    <mesh receiveShadow position={[0, -0.13, 0]}>
+      <boxGeometry args={[4.2, 0.22, 2.25]} />
+      <meshStandardMaterial color="#e5e8e4" roughness={0.78} />
+    </mesh>
+    {holes.map((hole, i) => <mesh key={i} position={[hole.x, -0.008, hole.z]} rotation={[-Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.027, 0.027, 0.012, 12]} />
+      <meshStandardMaterial color="#48515a" metalness={0.25} roughness={0.55} />
+    </mesh>)}
+    <mesh position={[0, -0.008, -0.99]}>
+      <boxGeometry args={[3.8, 0.012, 0.025]} />
+      <meshStandardMaterial color="#d85d5d" />
+    </mesh>
+    <mesh position={[0, -0.008, 0.99]}>
+      <boxGeometry args={[3.8, 0.012, 0.025]} />
+      <meshStandardMaterial color="#5889c5" />
+    </mesh>
+    <mesh position={[0, -0.005, 0]}>
+      <boxGeometry args={[0.08, 0.012, 1.8]} />
+      <meshStandardMaterial color="#c6cbc8" />
+    </mesh>
+  </group>
+}
+
+function Resistor() {
+  return <group position={[-0.8, 0.23, -0.12]} rotation={[0, 0, Math.PI / 2]}>
+    <mesh castShadow>
+      <cylinderGeometry args={[0.095, 0.095, 0.52, 24]} />
+      <meshStandardMaterial color="#d5b98b" roughness={0.72} />
+    </mesh>
+    {[ -0.13, -0.045, 0.045, 0.13 ].map((y, i) => <mesh key={i} position={[0, y, 0]}>
+      <cylinderGeometry args={[0.097, 0.097, 0.035, 24]} />
+      <meshStandardMaterial color={['#9b5b36', '#262626', '#c18b3c', '#9b5b36'][i]} />
+    </mesh>)}
+    <mesh position={[0, -0.42, 0]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.018, 0.018, 0.55, 10]} />
+      <meshStandardMaterial color="#b9c1c8" metalness={0.8} />
+    </mesh>
+    <mesh position={[0, 0.42, 0]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.018, 0.018, 0.55, 10]} />
+      <meshStandardMaterial color="#b9c1c8" metalness={0.8} />
+    </mesh>
+  </group>
+}
+
+function Led({ lit }: { lit: boolean }) {
+  return <group position={[0.72, 0.22, -0.12]}>
+    <mesh castShadow>
+      <sphereGeometry args={[0.19, 24, 18]} />
+      <meshPhysicalMaterial color={lit ? '#ff3434' : '#7b3438'} emissive={lit ? '#ff1717' : '#160404'} emissiveIntensity={lit ? 2.8 : 0.12} roughness={0.22} clearcoat={0.8} />
+    </mesh>
+    <mesh position={[0, -0.23, 0]}>
+      <cylinderGeometry args={[0.12, 0.12, 0.18, 18]} />
+      <meshStandardMaterial color="#b8bec5" metalness={0.65} />
+    </mesh>
+    {[-0.07, 0.07].map(x => <mesh key={x} position={[x, -0.48, 0]}>
+      <cylinderGeometry args={[0.014, 0.014, 0.42, 8]} />
+      <meshStandardMaterial color="#c6cbd0" metalness={0.8} />
+    </mesh>)}
+    {lit && <pointLight color="#ff2929" intensity={1.6} distance={2.2} />}
+  </group>
+}
+
+function Battery() {
+  return <group position={[-1.65, 0.28, 0.52]}>
+    <mesh castShadow>
+      <boxGeometry args={[0.58, 0.48, 0.8]} />
+      <meshStandardMaterial color="#28394a" metalness={0.35} roughness={0.4} />
+    </mesh>
+    <mesh position={[0, 0.25, -0.2]}>
+      <cylinderGeometry args={[0.075, 0.075, 0.08, 16]} />
+      <meshStandardMaterial color="#d7a94b" metalness={0.75} />
+    </mesh>
+    <mesh position={[0, 0.25, 0.2]}>
+      <cylinderGeometry args={[0.075, 0.075, 0.08, 16]} />
+      <meshStandardMaterial color="#aab4bf" metalness={0.75} />
+    </mesh>
+    <Text position={[0, 0.251, 0]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.13} color="#f0f3f6">9V</Text>
+  </group>
+}
+
+function Jumper({ points, color }: { points: [number, number, number][], color: string }) {
+  const curve = useMemo(() => new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), [points])
+  const geometry = useMemo(() => new THREE.TubeGeometry(curve, 32, 0.025, 8, false), [curve])
+  return <mesh geometry={geometry}><meshStandardMaterial color={color} metalness={0.18} roughness={0.38} /></mesh>
+}
+
+function Scene({ lit }: { lit: boolean }) {
+  return <>
+    <color attach="background" args={['#111925']} />
+    <ambientLight intensity={0.85} />
+    <directionalLight position={[3, 5, 4]} intensity={2.1} castShadow />
+    <pointLight position={[-3, 3, -2]} intensity={1.2} color="#9182ff" />
+    <group position={[0, 0, 0]}>
+      <Breadboard />
+      <Battery />
+      <Resistor />
+      <Led lit={lit} />
+      <Jumper color="#d94e4e" points={[[-1.65, 0.55, 0.52], [-1.4, 0.8, 0.52], [-1.2, 0.8, -0.12], [-1.08, 0.25, -0.12]]} />
+      <Jumper color="#477fc4" points={[[1.0, 0.25, -0.12], [1.35, 0.25, -0.12], [1.55, 0.25, 0.65], [-1.65, 0.25, 0.65]]} />
+      <Jumper color="#d94e4e" points={[[-0.5, 0.25, -0.12], [0.48, 0.25, -0.12]]} />
+    </group>
+    <ContactShadows position={[0, -0.26, 0]} opacity={0.4} scale={7} blur={2.5} />
+    <OrbitControls makeDefault minDistance={3.5} maxDistance={9} maxPolarAngle={Math.PI / 2.05} />
+  </>
+}
+
+export default function VirtualLab() {
+  const [voltage, setVoltage] = useState(9)
+  const [resistance, setResistance] = useState(1000)
+  const [connected, setConnected] = useState(true)
+  const currentMa = connected ? voltage / resistance * 1000 : 0
+  const lit = connected && currentMa > 1.5 && currentMa < 25
+
+  return <div className="virtual-lab">
+    <div className="lab-intro-row">
+      <div><div className="eyebrow">DEIN ERSTES EXPERIMENT</div><h2>Bring die LED zum Leuchten</h2><p>Verändere die Werte und beobachte, wie sich der Strom im Stromkreis verändert.</p></div>
+      <span className="pill current">3D · EXPERIMENT 01</span>
+    </div>
+    <div className="lab-workspace">
+      <div className="lab-canvas-wrap">
+        <div className="canvas-hint">3D-ANSICHT · ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</div>
+        <Canvas shadows camera={{ position: [4.1, 3.2, 4.8], fov: 42 }}>
+          <Scene lit={lit} />
+        </Canvas>
+        <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{lit ? 'LED leuchtet' : connected ? 'LED aus – Strom prüfen' : 'Stromkreis unterbrochen'}</div>
+      </div>
+      <aside className="lab-controls">
+        <div className="control-heading"><Zap size={17}/> <strong>Schaltung steuern</strong></div>
+        <label className="lab-range-label"><span>Spannung</span><b>{voltage} V</b></label>
+        <input type="range" min="3" max="12" step="1" value={voltage} onChange={e => setVoltage(Number(e.target.value))}/>
+        <div className="range-ends"><span>3 V</span><span>12 V</span></div>
+        <label className="lab-range-label"><span>Widerstand</span><b>{resistance >= 1000 ? (resistance / 1000).toFixed(1) + ' kΩ' : resistance + ' Ω'}</b></label>
+        <input type="range" min="220" max="2200" step="10" value={resistance} onChange={e => setResistance(Number(e.target.value))}/>
+        <div className="range-ends"><span>220 Ω</span><span>2,2 kΩ</span></div>
+        <button className={connected ? 'circuit-toggle connected' : 'circuit-toggle'} onClick={() => setConnected(!connected)}>{connected ? 'Stromkreis unterbrechen' : 'Stromkreis schließen'}</button>
+        <button className="reset-lab" onClick={() => { setVoltage(9); setResistance(1000); setConnected(true) }}><RotateCcw size={14}/> Zurücksetzen</button>
+      </aside>
+    </div>
+    <div className="lab-readouts">
+      <div><span><Activity size={14}/> Stromstärke</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I = U / R</small></div>
+      <div><span><Zap size={14}/> Spannung</span><strong>{voltage} V</strong><small>Spannungsquelle</small></div>
+      <div><span><Lightbulb size={14}/> LED-Status</span><strong>{lit ? 'Leuchtet' : 'Aus'}</strong><small>{lit ? 'Modellbereich erreicht' : 'Kein sichtbares Leuchten'}</small></div>
+    </div>
+    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V und {resistance} Ω ergibt das Ohmsche Gesetz rechnerisch {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird hier als Anzeige mit einem vereinfachten Strombereich dargestellt. Eine reale LED benötigt eine passende Vorwärtsspannung und Strombegrenzung; die exakte Kennlinie wird in einem späteren Experiment ergänzt.</small></div>
+  </div>
+}
