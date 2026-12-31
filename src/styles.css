@@ -189,3 +189,14 @@
 .sandbox-fullscreen .sandbox-inspector label{font-size:10px}
 @media(max-width:900px){.sandbox-fullscreen .sandbox-layout{grid-template-columns:180px minmax(0,1fr)}.sandbox-fullscreen .sandbox-inspector{grid-column:1/-1}}
 @media(max-width:650px){.sandbox-fullscreen{inset:0;padding:12px;border-radius:0}.sandbox-fullscreen .sandbox-topline{display:block}.sandbox-fullscreen .sandbox-actions{margin-top:12px}.sandbox-fullscreen .sandbox-layout{grid-template-columns:1fr}.sandbox-fullscreen .sandbox-board{height:calc(100vh - 390px);min-height:320px}.sandbox-fullscreen .sandbox-inspector{grid-column:auto}}
+
+
+/* Sandbox viewport and navigation */
+.sandbox-stage{position:absolute;left:0;top:0;width:850px;height:460px;transform-origin:top left;will-change:transform}
+.sandbox-board{cursor:grab}
+.sandbox-board:active{cursor:grabbing}
+.sandbox-stage .sandbox-part{cursor:grab}
+.sandbox-actions button:focus-visible,.sandbox-library-item:focus-visible,.sandbox-inspector button:focus-visible{outline:2px solid #b6aaff;outline-offset:2px}
+.sandbox-actions button[title]{min-width:34px;justify-content:center}
+.sandbox-fullscreen .sandbox-board{height:calc(100vh - 220px)}
+@media(max-width:650px){.sandbox-actions button{padding:8px}.sandbox-fullscreen .sandbox-board{height:calc(100vh - 390px)}}
