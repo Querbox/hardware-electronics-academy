@@ -1,50 +1,113 @@
+export type LearningResource = {
+  title: string
+  kind: 'Video' | 'Lesetext'
+  url: string
+  note: string
+  duration?: string
+}
+
 export type LessonSection = {
   heading: string
   body: string
+  example?: string
   takeaway?: string
+  commonMistake?: string
+  resources?: LearningResource[]
 }
 
 export const academyModules = [
-  { number: '01', title: 'Elektronik verstehen', detail: 'Spannung, Strom, Widerstand und einfache Stromkreise', progress: 20, status: 'Aktuell' },
-  { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren und Multimeter', progress: 0, status: 'Als Nächstes' },
-  { number: '03', title: 'Mikrocontroller', detail: 'XIAO, GPIO, Sensoren und erste Programme', progress: 0, status: 'Geplant' },
+  { number: '01', title: 'Elektronik verstehen', detail: 'Ladung, Spannung, Strom, Widerstand und einfache Stromkreise', progress: 20, status: 'Aktuell' },
+  { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren, Transistoren und Multimeter', progress: 0, status: 'Als Nächstes' },
+  { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme', progress: 0, status: 'Geplant' },
   { number: '04', title: 'Kommunikation & Systeme', detail: 'Bluetooth LE, I²C, SPI, UART und Funk', progress: 0, status: 'Geplant' },
   { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', progress: 0, status: 'Geplant' },
-  { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und Fehlersuche', progress: 0, status: 'Geplant' },
+  { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und systematische Fehlersuche', progress: 0, status: 'Geplant' },
 ] as const
 
 export const firstLesson = {
   title: 'Strom, Spannung und Widerstand',
-  duration: 'ca. 15 Minuten',
-  introduction: 'Elektronik beginnt mit drei Grundgrößen. Wenn du sie verstehst, kannst du viele einfache Schaltungen nachvollziehen und später selbst berechnen.',
+  duration: 'ca. 35–45 Minuten inklusive Videos und Übungen',
+  introduction: 'In dieser Lektion lernst du die drei wichtigsten elektrischen Grundgrößen kennen. Du sollst danach nicht nur Formeln wiederholen, sondern erklären können, was in einem einfachen Gleichstromkreis passiert und wie du erste Werte berechnest.',
+  learningGoals: [
+    'Spannung, Stromstärke und Widerstand mit Symbol und Einheit benennen.',
+    'Erklären, warum ein Stromkreis geschlossen sein muss.',
+    'Das Ohmsche Gesetz nach U, I oder R umstellen und mit Einheiten rechnen.',
+    'Die Grenzen des Wasservergleichs und des Ohmschen Gesetzes erkennen.'
+  ],
   sections: [
     {
-      heading: '1. Spannung – der elektrische Antrieb',
-      body: 'Spannung wird in Volt (V) gemessen. Sie beschreibt den Unterschied im elektrischen Potenzial zwischen zwei Punkten. Als grobes Bild kannst du dir den Druck in einer Wasserleitung vorstellen: Spannung ist der Antrieb, der Ladungen durch einen Stromkreis bewegen kann.',
-      takeaway: 'Merke: Spannung wird in Volt (V) angegeben.'
+      heading: '1. Was bewegt sich in einem Stromkreis?',
+      body: 'Materie besteht aus Atomen. In metallischen Leitern gibt es Elektronen, die sich bewegen können. Eine elektrische Stromstärke entsteht, wenn elektrische Ladung durch einen Querschnitt transportiert wird. Die Ladungsmenge Q wird in Coulomb (C) gemessen; die Stromstärke I beschreibt Ladung pro Zeit: I = ΔQ / Δt. Ein Ampere entspricht einem Coulomb pro Sekunde.',
+      example: 'Fließen in einer Sekunde 2 Coulomb Ladung durch einen Leiterquerschnitt, beträgt die Stromstärke 2 A.',
+      takeaway: 'Stromstärke I = transportierte Ladung pro Zeit. Einheit: Ampere (A).',
+      commonMistake: 'Strom wird nicht „verbraucht“ wie Wasser aus einem Tank. In einem unverzweigten, stationären Stromkreis ist die Stromstärke an allen Stellen gleich. Elektrische Energie wird im Verbraucher umgewandelt.',
+      resources: [
+        { title: 'Wie funktioniert ein Stromkreis?', kind: 'Video', url: 'https://www.youtube.com/watch?v=cLzdbPXMXmk', note: 'Serlo-Erklärung zu Ladungsträgern, Widerstand und Stromkreis.' },
+        { title: 'Elektrischer Strom – Grundlagen', kind: 'Video', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Auf der Seite im Abschnitt „Grundlagen“ das Video „Elektrischer Strom“ auswählen.' }
+      ]
     },
     {
-      heading: '2. Strom – die Bewegung elektrischer Ladung',
-      body: 'Stromstärke wird in Ampere (A) gemessen. Sie beschreibt, wie viel elektrische Ladung pro Sekunde durch einen Leiter fließt. In unserem Wasserbild entspricht das ungefähr der Durchflussmenge.',
-      takeaway: 'Merke: Stromstärke wird in Ampere (A) angegeben.'
+      heading: '2. Spannung – Unterschied im elektrischen Potenzial',
+      body: 'Die elektrische Spannung U ist die Potenzialdifferenz zwischen zwei Punkten. Sie gibt an, wie viel Energie pro Ladungsmenge übertragen werden kann: 1 Volt entspricht 1 Joule pro Coulomb. Spannung wird immer zwischen zwei Punkten gemessen – eine einzelne Stelle hat nicht „einfach so“ eine Spannung.',
+      example: 'Eine ideale 9-V-Batterie stellt zwischen ihren Anschlüssen eine Potenzialdifferenz von 9 V bereit. Ob Strom fließt, hängt zusätzlich davon ab, ob ein leitender Stromkreis angeschlossen ist.',
+      takeaway: 'Spannung U = Energie pro Ladung. Einheit: Volt (V).',
+      commonMistake: 'Spannung und Strom sind nicht dasselbe. Eine Spannungsquelle kann Spannung anliegen haben, obwohl der Stromkreis offen ist und praktisch kein Strom fließt.',
+      resources: [
+        { title: 'Elektrische Spannung und Potential', kind: 'Video', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Im Bereich „Grundlagen“ das Video zur elektrischen Spannung öffnen.' },
+        { title: 'Spannung, Strom und Widerstand', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/grd/2803021.htm', note: 'Nachschlageartikel zu den drei Grundgrößen.' }
+      ]
     },
     {
-      heading: '3. Widerstand – die Begrenzung',
-      body: 'Ein Widerstand bremst den Stromfluss. Sein Wert wird in Ohm (Ω) angegeben. Ein größerer Widerstand bedeutet bei gleicher Spannung einen kleineren Strom.',
-      takeaway: 'Merke: Widerstand wird in Ohm (Ω) angegeben.'
+      heading: '3. Widerstand – wie stark der Strom begrenzt wird',
+      body: 'Der elektrische Widerstand R beschreibt, wie stark ein Bauteil den Strom bei einer gegebenen Spannung begrenzt. Für einen ohmschen Widerstand gilt R = U / I. Die Einheit ist Ohm (Ω). Bei gleicher Spannung führt ein größerer Widerstand zu einem kleineren Strom.',
+      example: 'Bei 5 V an 100 Ω fließen 0,05 A = 50 mA. Bei 200 Ω und denselben 5 V sind es nur 25 mA.',
+      takeaway: 'Widerstand R = Spannung geteilt durch Stromstärke. Einheit: Ohm (Ω).',
+      commonMistake: 'Ein Widerstand ist nicht dasselbe wie ein Strombegrenzer mit beliebigem Verhalten. Das Ohmsche Gesetz beschreibt lineare ohmsche Widerstände; Dioden und LEDs haben eine nichtlineare Kennlinie.',
+      resources: [
+        { title: 'Widerstand und Ohmsches Gesetz – Conrad Academy', kind: 'Video', url: 'https://www.youtube.com/watch?v=d66YUs-H-UQ', note: 'Praktische Einführung mit Messbeispiel.' },
+        { title: 'Widerstände und ihre Kennlinien', kind: 'Video-Sammlung', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Im Abschnitt „Gleichstromtechnik“ passende Videos auswählen.' }
+      ]
     },
     {
-      heading: '4. Das Ohmsche Gesetz',
-      body: 'Spannung, Strom und Widerstand hängen zusammen: U = R · I. Du kannst damit eine unbekannte Größe berechnen, wenn die beiden anderen bekannt sind. Beispiel: 9 Volt an 1.000 Ohm ergeben 0,009 Ampere – also 9 Milliampere.',
-      takeaway: 'Merke: I = U / R. Einheiten immer passend umrechnen.'
+      heading: '4. Das Ohmsche Gesetz sicher anwenden',
+      body: 'Für einen ohmschen Widerstand bei gleichbleibenden physikalischen Bedingungen gilt U = R · I. Daraus folgen I = U / R und R = U / I. Prüfe vor dem Rechnen, welche Größe gesucht ist, setze die Werte mit Einheiten ein und kontrolliere, ob die Größenordnung plausibel ist.',
+      example: 'Gegeben: U = 9 V und R = 1.000 Ω. Gesucht: I. Rechnung: I = U / R = 9 V / 1.000 Ω = 0,009 A = 9 mA. Milliampere sind ein Tausendstel Ampere.',
+      takeaway: 'URI-Merksatz: U = R · I. Für den Strom: I = U / R.',
+      commonMistake: 'Einheiten nicht vermischen: 1 kΩ = 1.000 Ω und 1 mA = 0,001 A. Außerdem gilt die einfache lineare Beziehung nicht pauschal für jedes elektronische Bauteil.',
+      resources: [
+        { title: 'Ohmsches Gesetz einfach erklärt – #Sogeht', kind: 'Video', url: 'https://www.youtube.com/watch?v=T5o-STnGTqk', note: 'Anschauliche Erklärung von U, R und I durch einen Elektromeister.' },
+        { title: 'Ohmsches Gesetz – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/grd/0201113.htm', note: 'Formeln, Messreihen und Grenzen für ohmsche Widerstände.' }
+      ]
     },
     {
-      heading: '5. Ein Stromkreis muss geschlossen sein',
-      body: 'Damit Strom fließen kann, braucht es einen geschlossenen leitenden Weg von einer Spannungsquelle zurück zu ihr. Wird der Schalter geöffnet oder eine Leitung unterbrochen, ist der Stromkreis offen und der Stromfluss stoppt.'
+      heading: '5. Der geschlossene Stromkreis',
+      body: 'Ein einfacher Stromkreis besteht mindestens aus einer Spannungsquelle, leitenden Verbindungen und einem Verbraucher. Der leitende Weg muss geschlossen sein. Ein geöffneter Schalter unterbricht den Weg: Der Stromfluss stoppt. Bei einem Kurzschluss wird die Quelle nahezu ohne vorgesehenen Verbraucher über einen sehr kleinen Widerstand verbunden – dabei können gefährlich hohe Ströme entstehen.',
+      example: 'Batterie → Draht → Lampe → Draht → zurück zur Batterie: Der Weg ist geschlossen. Wird eine Leitung getrennt, ist der Stromkreis offen.',
+      takeaway: 'Eine Spannungsquelle allein garantiert keinen Stromfluss. Der Stromkreis muss geschlossen sein.',
+      commonMistake: 'Eine Batterie niemals absichtlich direkt mit einem Draht kurzschließen. Auch Kleinspannungs-Akkus können sehr hohe Ströme liefern und heiß werden.',
+      resources: [
+        { title: 'Einfacher Stromkreis & Ohmsches Gesetz', kind: 'Lesetext / Video', url: 'https://hubbs.schule/mediathek/einfacher-elektrischer-stromkreis-ohmsches-gesetz', note: 'Deutschsprachiges Lernvideo (8:40 min) mit Spannungsquelle, Stromstärke und Widerstand.' },
+        { title: 'Stromkreis – das Ohmsche Gesetz', kind: 'Lesetext / Video', url: 'https://de.serlo.org/mathe/24417/stromkreis-das-ohmsche-gesetz', note: 'Freie Lernressource mit Erklärung und Video.' }
+      ]
+    },
+    {
+      heading: '6. Das Wassermodell – hilfreich, aber nicht perfekt',
+      body: 'Als erste Vorstellung kann ein Wasserkreislauf helfen: Spannung ähnelt einem Druckunterschied, Stromstärke der Durchflussmenge und Widerstand einer Engstelle. Das Modell ist aber nur eine Analogie. Elektrische Felder und Ladungsträger verhalten sich nicht in jeder Hinsicht wie Wasser in einem Rohr. Nutze das Modell zum Einstieg und wechsle bei tieferen Fragen zur physikalischen Erklärung.',
+      takeaway: 'Analogien helfen beim Einstieg – sie ersetzen keine genaue physikalische Beschreibung.'
     }
   ] satisfies LessonSection[],
-  question: 'An einer Spannung von 6 V liegt ein Widerstand von 1.000 Ω. Wie groß ist der Strom?',
-  answers: ['0,006 A (6 mA)', '6 A', '600 A'],
+  practice: [
+    { prompt: 'An 100 Ω liegen 5 V. Wie groß ist der Strom?', solution: 'I = 5 V / 100 Ω = 0,05 A = 50 mA.' },
+    { prompt: 'Durch 220 Ω fließen 0,02 A. Welche Spannung liegt am Widerstand?', solution: 'U = R · I = 220 Ω · 0,02 A = 4,4 V.' },
+    { prompt: 'An 12 V fließen 0,03 A durch einen ohmschen Widerstand. Wie groß ist R?', solution: 'R = U / I. Setze den tatsächlichen Strom in Ampere ein und berechne den Widerstand in Ohm.' }
+  ],
+  question: 'An einer Spannung von 6 V liegt ein ohmscher Widerstand von 1.000 Ω. Wie groß ist der Strom?',
+  answers: ['0,006 A (6 mA)', '0,06 A (60 mA)', '0,6 A (600 mA)'],
   correctAnswer: 0,
-  explanation: 'I = U / R = 6 V / 1.000 Ω = 0,006 A. Das entspricht 6 Milliampere.'
+  explanation: 'I = U / R = 6 V / 1.000 Ω = 0,006 A. Weil 1 A = 1.000 mA sind, entspricht das 6 mA.',
+  furtherReading: [
+    { title: 'Ohmsches Gesetz – Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/sites/grd/0201113.htm', note: 'Fachliche Vertiefung mit Messreihen und Kennlinien.' },
+    { title: 'Elektrotechnik einfach erklärt – Videoübersicht', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Thematisch sortierte Videos zu Grundlagen, Bauteilen, Arduino und Messgeräten.' },
+    { title: 'Serlo: Stromkreis und Ohmsches Gesetz', url: 'https://de.serlo.org/mathe/24417/stromkreis-das-ohmsche-gesetz', note: 'Kostenlose Lernressource mit CC BY-SA 4.0 gekennzeichnetem Material.' }
+  ]
 }
