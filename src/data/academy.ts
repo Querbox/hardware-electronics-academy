@@ -99,7 +99,7 @@ export const firstLesson = {
   practice: [
     { prompt: 'An 100 Ω liegen 5 V. Wie groß ist der Strom?', solution: 'I = 5 V / 100 Ω = 0,05 A = 50 mA.' },
     { prompt: 'Durch 220 Ω fließen 0,02 A. Welche Spannung liegt am Widerstand?', solution: 'U = R · I = 220 Ω · 0,02 A = 4,4 V.' },
-    { prompt: 'An 12 V fließen 0,03 A durch einen ohmschen Widerstand. Wie groß ist R?', solution: 'R = U / I. Setze den tatsächlichen Strom in Ampere ein und berechne den Widerstand in Ohm.' }
+    { prompt: 'An 12 V fließen 0,03 A durch einen ohmschen Widerstand. Wie groß ist R?', solution: 'R = U / I = 12 V / 0,03 A = 400 Ω. Der Widerstand beträgt 400 Ohm.' }
   ],
   question: 'An einer Spannung von 6 V liegt ein ohmscher Widerstand von 1.000 Ω. Wie groß ist der Strom?',
   answers: ['0,006 A (6 mA)', '0,06 A (60 mA)', '0,6 A (600 mA)'],
