@@ -3,6 +3,7 @@ import LabHub from './components/LabHub'
 import LessonExperience from './components/LessonExperience'
 import ComponentsLessonExperience from './components/ComponentsLessonExperience'
 import MicrocontrollerLessonExperience from './components/MicrocontrollerLessonExperience'
+import ProjectWorkbench from './components/ProjectWorkbench'
 import { academyModules, firstLesson, secondLesson, thirdLesson } from './data/academy'
 import {
   Activity, BookOpen, CircuitBoard, Compass, FlaskConical,
@@ -107,6 +108,10 @@ function App() {
               <a className="project-source-link" href="https://chatgpt.com/share/6b382514-eb64-83eb-8216-a0a34d17babe?ogimg=plain" target="_blank" rel="noreferrer">Ursprüngliches Konzept öffnen ↗</a>
             </div>
           </article>
+          <ProjectWorkbench
+            onOpenAcademy={(module) => { setSection('academy'); setActiveModule(module); setShowLesson(true); setAnswer(null) }}
+            onOpenComponents={() => setSection('components')}
+          />
         </div>}
         <footer>HARDWARE & ELECTRONICS ACADEMY <span>Eine Idee. Viele Experimente.</span></footer>
       </main>
