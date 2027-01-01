@@ -4,6 +4,7 @@ import LessonExperience from './components/LessonExperience'
 import ComponentsLessonExperience from './components/ComponentsLessonExperience'
 import MicrocontrollerLessonExperience from './components/MicrocontrollerLessonExperience'
 import ProjectWorkbench from './components/ProjectWorkbench'
+import Gamification, { awardLearningXP } from './components/Gamification'
 import { academyModules, firstLesson, secondLesson, thirdLesson } from './data/academy'
 import {
   Activity, BookOpen, CircuitBoard, Compass, FlaskConical,
@@ -57,11 +58,12 @@ function App() {
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menü öffnen"><Menu /></button>
           <div className="breadcrumb">H&E ACADEMY <span>/</span> {current?.label.toUpperCase()}</div>
-          <div className="top-actions"><div className="status-dot" /> <span>Dein Lernplatz</span><button className="search-button" aria-label="Suche"><Search size={18} /></button></div>
+          <div className="top-actions"><Gamification compact /><div className="status-dot" /> <span>Dein Lernplatz</span><button className="search-button" aria-label="Suche"><Search size={18} /></button></div>
         </header>
 
         {section === 'overview' && <div className="page">
           <div className="welcome-row"><div><div className="eyebrow">DEIN EINSTIEG IN DIE ELEKTRONIK</div><h1>Hallo Fabi. <span>Bereit, etwas zu bauen?</span></h1><p className="lead">Verstehe, wie elektronische Dinge funktionieren – und entwickle Schritt für Schritt deine eigenen Ideen.</p></div><div className="hero-symbol"><CircuitBoard size={54} strokeWidth={1.1} /><span className="symbol-pulse" /></div></div>
+          <Gamification />
           <section className="progress-honesty"><div className="stat-icon purple"><Activity size={19} /></div><div><strong>Lernfortschritt wird noch nicht erfasst</strong><p>Wir zeigen erst dann Prozentwerte und Lernzeiten an, wenn abgeschlossene Lektionen tatsächlich gespeichert werden.</p></div></section>
           <section className="section-heading"><div><div className="eyebrow">WEITERLERNEN</div><h2>Dein Lernpfad</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
           <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 3 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{index < 3 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung'}</div></div><span className="module-arrow">→</span></button>)}</div>
@@ -83,9 +85,9 @@ function App() {
             {activeModule === 1 ? <LessonExperience sections={firstLesson.sections} /> : activeModule === 2 ? <ComponentsLessonExperience sections={secondLesson.sections} /> : <MicrocontrollerLessonExperience sections={thirdLesson.sections} />}
             <section className="practice-card"><div className="eyebrow">SELBST ÜBEN</div><h2>Wende dein Wissen an</h2>{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
             <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>
-            <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).question}</p><div className="quiz-options">{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => setAnswer(index)}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
+            <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).question}</p><div className="quiz-options">{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => { setAnswer(index); const lesson = activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson; if (index === lesson.correctAnswer) awardLearningXP(10, 'quiz') }}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
               {answer !== null && <div className={answer === (activeModule === 1 ? firstLesson.correctAnswer : activeModule === 2 ? secondLesson.correctAnswer : thirdLesson.correctAnswer) ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === (activeModule === 1 ? firstLesson.correctAnswer : activeModule === 2 ? secondLesson.correctAnswer : thirdLesson.correctAnswer) ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Formel noch einmal an.'}<p>{(activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : thirdLesson).explanation}</p></div>}
-              <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => setShowLesson(false)}>Lektion abschließen <span>→</span></button>
+              <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => { awardLearningXP(40, 'lesson'); setShowLesson(false) }}>Lektion abschließen <span>→</span></button>
             </section>
           </div>}
         </div>}
