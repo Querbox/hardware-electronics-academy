@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Flame, Gem, Star, Trophy, Zap } from 'lucide-react'
 
-type Profile = { xp: number; streak: number; lastVisit: string; earned: string[]; completed: string[] }
+type Profile = { xp: number; streak: number; lastVisit: string; earned: string[]; completed: string[]; claimed: string[] }
 const KEY = 'he-academy-gamification-v1'
 const badges = [
   { id: 'first-steps', name: 'Erster Schritt', description: 'Sammle deine ersten 25 XP.', icon: '🌱', test: (p: Profile) => p.xp >= 25 },
@@ -10,13 +10,13 @@ const badges = [
   { id: 'quiz', name: 'Wissensblitz', description: 'Schließe einen Wissenscheck erfolgreich ab.', icon: '⚡', test: (p: Profile) => p.completed.includes('quiz') },
   { id: 'lesson', name: 'Grundlagen gelegt', description: 'Schließe eine Lektion ab.', icon: '📘', test: (p: Profile) => p.completed.includes('lesson') },
 ]
-const initial: Profile = { xp: 0, streak: 1, lastVisit: '', earned: [], completed: [] }
+const initial: Profile = { xp: 0, streak: 1, lastVisit: '', earned: [], completed: [], claimed: [] }
 function readProfile(): Profile {
   try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return initial }
 }
 function levelFor(xp: number) { return Math.floor(xp / 100) + 1 }
-export function awardLearningXP(amount: number, reason: 'quiz' | 'lesson' | 'experiment' | 'project' = 'experiment') {
-  window.dispatchEvent(new CustomEvent('he-academy-xp', { detail: { amount, reason } }))
+export function awardLearningXP(amount: number, reason: 'quiz' | 'lesson' | 'experiment' | 'project' = 'experiment', key?: string) {
+  window.dispatchEvent(new CustomEvent('he-academy-xp', { detail: { amount, reason, key } }))
 }
 
 export default function Gamification({ compact = false }: { compact?: boolean }) {
@@ -32,10 +32,12 @@ export default function Gamification({ compact = false }: { compact?: boolean })
       return next
     })
     const handle = (event: Event) => {
-      const detail = (event as CustomEvent<{ amount: number; reason: string }>).detail
+      const detail = (event as CustomEvent<{ amount: number; reason: string; key?: string }>).detail
       setProfile(previous => {
+        if (detail.key && previous.claimed.includes(detail.key)) return previous
         const completed = detail.reason === 'quiz' || detail.reason === 'lesson' ? [...new Set([...previous.completed, detail.reason])] : previous.completed
-        const next = { ...previous, xp: previous.xp + detail.amount, completed }
+        const claimed = detail.key ? [...previous.claimed, detail.key] : previous.claimed
+        const next = { ...previous, xp: previous.xp + detail.amount, completed, claimed }
         next.earned = badges.filter(b => b.test(next)).map(b => b.id)
         localStorage.setItem(KEY, JSON.stringify(next))
         setNotice(`+${detail.amount} XP · ${detail.reason === 'quiz' ? 'Wissenscheck' : detail.reason === 'lesson' ? 'Lektion' : detail.reason === 'project' ? 'Projekt' : 'Experiment'}`)
