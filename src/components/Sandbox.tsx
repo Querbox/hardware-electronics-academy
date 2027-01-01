@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { awardLearningXP } from './Gamification'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Battery, Cable, Cpu, Lightbulb, Plus, RotateCw, Trash2, Zap, Radio, ToggleLeft, Gauge, CircuitBoard, Maximize2, Minimize2 } from 'lucide-react'
 
@@ -101,6 +102,7 @@ export default function Sandbox() {
       value: item.value,
     }])
     setSelected(id)
+    if (parts.length === 0) awardLearningXP(5, 'experiment', 'sandbox-first-part')
     setNextId(value => value + 1)
   }
 
@@ -175,6 +177,7 @@ export default function Sandbox() {
     )
     if (!duplicate) {
       setWires(previous => [...previous, { id: nextWireId, from: wireStart, to: pin }])
+      if (wires.length === 0) awardLearningXP(10, 'experiment', 'sandbox-first-wire')
       setNextWireId(value => value + 1)
     }
     setWireStart(null)
