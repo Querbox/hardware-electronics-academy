@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { awardLearningXP } from './Gamification'
-import { Battery, Cpu, Gauge, Lightbulb, Radio, Zap } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
 
 type Part = {
   id: string
