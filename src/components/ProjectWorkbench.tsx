@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Battery, BookOpen, CheckCircle2, CircuitBoard, Cpu, FlaskConical, Radio, Send, Smartphone, Wrench } from 'lucide-react'
 import LabHub from './LabHub'
+import { awardLearningXP } from './Gamification'
 
 type Props = {
   onOpenAcademy: (module: 1 | 2 | 3) => void
@@ -105,7 +106,7 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
 
       <section className="project-tool-card project-wide">
         <div className="project-tool-title"><div><span className="eyebrow">04 · UMSETZUNGSPLAN</span><h3>Meilensteine</h3></div><CheckCircle2 size={22}/></div>
-        <div className="project-milestones">{milestones.map((item, index) => <label key={item} className="project-milestone"><input type="checkbox" checked={done.includes(index)} onChange={event => setDone(previous => event.target.checked ? [...previous, index] : previous.filter(value => value !== index))}/><span><small>PHASE 0{index + 1}</small>{item}</span></label>)}</div>
+        <div className="project-milestones">{milestones.map((item, index) => <label key={item} className="project-milestone"><input type="checkbox" checked={done.includes(index)} onChange={event => { if (event.target.checked) { setDone(previous => previous.includes(index) ? previous : [...previous, index]); awardLearningXP(15, 'project', `lora-milestone-${index}`) } else setDone(previous => previous.filter(value => value !== index)) }}/><span><small>PHASE 0{index + 1}</small>{item}</span></label>)}</div>
       </section>
 
       <section className="project-tool-card project-wide">
