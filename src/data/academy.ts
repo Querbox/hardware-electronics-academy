@@ -18,8 +18,8 @@ export type LessonSection = {
 export const academyModules = [
   { number: '01', title: 'Elektronik verstehen', detail: 'Ladung, Spannung, Strom, Widerstand und einfache Stromkreise' , status: 'Verfügbar' },
   { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren, Transistoren und Multimeter' , status: 'Verfügbar' },
-  { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme' , status: 'In Vorbereitung' },
-  { number: '04', title: 'Kommunikation & Systeme', detail: 'Bluetooth LE, I²C, SPI, UART und Funk' , status: 'In Vorbereitung' },
+  { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme' , status: 'Verfügbar' },
+  { number: '04', title: 'Kommunikation & Systeme', detail: 'UART, I²C, SPI, Bluetooth Low Energy und Datenprotokolle' , status: 'Verfügbar' },
   { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', status: 'In Vorbereitung' },
   { number: '06', title: 'Eigene Hardwareprodukte', detail: 'Prototyping, Gehäuse, Tests und systematische Fehlersuche', status: 'In Vorbereitung' },
 ] as const
@@ -254,5 +254,88 @@ export const thirdLesson = {
     { title: 'Seeed Studio: XIAO nRF52840 Getting Started', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Anleitung und Pinout.' },
     { title: 'Seeed Studio: Pin Multiplexing', url: 'https://wiki.seeedstudio.com/XIAO-BLE-Sense-Pin-Multiplexing/', note: 'Pin-Funktionen und Schnittstellen.' },
     { title: 'Arduino Language Reference', url: 'https://docs.arduino.cc/language-reference/', note: 'Sprachreferenz für die ersten Programme.' }
+  ]
+}
+
+
+export const fourthLesson = {
+  title: 'Kommunikation: So tauschen elektronische Geräte Daten aus',
+  duration: 'ca. 60–75 Minuten inklusive Übungen',
+  introduction: 'Ein Mikrocontroller wird erst richtig vielseitig, wenn er mit Sensoren, Displays, anderen Controllern oder einem Smartphone kommunizieren kann. In dieser Lektion lernst du die Unterschiede zwischen UART, I²C, SPI und Bluetooth Low Energy kennen und kannst für einfache Projekte eine passende Schnittstelle auswählen.',
+  learningGoals: [
+    'Serielle Kommunikation und den Unterschied zwischen synchron und asynchron erklären.',
+    'UART, I²C und SPI anhand von Leitungen, Rollen und typischen Einsatzgebieten unterscheiden.',
+    'Die I²C-, UART- und SPI-Pins des XIAO nRF52840 anhand der Herstellerdokumentation zuordnen.',
+    'Bluetooth Low Energy mit Central-, Peripheral-, Service- und Characteristic-Begriffen einordnen.',
+    'Vor dem Verdrahten Spannung, gemeinsame Masse und Datenblatt prüfen.'
+  ],
+  sections: [
+    {
+      heading: '1. Warum brauchen Geräte Schnittstellen?',
+      body: 'Ein Sensor kann einen Messwert erfassen, ein Display kann Informationen anzeigen und ein Funkmodul kann Daten übertragen. Damit diese Bausteine zusammenarbeiten, brauchen sie eine definierte elektrische und logische Schnittstelle. Dazu gehören die verwendeten Leitungen, Signalpegel, das Timing und ein Protokoll, das festlegt, wie Daten interpretiert werden. Eine Verbindung passt nur dann, wenn beide Seiten dieselben elektrischen Bedingungen und dasselbe Kommunikationsverfahren unterstützen.',
+      example: 'Ein Mikrocontroller fragt einen Temperatursensor über I²C ab und sendet den Messwert anschließend per Bluetooth Low Energy an ein Smartphone.',
+      takeaway: 'Eine Schnittstelle beschreibt, wie Geräte elektrisch und logisch Daten austauschen.',
+      commonMistake: 'Gleiche Stecker oder ähnlich aussehende Pins bedeuten nicht automatisch Kompatibilität. Spannung, Pinbelegung und Protokoll müssen zusammenpassen.'
+    },
+    {
+      heading: '2. UART – einfach und direkt',
+      body: 'UART steht für Universal Asynchronous Receiver/Transmitter. Die Übertragung erfolgt asynchron: Sender und Empfänger vereinbaren vorab Parameter wie Baudrate, Datenbits, Parität und Stoppbits. Typisch sind TX (Transmit) und RX (Receive); TX des einen Geräts wird mit RX des anderen verbunden. Zusätzlich wird normalerweise eine gemeinsame Masse (GND) benötigt. UART ist eine Punkt-zu-Punkt-Verbindung und benötigt keine separate Taktleitung.',
+      example: 'Zwei Mikrocontroller können mit 9.600 Baud kommunizieren. TX von Gerät A geht an RX von Gerät B, RX von A an TX von B und GND wird verbunden. Beide Seiten müssen dieselben seriellen Einstellungen verwenden.',
+      takeaway: 'UART: TX/RX plus GND, kein gemeinsamer Takt, passende Baudrate auf beiden Seiten.',
+      commonMistake: 'TX nicht mit TX verbinden. Außerdem müssen die Logikpegel kompatibel sein; ein 5-V-TX-Signal darf nicht ungeprüft an einen 3,3-V-Eingang.'
+    },
+    {
+      heading: '3. I²C – mehrere Bausteine über zwei Signalleitungen',
+      body: 'I²C (Inter-Integrated Circuit) ist ein synchroner Bus. SDA überträgt die Daten, SCL liefert den Takt. Geräte teilen sich die beiden Busleitungen; jedes Gerät besitzt üblicherweise eine Adresse, über die es angesprochen wird. Klassisch arbeitet ein Controller als Bus-Master und startet die Kommunikation, während ein adressiertes Target antwortet. I²C-Leitungen benötigen Pull-up-Widerstände. Auf vielen Breakout-Modulen sind diese bereits vorhanden – prüfe das Schaltbild oder Datenblatt, bevor du zusätzliche Widerstände einsetzt.',
+      example: 'Ein Mikrocontroller liest einen Sensor und steuert ein kleines OLED-Display über denselben I²C-Bus. Beide Geräte sind an SDA, SCL, Versorgung und GND angeschlossen, benötigen aber unterschiedliche I²C-Adressen.',
+      takeaway: 'I²C: SDA + SCL, geteilte Busleitungen, Geräteadressen und Pull-ups.',
+      commonMistake: 'Zwei Geräte mit derselben Adresse können Konflikte verursachen. Auch zu viele parallel geschaltete Pull-ups können den Bus elektrisch zu stark belasten.'
+    },
+    {
+      heading: '4. SPI – schnell mit separaten Signalen',
+      body: 'SPI (Serial Peripheral Interface) ist ein synchroner serieller Bus. Übliche Signale sind SCK (Takt), MOSI (Daten vom Controller zum Peripheriegerät), MISO (Daten zurück) und CS/SS (Chip Select). Mehrere Geräte können Takt- und Datenleitungen teilen; jedes Gerät benötigt in der üblichen Verdrahtung eine eigene Chip-Select-Leitung. SPI hat kein einheitliches Adressierungssystem wie I²C. Taktmodus, Frequenz und Datenreihenfolge müssen zum jeweiligen Baustein passen.',
+      example: 'Ein Mikrocontroller steuert ein Display und einen Speicherchip. SCK, MOSI und gegebenenfalls MISO werden geteilt; über separate CS-Leitungen wird jeweils nur das gewünschte Gerät ausgewählt.',
+      takeaway: 'SPI: SCK, MOSI, MISO und meist eine eigene CS-Leitung pro Gerät.',
+      commonMistake: 'MOSI und MISO nicht verwechseln. Die Bezeichnungen beziehen sich auf die Controller-Seite; bei manchen Datenblättern werden die Signale auch als COPI/CIPO bezeichnet.'
+    },
+    {
+      heading: '5. Bluetooth Low Energy – Funk für kurze Datenpakete',
+      body: 'Bluetooth Low Energy (BLE) ist für energieeffiziente Funkverbindungen ausgelegt. Geräte können beispielsweise beim Advertising ihre Anwesenheit und bestimmte Informationen bekanntgeben. Ein Central-Gerät kann eine Verbindung zu einem Peripheral aufbauen. Für strukturierte Daten wird häufig das GATT-Modell verwendet: Ein Service bündelt zusammengehörige Characteristics. Eine Characteristic enthält einen Wert und legt fest, ob er gelesen, geschrieben oder über Notifications gemeldet werden kann. BLE ist nicht dasselbe wie klassisches Bluetooth-Audio.',
+      example: 'Ein Sensor-Board stellt einen Service mit einer Temperatur-Characteristic bereit. Eine Smartphone-App verbindet sich als Central, liest den Wert oder abonniert Notifications, damit neue Messwerte automatisch gemeldet werden.',
+      takeaway: 'BLE: Advertising und Verbindungen; GATT organisiert Daten in Services und Characteristics.',
+      commonMistake: 'BLE garantiert keine beliebige Reichweite oder dauerhafte Verbindung. Funkumgebung, Sendeleistung, Intervall und Energiesparverhalten beeinflussen die Praxis.'
+    },
+    {
+      heading: '6. Welche Schnittstelle passt zu welchem Projekt?',
+      body: 'UART ist praktisch für Debug-Ausgaben, GPS-Module oder einfache Punkt-zu-Punkt-Verbindungen. I²C eignet sich für mehrere langsamere Sensoren oder Displays mit wenigen Leitungen. SPI wird häufig für Displays, Speicher und Peripherie verwendet, wenn höhere Datenraten oder ein einfaches schnelles Protokoll wichtig sind. BLE passt, wenn ein Gerät drahtlos mit Smartphone oder anderen BLE-Geräten kommunizieren soll. Die tatsächliche Auswahl hängt immer vom konkreten Bauteil, Datenblatt, Datenrate, Leitungslänge und Energiebedarf ab.',
+      example: 'Für einen kleinen Umweltsensor: I²C für den Sensor, BLE für die Smartphone-Verbindung und UART für Debug-Ausgaben während der Entwicklung.',
+      takeaway: 'Wähle die Schnittstelle nach Datenrate, Leitungsaufwand, Gerätezahl, Energiebedarf und Bauteilunterstützung.',
+      commonMistake: 'Nicht jede Schnittstelle ist für lange Kabel geeignet. I²C und SPI sind typischerweise Board-nahe Verbindungen; für längere Strecken braucht es ein dafür ausgelegtes Übertragungsverfahren.'
+    },
+    {
+      heading: '7. Schnittstellen am XIAO nRF52840',
+      body: 'Beim Seeed Studio XIAO nRF52840 sind laut Hersteller D4 als SDA und D5 als SCL für I²C ausgewiesen. D6 ist TX und D7 ist RX für UART. Für SPI sind D8 = SCK, D9 = MISO und D10 = MOSI vorgesehen. Die genaue Arduino-Pinbezeichnung und die verwendete Bibliothek müssen zum Boardpaket passen. Alle GPIOs arbeiten mit 3,3-V-Logik. Prüfe vor dem Anschluss zusätzlich das Datenblatt des externen Moduls und dessen Versorgungsspannung.',
+      example: 'Ein I²C-Sensor wird mit SDA an D4, SCL an D5, GND an GND und einer passenden Versorgung verbunden. Erst danach wird die Bibliothek so konfiguriert, dass sie den Bus des Boards verwendet.',
+      takeaway: 'XIAO nRF52840: I²C D4/D5, UART D6/D7, SPI D8/D9/D10 – immer Hersteller-Pinout und Bibliothek prüfen.',
+      commonMistake: 'Pinbelegungen anderer XIAO-Modelle oder anderer Mikrocontroller nicht ungeprüft übernehmen. Die 5-V-USB-Versorgung macht GPIOs nicht 5-V-tolerant.',
+      resources: [
+        { title: 'Seeed Studio: XIAO nRF52840 – Pin Map', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Zuordnung von D4/D5, UART und SPI sowie Hinweise zur Sense-Hardware.' },
+        { title: 'Arduino Language Reference', kind: 'Dokumentation', url: 'https://docs.arduino.cc/language-reference/', note: 'Grundlagen der Arduino-Programmierschnittstellen.' }
+      ]
+    }
+  ] satisfies LessonSection[],
+  practice: [
+    { prompt: 'Du möchtest zwei Mikrocontroller mit einer einfachen seriellen Punkt-zu-Punkt-Verbindung koppeln. Welche Schnittstelle eignet sich und wie verbindest du die Datenleitungen?', solution: 'UART. TX von Gerät A wird mit RX von Gerät B verbunden und RX von A mit TX von B. Zusätzlich GND verbinden und auf beiden Seiten dieselben seriellen Parameter einstellen.' },
+    { prompt: 'Ein Sensor und ein OLED-Display sollen über nur zwei gemeinsame Datenleitungen mit dem Mikrocontroller kommunizieren. Welche Schnittstelle ist naheliegend und was muss jedes Gerät typischerweise haben?', solution: 'I²C über SDA und SCL. Die Geräte benötigen unterschiedliche Adressen; Pull-ups und kompatible Pegel müssen vorhanden sein.' },
+    { prompt: 'Welche drei SPI-Signale teilen sich mehrere Geräte typischerweise und wie wählt der Controller ein einzelnes Gerät aus?', solution: 'SCK, MOSI und MISO werden typischerweise geteilt. Über eine separate CS/SS-Leitung wird das jeweilige Gerät ausgewählt.' },
+    { prompt: 'Welche Pins des XIAO nRF52840 sind laut Seeed-Dokumentation für I²C vorgesehen?', solution: 'D4 ist SDA und D5 ist SCL. Vor dem Aufbau die aktuelle Hersteller-Pinmap und das konkrete Board prüfen.' }
+  ],
+  question: 'Welche Aussage zu I²C ist richtig?',
+  answers: ['I²C nutzt SDA und SCL und adressiert Geräte typischerweise über Bus-Adressen.', 'I²C benötigt für jedes Gerät immer eine eigene MOSI- und MISO-Leitung.', 'I²C ist ein Funkstandard für Smartphone-Verbindungen.'],
+  correctAnswer: 0,
+  explanation: 'I²C ist ein synchroner Bus mit den Leitungen SDA und SCL. Geräte werden üblicherweise über Adressen angesprochen; Pull-ups gehören zur elektrischen Auslegung.',
+  furtherReading: [
+    { title: 'Seeed Studio: XIAO nRF52840 – Pin Map', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Pinbelegung für I²C, UART, SPI und weitere Funktionen.' },
+    { title: 'Arduino Language Reference', url: 'https://docs.arduino.cc/language-reference/', note: 'Referenz für den Einstieg in die Programmierung.' }
   ]
 }
