@@ -10,22 +10,22 @@ type Props = {
 type Message = { id: number; text: string; from: 'DU' | 'GERÄT B' }
 
 const materials = [
-  { id: 'mcu', name: 'Mikrocontroller', detail: 'z. B. ESP32 oder ein kompatibler Controller mit passendem LoRa-Funkmodul', group: 'Steuerung' },
-  { id: 'radio', name: 'LoRa-Transceiver', detail: 'Funkmodul passend zur gewählten Region und Antenne', group: 'Funk' },
+  { id: 'mcu', name: 'Mikrocontroller', detail: 'ESP32-Board mit passender LoRa-Funk-Hardware (z. B. integriertes LoRa-Board)', group: 'Steuerung' },
+  { id: 'radio', name: 'LoRa-Transceiver', detail: 'Bei einem ESP32-LoRa-Board eventuell bereits integriert; Frequenz passend zur Region', group: 'Funk' },
   { id: 'display', name: 'Kleines Display', detail: 'OLED oder monochromes Pixel-Display', group: 'Bedienung' },
   { id: 'buttons', name: 'Bedientasten', detail: 'Steuerkreuz und zwei Funktionstasten', group: 'Bedienung' },
-  { id: 'battery', name: 'Akku + Ladeschutz', detail: 'Zelle, Ladeelektronik und geeigneter Schutz', group: 'Energie' },
+  { id: 'battery', name: 'Akku + USB-C-Laden', detail: 'Akku, Ladeelektronik und Zellschutz – USB-C nicht direkt an die Zelle', group: 'Energie' },
   { id: 'antenna', name: 'Antenne', detail: 'Auf Funkmodul und Frequenz abgestimmt', group: 'Funk' },
   { id: 'case', name: 'Gehäuse', detail: '3D-Druck oder eigenes Gehäuse', group: 'Mechanik' },
 ]
 
 const milestones = [
-  'Anforderungen und Bedienkonzept festlegen',
-  'Funkmodul und Mikrocontroller auswählen',
-  'Ersten Funk-Test auf dem Tisch durchführen',
-  'Nachrichtenformat und Geräte-Adressen definieren',
-  'Display und Tasten integrieren',
-  'Akku-Laufzeit und Gehäuse testen',
+  'Zwei ESP32-LoRa-Geräte als Prototyp planen',
+  'Regionale Frequenz- und Funkregeln prüfen',
+  'Meshtastic-Firmware auf beiden Geräten testen',
+  'Ersten Nachrichtenaustausch durchführen',
+  'Pixel-Display, Tasten und Chatoberfläche integrieren',
+  'Akku, USB-C-Laden und Gehäuse testen',
 ]
 
 export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Props) {
@@ -36,7 +36,7 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
   const [inbox, setInbox] = useState<Message[]>([{ id: 1, from: 'GERÄT B', text: 'Verbindung bereit – Demo-Modus.' }])
   const [capacity, setCapacity] = useState(2000)
   const [averageCurrent, setAverageCurrent] = useState(20)
-  const [architecture, setArchitecture] = useState<'p2p' | 'lorawan'>('p2p')
+  const [architecture, setArchitecture] = useState<'mesh' | 'p2p' | 'lorawan'>('mesh')
   const byteCount = useMemo(() => new TextEncoder().encode(message).length, [message])
   const runtime = averageCurrent > 0 ? capacity / averageCurrent : 0
   const completed = Math.round(done.length / milestones.length * 100)
@@ -54,6 +54,12 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       <div className="project-progress-ring"><strong>{completed}%</strong><span>Projektplan</span></div>
     </div>
 
+    <div className="project-version-cards">
+      <article><span>VERSION 01</span><h3>Einfacher Prototyp</h3><strong>25–45 € / Gerät</strong><p>Funknachrichten mit zwei Entwicklungsboards testen.</p><small>Schwierigkeit 2/10</small></article>
+      <article><span>VERSION 02</span><h3>Eigenes Handheld</h3><strong>45–80 € / Gerät</strong><p>Display, Tasten, Akku und eigenes Gehäuse integrieren.</p><small>Schwierigkeit 5/10</small></article>
+      <article><span>VERSION 03</span><h3>Professioneller Nachbau</h3><strong>Preis offen</strong><p>Eigene Platine, robustes Gehäuse und Produktreife.</p><small>Schwierigkeit 7/10</small></article>
+    </div>
+    <div className="project-note project-meshtastic-note"><b>Software-Strategie:</b> Wir starten mit <a href="https://meshtastic.org/" target="_blank" rel="noreferrer">Meshtastic</a> als Open-Source-Basis. Erst wenn zwei Geräte zuverlässig kommunizieren, entwickeln wir schrittweise unsere eigene Retro-Oberfläche und prüfen, welche Firmware-Anpassungen sinnvoll sind. Kosten sind grobe Planwerte und hängen stark von Board, Display, Akku, Gehäuse und Versand ab.</div>
     <div className="project-tabs" role="tablist" aria-label="Projektbereiche">
       <button type="button" role="tab" aria-selected={tab === 'plan'} className={tab === 'plan' ? 'active' : ''} onClick={() => setTab('plan')}><Wrench size={16}/> Plan & Material</button>
       <button type="button" role="tab" aria-selected={tab === 'messages'} className={tab === 'messages' ? 'active' : ''} onClick={() => setTab('messages')}><Radio size={16}/> Nachrichten testen</button>
@@ -64,10 +70,10 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       <section className="project-tool-card project-wide">
         <div className="project-tool-title"><div><span className="eyebrow">01 · FUNKARCHITEKTUR</span><h3>Wie sollen die Geräte kommunizieren?</h3></div><Radio size={22}/></div>
         <div className="architecture-options">
-          <button type="button" className={architecture === 'p2p' ? 'architecture-option active' : 'architecture-option'} onClick={() => setArchitecture('p2p')}><strong>Direktgerät ↔ Direktgerät</strong><span>Beide Handgeräte senden und empfangen direkt. Kein Gateway und kein Internet nötig.</span><b>Empfohlen für den ersten Prototyp</b></button>
+          <button type="button" className={architecture === 'mesh' ? 'architecture-option active' : 'architecture-option'} onClick={() => setArchitecture('mesh')}><strong>Meshtastic · Mesh-Netzwerk</strong><span>Open-Source-Firmware. Geräte können Nachrichten über weitere Mesh-Knoten weiterleiten; WLAN oder Mobilfunk ist für den Funktransport nicht erforderlich.</span><b>Empfohlener Start: zwei kompatible Geräte</b></button><button type="button" className={architecture === 'p2p' ? 'architecture-option active' : 'architecture-option'} onClick={() => setArchitecture('p2p')}><strong>Eigene direkte LoRa-Verbindung</strong><span>Wir entwickeln später ein eigenes Protokoll zwischen zwei Geräten – ohne Meshtastic-Kompatibilität.</span><b>Mehr Firmware-Arbeit</b></button>
           <button type="button" className={architecture === 'lorawan' ? 'architecture-option active' : 'architecture-option'} onClick={() => setArchitecture('lorawan')}><strong>Über LoRaWAN</strong><span>Geräte funken zu einem Gateway und Netzwerkserver. Das ist sinnvoll, wenn mehrere Geräte und Infrastruktur beteiligt sind.</span><b>Mehr Infrastruktur erforderlich</b></button>
         </div>
-        <p className="project-note">Auswahl: {architecture === 'p2p' ? 'Direkte LoRa-Kommunikation (kein LoRaWAN).' : 'LoRaWAN mit Gateway und Netzwerkserver.'} Die Wahl beeinflusst Firmware, Nachrichtenformat und Energiebedarf.</p>
+        <p className="project-note">Auswahl: {architecture === 'mesh' ? 'Meshtastic-Mesh als Softwarebasis.' : architecture === 'p2p' ? 'Eigene direkte LoRa-Kommunikation.' : 'LoRaWAN mit Gateway und Netzwerkserver.'} Die Wahl beeinflusst Firmware, Nachrichtenformat und Energiebedarf.</p>
       </section>
 
       <section className="project-tool-card">
