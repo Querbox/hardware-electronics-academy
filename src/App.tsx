@@ -90,7 +90,24 @@ function App() {
         </div>}
         {section === 'lab' && <div className="page"><div className="eyebrow">INTERAKTIV LERNEN</div><h1>Virtual Lab</h1><p className="lead">Deine virtuelle Werkbank. Experimentiere mit Spannung und Widerstand und beobachte die Auswirkungen direkt in 3D.</p><LabHub /></div>}
         {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne die wichtigsten elektronischen Bauteile und ihre Aufgaben kennen.</p><div className="component-grid">{[['LED','Macht Strom sichtbar – sie leuchtet.','◉'],['Widerstand','Begrenzt den Strom in einem Stromkreis.','〰'],['Batterie','Stellt elektrische Spannung bereit.','▣'],['Kondensator','Speichert elektrische Ladung kurzzeitig.','Ⅱ']].map(([name,desc,symbol])=><div className="component-card" key={name}><div className="component-symbol">{symbol}</div><h3>{name}</h3><p>{desc}</p><span>Grundlagen · Bauteil</span></div>)}</div></div>}
-        {section === 'projects' && <div className="page"><div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen.</p><div className="empty-project"><FolderKanban size={32}/><h2>Noch keine Projekte</h2><p>Dein erstes Projekt legen wir an, sobald die Grundlagen sitzen.</p></div></div>}
+        {section === 'projects' && <div className="page">
+          <div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen – vom ersten Konzept bis zum funktionierenden Gerät.</p>
+          <article className="project-card">
+            <div className="project-visual">
+              <div className="project-device device-left"><div className="project-antenna"/><div className="project-device-cap">RADIO</div><div className="project-screen"><span>HI!</span></div><div className="project-controls"><i/><i/><i/></div></div>
+              <div className="project-device device-right"><div className="project-antenna"/><div className="project-device-cap">RADIO</div><div className="project-screen"><span>HEY</span></div><div className="project-controls"><i/><i/><i/></div></div>
+              <span className="project-visual-label">MESSAGES · OFF-GRID</span>
+            </div>
+            <div className="project-card-body">
+              <div className="project-card-top"><span className="pill current">IDEE</span><span className="project-category">FUNK · EMBEDDED · DIY</span></div>
+              <h2>LoRa Messenger</h2>
+              <p>Ein eigenes kleines Handfunkgerät, mit dem sich Textnachrichten auch dort austauschen lassen, wo kein Mobilfunknetz verfügbar ist. Inspiriert von kompakten Retro-Pagern mit Pixel-Display und physischen Tasten.</p>
+              <div className="feature-chips"><span>LoRa-Funk</span><span>Pixel-Display</span><span>Tastensteuerung</span><span>Akku-Betrieb</span><span>Off-Grid-Kommunikation</span></div>
+              <div className="project-meta"><div><small>PROJEKTSTATUS</small><b>Konzept · noch nicht gebaut</b></div><div><small>TECHNIK</small><b>Mikrocontroller + Funkmodul</b></div></div>
+              <a className="project-source-link" href="https://chatgpt.com/share/6b382514-eb64-83eb-8216-a0a34d17babe?ogimg=plain" target="_blank" rel="noreferrer">Ursprüngliches Konzept öffnen ↗</a>
+            </div>
+          </article>
+        </div>}
         <footer>HARDWARE & ELECTRONICS ACADEMY <span>Eine Idee. Viele Experimente.</span></footer>
       </main>
     </div>
