@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Award, Flame, Gem, ShieldCheck, Star, Trophy, Zap } from 'lucide-react'
+import { Flame, Gem, Star, Trophy, Zap } from 'lucide-react'
 
 type Profile = { xp: number; streak: number; lastVisit: string; earned: string[]; completed: string[] }
 const KEY = 'he-academy-gamification-v1'
