@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Battery, BookOpen, CheckCircle2, CircuitBoard, Cpu, FlaskConical, Radio, Send, Smartphone, Wrench } from 'lucide-react'
 import LabHub from './LabHub'
 
@@ -30,8 +30,12 @@ const milestones = [
 
 export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Props) {
   const [tab, setTab] = useState<'plan' | 'messages' | 'lab'>('plan')
-  const [checked, setChecked] = useState<string[]>([])
-  const [done, setDone] = useState<number[]>([])
+  const [checked, setChecked] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('he-academy-lora-materials') || '[]') as string[] } catch { return [] }
+  })
+  const [done, setDone] = useState<number[]>(() => {
+    try { return JSON.parse(localStorage.getItem('he-academy-lora-milestones') || '[]') as number[] } catch { return [] }
+  })
   const [message, setMessage] = useState('Hallo! Bist du da?')
   const [inbox, setInbox] = useState<Message[]>([{ id: 1, from: 'GERÄT B', text: 'Verbindung bereit – Demo-Modus.' }])
   const [capacity, setCapacity] = useState(2000)
@@ -40,6 +44,14 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
   const byteCount = useMemo(() => new TextEncoder().encode(message).length, [message])
   const runtime = averageCurrent > 0 ? capacity / averageCurrent : 0
   const completed = Math.round(done.length / milestones.length * 100)
+
+  useEffect(() => {
+    localStorage.setItem('he-academy-lora-materials', JSON.stringify(checked))
+  }, [checked])
+
+  useEffect(() => {
+    localStorage.setItem('he-academy-lora-milestones', JSON.stringify(done))
+  }, [done])
 
   function sendDemoMessage() {
     if (!message.trim()) return
@@ -94,6 +106,17 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       <section className="project-tool-card project-wide">
         <div className="project-tool-title"><div><span className="eyebrow">04 · UMSETZUNGSPLAN</span><h3>Meilensteine</h3></div><CheckCircle2 size={22}/></div>
         <div className="project-milestones">{milestones.map((item, index) => <label key={item} className="project-milestone"><input type="checkbox" checked={done.includes(index)} onChange={event => setDone(previous => event.target.checked ? [...previous, index] : previous.filter(value => value !== index))}/><span><small>PHASE 0{index + 1}</small>{item}</span></label>)}</div>
+      </section>
+
+      <section className="project-tool-card project-wide">
+        <div className="project-tool-title"><div><span className="eyebrow">05 · FEHLERSUCHE</span><h3>Wenn der erste Funkversuch nicht klappt</h3></div><Wrench size={22}/></div>
+        <div className="project-troubleshooting">
+          <details><summary>Beide Geräte finden sich nicht</summary><p>Prüfe zuerst, ob beide Geräte dieselbe regionale Frequenzvariante und kompatible Firmware verwenden. Stelle sie für den Test nahe zueinander, kontrolliere die Antennenverbindung und prüfe, ob beide Geräte eingeschaltet und korrekt konfiguriert sind.</p></details>
+          <details><summary>Gerät startet ständig neu</summary><p>Trenne für die Fehlersuche den Akku und versorge das Board zunächst über eine geeignete, stabile USB-Stromquelle. Prüfe Kabel, Steckverbindungen und mögliche Kurzschlüsse. Akku und Ladeelektronik erst nach Prüfung ihrer Spezifikation anschließen.</p></details>
+          <details><summary>Display bleibt dunkel</summary><p>Prüfe Versorgungsspannung, Masseverbindung, Displaytyp und die im Datenblatt genannten Schnittstellen. I²C-Adresse und Pinbelegung sind modellabhängig – nicht blind Beispiel-Pins übernehmen.</p></details>
+          <details><summary>Nachrichten kommen nur sporadisch an</summary><p>Prüfe Antenne, Funkregion, Sendeleistung und Standort. Hindernisse und Störungen beeinflussen die Funkstrecke. Teste zunächst im Freien und ändere immer nur einen Parameter gleichzeitig.</p></details>
+        </div>
+        <p className="project-note">Vor jedem Verdrahten das Datenblatt und die Pinbelegung des exakt ausgewählten Boards prüfen. Keine unbekannten Pins verbinden und keine Antenne bei aktivem Sender entfernen.</p>
       </section>
 
       <section className="project-tool-card project-wide">
