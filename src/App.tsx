@@ -4,6 +4,7 @@ import LessonExperience from './components/LessonExperience'
 import ComponentsLessonExperience from './components/ComponentsLessonExperience'
 import MicrocontrollerLessonExperience from './components/MicrocontrollerLessonExperience'
 import ProjectWorkbench from './components/ProjectWorkbench'
+import ComponentLibrary from './components/ComponentLibrary'
 import Gamification, { awardLearningXP } from './components/Gamification'
 import { academyModules, firstLesson, secondLesson, thirdLesson, fourthLesson } from './data/academy'
 import {
@@ -87,13 +88,13 @@ function App() {
             <section className="practice-card"><div className="eyebrow">SELBST ÜBEN</div><h2>Wende dein Wissen an</h2>{activeLesson.practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
             <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{activeLesson.furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>
             <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{activeLesson.question}</p><div className="quiz-options">{activeLesson.answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => { setAnswer(index); const lesson = activeLesson; if (index === lesson.correctAnswer) awardLearningXP(10, 'quiz', `quiz-module-${activeModule}`) }}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
-              {answer !== null && <div className={answer === (activeModule === 1 ? firstLesson.correctAnswer : activeModule === 2 ? secondLesson.correctAnswer : thirdLesson.correctAnswer) ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === (activeModule === 1 ? firstLesson.correctAnswer : activeModule === 2 ? secondLesson.correctAnswer : thirdLesson.correctAnswer) ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Formel noch einmal an.'}<p>{activeLesson.explanation}</p></div>}
+              {answer !== null && <div className={answer === activeLesson.correctAnswer ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === activeLesson.correctAnswer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Erklärung noch einmal an.'}<p>{activeLesson.explanation}</p></div>}
               <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => { awardLearningXP(40, 'lesson', `lesson-module-${activeModule}`); setShowLesson(false) }}>Lektion abschließen <span>→</span></button>
             </section>
           </div>}
         </div>}
         {section === 'lab' && <div className="page"><div className="eyebrow">INTERAKTIV LERNEN</div><h1>Virtual Lab</h1><p className="lead">Deine virtuelle Werkbank. Experimentiere mit Spannung und Widerstand und beobachte die Auswirkungen direkt in 3D.</p><LabHub /></div>}
-        {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne die wichtigsten elektronischen Bauteile und ihre Aufgaben kennen.</p><div className="component-grid">{[['LED','Macht Strom sichtbar – sie leuchtet.','◉'],['Widerstand','Begrenzt den Strom in einem Stromkreis.','〰'],['Batterie','Stellt elektrische Spannung bereit.','▣'],['Kondensator','Speichert elektrische Ladung kurzzeitig.','Ⅱ']].map(([name,desc,symbol])=><div className="component-card" key={name}><div className="component-symbol">{symbol}</div><h3>{name}</h3><p>{desc}</p><span>Grundlagen · Bauteil</span></div>)}</div></div>}
+        {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne elektronische Bauteile nicht nur auswendig: entdecke ihre Funktion, Anschlüsse, typische Anwendungen und wichtige Sicherheitsregeln.</p><ComponentLibrary /></div>}
         {section === 'projects' && <div className="page">
           <div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen – vom ersten Konzept bis zum funktionierenden Gerät.</p>
           <article className="project-card">
