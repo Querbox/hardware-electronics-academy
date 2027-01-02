@@ -166,7 +166,7 @@ function InterfaceVisual({ index }: { index: number }) {
     <p>{item.detail}</p><div className="interface-use"><b>Typische Anwendung</b><span>{item.use}</span></div>
   </div>
 }
-\nexport default function LessonExperience({ sections }: Props) {
+export default function LessonExperience({ sections }: Props) {
   const [mode, setMode] = useState<'interactive' | 'reading'>('interactive')
   const [activeSection, setActiveSection] = useState(0)
   const panelRef = useRef<HTMLElement | null>(null)
