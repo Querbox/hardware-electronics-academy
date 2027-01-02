@@ -95,9 +95,9 @@ export default function CircuitSimulator() {
           <div className="calculator-title"><Lightbulb size={17}/><strong>Rechner für deinen Aufbau</strong></div>
           <p>Ändere die Werte und berechne den theoretischen Strom im vereinfachten LED-Modell.</p>
           <label><span>Versorgungsspannung</span><b>{voltage} V</b></label>
-          <input aria-label="Versorgungsspannung" type="range" min="3" max="12" step="1" value={voltage} onChange={event => setVoltage(Number(event.target.value))}/>
+          <input aria-label="Versorgungsspannung" type="range" min="3" max="12" step="1" value={voltage} onChange={event => { setVoltage(Number(event.target.value)); setChallengeResult(null) }}/>
           <label><span>Vorwiderstand</span><b>{resistanceLabel}</b></label>
-          <input aria-label="Vorwiderstand" type="range" min="220" max="2200" step="10" value={resistance} onChange={event => setResistance(Number(event.target.value))}/>
+          <input aria-label="Vorwiderstand" type="range" min="220" max="2200" step="10" value={resistance} onChange={event => { setResistance(Number(event.target.value)); setChallengeResult(null) }}/>
           <label><span>Angenommene LED-Flussspannung</span><b>{forwardVoltage.toLocaleString('de-DE')} V</b></label>
           <input aria-label="LED-Flussspannung" type="range" min="1.6" max="3.2" step="0.1" value={forwardVoltage} onChange={event => setForwardVoltage(Number(event.target.value))}/>
           <div className="experiment-challenge">
