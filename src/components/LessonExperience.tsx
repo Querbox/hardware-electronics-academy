@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Lightbulb, Play, Zap } from 'lucide-react'
+import { BookOpen, Lightbulb, Play, Radio, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
 
@@ -149,7 +149,24 @@ function WaterVisual() {
   </div>
 }
 
-export default function LessonExperience({ sections }: Props) {
+
+function InterfaceVisual({ index }: { index: number }) {
+  const interfaces = [
+    { name: 'UART', lines: ['TX ↔ RX', 'RX ↔ TX', 'GND ↔ GND'], detail: 'Zwei Datenleitungen werden gekreuzt verbunden. Beide Geräte müssen dieselbe Baudrate und dieselben Datenparameter verwenden.', use: 'Debug-Konsole, GPS-Modul' },
+    { name: 'I²C', lines: ['SDA ↔ SDA', 'SCL ↔ SCL', 'GND ↔ GND'], detail: 'Alle Geräte teilen sich SDA und SCL. Jedes Target wird über seine Adresse angesprochen; Pull-ups sind erforderlich.', use: 'Sensoren, kleine Displays' },
+    { name: 'SPI', lines: ['SCK ↔ SCK', 'MOSI ↔ MOSI', 'MISO ↔ MISO', 'CS ↔ CS'], detail: 'Takt und Datenleitungen werden verbunden. Über CS wird das gewünschte Gerät ausgewählt.', use: 'Displays, schnelle Speicher' },
+    { name: 'BLE', lines: ['Central ⇄ Funk ⇄ Peripheral', 'Service → Characteristic'], detail: 'Die Geräte tauschen Daten drahtlos aus. GATT organisiert die Werte in Services und Characteristics.', use: 'Smartphone, Wearable, Sensor' },
+  ]
+  const [selected, setSelected] = useState(Math.min(index, 3))
+  const item = interfaces[selected]
+  return <div className="interface-visual">
+    <div className="demo-heading"><Radio size={17}/><strong>Schnittstellen vergleichen</strong><span className="simulation-label">LERNÜBERSICHT</span></div>
+    <div className="interface-tabs">{interfaces.map((entry,i)=><button type="button" key={entry.name} className={selected===i?'active':''} onClick={()=>setSelected(i)}>{entry.name}</button>)}</div>
+    <div className="interface-diagram"><div className="interface-device"><b>Controller</b><small>Mikrocontroller</small></div><div className="interface-wires">{item.lines.map(line=><span key={line}>{line}</span>)}</div><div className="interface-device"><b>{selected===3?'Peripheral':'Baustein'}</b><small>{selected===3?'Sensor / Smartphone':'Sensor / Display'}</small></div></div>
+    <p>{item.detail}</p><div className="interface-use"><b>Typische Anwendung</b><span>{item.use}</span></div>
+  </div>
+}
+\nexport default function LessonExperience({ sections }: Props) {
   const [mode, setMode] = useState<'interactive' | 'reading'>('interactive')
   const [activeSection, setActiveSection] = useState(0)
   const [circuitClosed, setCircuitClosed] = useState(true)
@@ -167,7 +184,7 @@ export default function LessonExperience({ sections }: Props) {
       <div className="lesson-panel-kicker">ABSCHNITT {String(activeSection + 1).padStart(2, '0')} VON {String(sections.length).padStart(2, '0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
       <LessonText text={section.body} className="explanation-flow"/>
-      {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <ResistanceVisual/>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <div className="concept-visual"><div className="demo-heading"><BookOpen size={17}/><strong>Worum geht es in diesem Abschnitt?</strong></div><p>{section.body}</p></div>}
+      {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <ResistanceVisual/>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <InterfaceVisual index={activeSection}/>}
       {sections.length === 6 && <aside className="visual-cheat-sheet" aria-label="Visueller Spickzettel Elektronik-Grundlagen">
         <div className="cheat-sheet-heading"><span className="cheat-sheet-icon">✦</span><div><strong>Dein Spickzettel</strong><small>Die wichtigsten Zeichen und Einheiten auf einen Blick</small></div></div>
         <div className="cheat-sheet-grid">
