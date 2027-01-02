@@ -62,7 +62,7 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
     setMessage('')
   }
 
-  return <div className="project-workbench">
+  return <div className={`project-workbench ${project === 'wearable' ? 'wearable-project' : 'messages-project'}`}>
     <div className="project-selector" aria-label="Projekt auswählen">
       <button type="button" className={project === 'messages' ? 'project-selector-card active messages' : 'project-selector-card messages'} onClick={() => { setProject('messages'); setTab('plan') }} aria-pressed={project === 'messages'}>
         <span className="project-selector-icon"><Radio size={22}/></span><span className="project-selector-copy"><small>PROJEKT 01 · KOMMUNIKATION</small><strong>MESSAGES · OFF-GRID</strong><em>Eigenes Funk-Messengersystem mit LoRa und Meshtastic.</em></span><span className="project-selector-arrow">↗</span>
