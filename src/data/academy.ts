@@ -37,7 +37,7 @@ export const firstLesson = {
   sections: [
     {
       heading: '1. Was bewegt sich in einem Stromkreis?',
-      body: 'Materie besteht aus Atomen. In metallischen Leitern gibt es Elektronen, die sich bewegen können. Eine elektrische Stromstärke entsteht, wenn elektrische Ladung durch einen Querschnitt transportiert wird. Die Ladungsmenge Q wird in Coulomb (C) gemessen; die Stromstärke I beschreibt Ladung pro Zeit: I = ΔQ / Δt. Ein Ampere entspricht einem Coulomb pro Sekunde.',
+      body: 'Materie besteht aus Atomen. In metallischen Leitern sind Elektronen bewegliche Ladungsträger. Eine elektrische Stromstärke entsteht, wenn elektrische Ladung durch einen Querschnitt transportiert wird. Die technische Stromrichtung ist per Konvention von Plus nach Minus definiert; die Elektronen bewegen sich in metallischen Leitern entgegengesetzt. Die Ladungsmenge Q wird in Coulomb (C) gemessen; die Stromstärke I beschreibt Ladung pro Zeit: I = ΔQ / Δt. Ein Ampere entspricht einem Coulomb pro Sekunde.',
       example: 'Fließen in einer Sekunde 2 Coulomb Ladung durch einen Leiterquerschnitt, beträgt die Stromstärke 2 A.',
       takeaway: 'Stromstärke I = transportierte Ladung pro Zeit. Einheit: Ampere (A).',
       commonMistake: 'Strom wird nicht „verbraucht“ wie Wasser aus einem Tank. In einem unverzweigten, stationären Stromkreis ist die Stromstärke an allen Stellen gleich. Elektrische Energie wird im Verbraucher umgewandelt.',
@@ -81,7 +81,7 @@ export const firstLesson = {
     },
     {
       heading: '5. Der geschlossene Stromkreis',
-      body: 'Ein einfacher Stromkreis besteht mindestens aus einer Spannungsquelle, leitenden Verbindungen und einem Verbraucher. Der leitende Weg muss geschlossen sein. Ein geöffneter Schalter unterbricht den Weg: Der Stromfluss stoppt. Bei einem Kurzschluss wird die Quelle nahezu ohne vorgesehenen Verbraucher über einen sehr kleinen Widerstand verbunden – dabei können gefährlich hohe Ströme entstehen.',
+      body: 'Ein einfacher Stromkreis besteht mindestens aus einer Spannungsquelle, leitenden Verbindungen und einem Verbraucher. Der leitende Weg muss geschlossen sein. Ein geöffneter Schalter unterbricht den Weg: Der Stromfluss stoppt. Bei einem Kurzschluss wird die Quelle unbeabsichtigt über einen sehr kleinen Widerstand verbunden – dadurch können sehr hohe Ströme, starke Erwärmung und Brandgefahr entstehen. Auch Kleinspannungs-Akkus können dabei gefährlich viel Strom liefern.',
       example: 'Batterie → Draht → Lampe → Draht → zurück zur Batterie: Der Weg ist geschlossen. Wird eine Leitung getrennt, ist der Stromkreis offen.',
       takeaway: 'Eine Spannungsquelle allein garantiert keinen Stromfluss. Der Stromkreis muss geschlossen sein.',
       commonMistake: 'Eine Batterie niemals absichtlich direkt mit einem Draht kurzschließen. Auch Kleinspannungs-Akkus können sehr hohe Ströme liefern und heiß werden.',
@@ -126,7 +126,7 @@ export const secondLesson = {
   sections: [
     {
       heading: '1. LEDs und Dioden – Strom nur in einer Richtung',
-      body: 'Eine Diode leitet in Durchlassrichtung und sperrt in Gegenrichtung – das reale Verhalten ist nicht ideal. Eine LED (Leuchtdiode) gibt bei Stromfluss in Durchlassrichtung Licht ab. Das längere Anschlussbein ist bei vielen bedrahteten LEDs die Anode (+), das kürzere die Kathode (−); die abgeflachte Gehäuseseite markiert häufig die Kathode. Prüfe im Zweifel das Datenblatt. Eine LED wird in einer einfachen Schaltung mit einem passenden Vorwiderstand betrieben.',
+      body: 'Eine Diode leitet in Durchlassrichtung und sperrt in Gegenrichtung – das reale Verhalten ist nicht ideal. Eine LED (Leuchtdiode) gibt bei Stromfluss in Durchlassrichtung Licht ab. Das längere Anschlussbein ist bei vielen bedrahteten LEDs die Anode (+), das kürzere die Kathode (−); die abgeflachte Gehäuseseite markiert häufig die Kathode. Prüfe im Zweifel das Datenblatt. Eine LED wird in einer einfachen Schaltung mit einem passenden Vorwiderstand oder einer geeigneten Konstantstromquelle betrieben. Der Widerstand ist anhand von Versorgungsspannung, LED-Flussspannung und gewünschtem Strom zu berechnen.',
       example: 'Bei einer 5-V-Versorgung, einer roten LED mit beispielhaft 2 V Flussspannung und 10 mA Zielstrom ergibt sich R = (5 V − 2 V) / 0,01 A = 300 Ω. Ein nächster höherer Normwert wie 330 Ω ergibt etwa 9,1 mA.',
       takeaway: 'LED-Polarität beachten und den Strom mit einem Vorwiderstand begrenzen.',
       commonMistake: 'Eine LED nicht direkt an eine Spannungsquelle anschließen. Die Flussspannung ist kein eingebauter Strombegrenzer.',
@@ -148,19 +148,19 @@ export const secondLesson = {
     {
       heading: '3. Kondensatoren – Ladung speichern',
       body: 'Ein Kondensator speichert elektrische Ladung und Energie in einem elektrischen Feld. Die Kapazität C wird in Farad (F) angegeben, in der Praxis oft in µF, nF oder pF. Ein idealer Kondensator sperrt Gleichstrom nach dem Ladevorgang, während sich seine Spannung beim Laden und Entladen verändert. Elektrolytkondensatoren sind meist gepolt; falsche Polung oder Überspannung kann sie beschädigen.',
-      example: 'Ein 100-µF-Kondensator kann in einer einfachen RC-Schaltung eine zeitliche Verzögerung erzeugen. Die Zeitkonstante lautet τ = R · C; bei 10 kΩ und 100 µF ergibt sich τ = 1 s.',
+      example: 'Ein 100-µF-Kondensator kann in einer einfachen RC-Schaltung eine zeitliche Verzögerung erzeugen. Die Zeitkonstante lautet τ = R · C; bei 10 kΩ und 100 µF ergibt sich τ = 1 s. Bei einem idealen RC-Ladevorgang ist nach einer Zeitkonstante etwa 63 % der Endspannung erreicht – nicht bereits 100 %.',
       takeaway: 'Kapazität beschreibt, wie viel Ladung pro Volt gespeichert wird: C = Q / U.',
-      commonMistake: 'Kondensatoren können nach dem Ausschalten noch geladen sein. Vor dem Berühren oder Messen geeignete Entladeprozedur und Bauteilvorgaben beachten.',
+      commonMistake: 'Kondensatoren können nach dem Ausschalten noch geladen sein. Vor dem Berühren oder Messen die Spannung prüfen und nach Herstellerangaben über einen geeigneten Entladewiderstand entladen. Nicht einfach mit einem Schraubendreher oder Draht kurzschließen.',
       resources: [
         { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Grundlagen zu Kapazität und Kondensatorarten.' }
       ]
     },
     {
       heading: '4. Multimeter – sicher und richtig messen',
-      body: 'Für eine Spannungsmessung wird das Multimeter parallel zum Bauteil angeschlossen. Für eine Strommessung muss der Stromkreis geöffnet und das Messgerät in Reihe eingefügt werden. Widerstand und Durchgang misst du nur an einer spannungsfreien Schaltung. Beginne bei unbekannten Größen mit einem passenden hohen Messbereich oder nutze Autorange. Achte auf die richtige Buchse: Spannung/Widerstand meist VΩ, Strom nur in der dafür vorgesehenen A- oder mA-Buchse.',
+      body: 'Für eine Spannungsmessung wird das Multimeter parallel zum Bauteil angeschlossen; die rote Messleitung steckt dabei in der V/Ω-Buchse und die schwarze in COM. Für eine Strommessung muss die Schaltung zuerst ausgeschaltet, der Stromkreis geöffnet und das Messgerät in Reihe eingefügt werden. Verwende dafür die passende, abgesicherte Strombuchse und prüfe Messbereich sowie Gerätesicherung. Widerstand, Durchgang und Diodentest misst du nur an einer spannungsfreien Schaltung; Kondensatoren müssen zuvor fachgerecht entladen sein. Stecke die rote Leitung nach einer Strommessung wieder in die V/Ω-Buchse.',
       example: 'Um die Spannung einer Batterie zu messen, wähle Gleichspannung (V⎓), stecke Schwarz in COM und Rot in VΩ und halte die Messspitzen an Minus und Plus. Das Gerät zeigt die Potenzialdifferenz an.',
       takeaway: 'Spannung parallel, Strom in Reihe, Widerstand nur spannungsfrei messen.',
-      commonMistake: 'Niemals eine Spannungsquelle messen, während die rote Leitung noch in einer Strommessbuchse steckt. Das kann einen Kurzschluss verursachen.',
+      commonMistake: 'Niemals eine Spannungsquelle parallel messen, während die rote Leitung in einer Strommessbuchse steckt: Das kann einen Kurzschluss verursachen. Strommessung ist ein eigener Messaufbau in Reihe – niemals einfach die Messspitzen im A- oder mA-Modus an Plus und Minus halten.',
       resources: [
         { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Messarten und grundlegende Bedienung.' }
       ]
@@ -185,12 +185,12 @@ export const secondLesson = {
 export const thirdLesson = {
   title: 'Mikrocontroller programmieren: Dein erster GPIO',
   duration: 'ca. 50–70 Minuten inklusive Simulation und Übungen',
-  introduction: 'Ein Mikrocontroller ist ein kleiner programmierbarer Rechner für elektronische Geräte. Du lernst die Rolle des XIAO nRF52840 Sense kennen, steuerst einen digitalen Ausgang und verstehst, wie Sensoren Messwerte liefern. Die interaktiven Anzeigen sind Lernmodelle – sie steuern kein angeschlossenes Board.',
+  introduction: 'Ein Mikrocontroller ist ein kleiner programmierbarer Rechner für elektronische Geräte. Du lernst die Rolle des XIAO nRF52840 Sense kennen, steuerst einen digitalen Ausgang und verstehst, wie Sensoren Messwerte liefern. Die interaktiven Anzeigen sind Lernmodelle – sie steuern kein angeschlossenes Board und zeigen keine echten Messwerte.',
   learningGoals: [
     'Mikrocontroller, Prozessor, Speicher und Ein-/Ausgänge unterscheiden.',
     'Die wichtigsten Anschlüsse des XIAO nRF52840 Sense zuordnen.',
     'GPIO als digitalen Eingang oder Ausgang verstehen.',
-    'Ein einfaches Arduino-Programm lesen und die LED-Steuerung nachvollziehen.',
+    'Ein einfaches Arduino-Programm lesen und eine externe LED mit geeignetem Vorwiderstand an einem GPIO steuern.',
     'Erklären, wie ein Sensor Messwerte an den Mikrocontroller übergibt.'
   ],
   sections: [
@@ -314,7 +314,7 @@ export const fourthLesson = {
     },
     {
       heading: '7. Schnittstellen am XIAO nRF52840',
-      body: 'Beim Seeed Studio XIAO nRF52840 sind laut Hersteller D4 als SDA und D5 als SCL für I²C ausgewiesen. D6 ist TX und D7 ist RX für UART. Für SPI sind D8 = SCK, D9 = MISO und D10 = MOSI vorgesehen. Die genaue Arduino-Pinbezeichnung und die verwendete Bibliothek müssen zum Boardpaket passen. Alle GPIOs arbeiten mit 3,3-V-Logik. Prüfe vor dem Anschluss zusätzlich das Datenblatt des externen Moduls und dessen Versorgungsspannung.',
+      body: 'Beim Seeed Studio XIAO nRF52840 sind laut Hersteller D4 als SDA und D5 als SCL für I²C ausgewiesen. D6 ist TX und D7 ist RX für UART. Für SPI sind D8 = SCK, D9 = MISO und D10 = MOSI vorgesehen. Die genaue Arduino-Pinbezeichnung und die verwendete Bibliothek müssen zum Boardpaket passen. Die GPIO-Signale arbeiten mit 3,3-V-Logik. Lege niemals 5 V an einen GPIO an; die USB-5-V-Versorgung ist kein Beleg für 5-V-tolerante Pins. Prüfe vor dem Anschluss zusätzlich das Datenblatt des externen Moduls und dessen Versorgungsspannung.',
       example: 'Ein I²C-Sensor wird mit SDA an D4, SCL an D5, GND an GND und einer passenden Versorgung verbunden. Erst danach wird die Bibliothek so konfiguriert, dass sie den Bus des Boards verwendet.',
       takeaway: 'XIAO nRF52840: I²C D4/D5, UART D6/D7, SPI D8/D9/D10 – immer Hersteller-Pinout und Bibliothek prüfen.',
       commonMistake: 'Pinbelegungen anderer XIAO-Modelle oder anderer Mikrocontroller nicht ungeprüft übernehmen. Die 5-V-USB-Versorgung macht GPIOs nicht 5-V-tolerant.',
