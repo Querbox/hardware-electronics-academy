@@ -49,6 +49,7 @@ export default function ComponentsLessonExperience({sections}:Props) {
     {mode==='interactive'?<section className="lesson-interactive-panel">
       <div className="lesson-panel-kicker">ABSCHNITT {String(active+1).padStart(2,'0')} VON {String(sections.length).padStart(2,'0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/,'')}</h2>
+      <p className="classroom-explanation">{section.body}</p>
       {active===0?<LedDemo/>:active===1?<div className="component-demo"><div className="component-demo-title">Widerstand und Verlustleistung</div><div className="resistor-visual"><span/><b>330 Ω</b><span/></div><p>Ein Widerstand wandelt elektrische Energie in Wärme um. Prüfe immer auch die zulässige Verlustleistung.</p><div className="concept-equation">P = U · I = I² · R</div></div>:active===2?<CapacitorDemo/>:<MeterDemo/>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway}</span></div>
       {section.example&&<div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
