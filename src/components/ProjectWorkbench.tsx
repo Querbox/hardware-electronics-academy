@@ -71,7 +71,6 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       <article><span>VERSION 01</span><h3>Einfacher Prototyp</h3><strong>25–45 € / Gerät</strong><p>Funknachrichten mit zwei Entwicklungsboards testen.</p><small>Schwierigkeit 2/10</small></article>
       <article><span>VERSION 02</span><h3>Eigenes Handheld</h3><strong>45–80 € / Gerät</strong><p>Display, Tasten, Akku und eigenes Gehäuse integrieren.</p><small>Schwierigkeit 5/10</small></article>
       <article><span>VERSION 03</span><h3>Professioneller Nachbau</h3><strong>Preis offen</strong><p>Eigene Platine, robustes Gehäuse und Produktreife.</p><small>Schwierigkeit 7/10</small></article>
-    </div>
     </div>}
     {tab !== 'wearable' && <div className="project-note project-meshtastic-note"><b>Software-Strategie:</b> Wir starten mit <a href="https://meshtastic.org/" target="_blank" rel="noreferrer">Meshtastic</a> als Open-Source-Basis. Erst wenn zwei Geräte zuverlässig kommunizieren, entwickeln wir schrittweise unsere eigene Retro-Oberfläche und prüfen, welche Firmware-Anpassungen sinnvoll sind. Kosten sind grobe Planwerte und hängen stark von Board, Display, Akku, Gehäuse und Versand ab.</div>}
     <div className="project-tabs" role="tablist" aria-label="Projektbereiche">
