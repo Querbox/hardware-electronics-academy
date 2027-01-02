@@ -321,3 +321,12 @@
   .classroom-sequence { grid-template-columns: 1fr; gap: 8px; }
   .classroom-sequence > div { padding: 11px 13px; }
 }
+
+
+.classroom-explanation {
+  margin: 12px 0 20px;
+  max-width: 78ch;
+  color: var(--text-secondary, #536174);
+  font-size: 15px;
+  line-height: 1.75;
+}
