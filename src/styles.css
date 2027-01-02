@@ -576,3 +576,10 @@ footer span { color: #84909d; }
 .fault-challenge .fault-options button { width: 100%; padding: 9px 10px; border: 1px solid #d9e0eb; border-radius: 7px; background: #fff; color: #34445a; text-align: left; font: inherit; font-size: 11px; cursor: pointer; }
 .fault-challenge .fault-options button.selected { border-color: #5369c4; background: #edf0ff; color: #273b91; }
 .fault-challenge > button:disabled { opacity: .45; cursor: not-allowed; }
+
+
+/* Virtual lab: complete light-mode canvas and overlays */
+.lab-canvas-wrap { background: #eef2f6; border-color: #dfe5ec; }
+.lab-canvas-wrap .canvas-hint { color: #647386; }
+.lab-canvas-wrap .canvas-status { background: rgba(255,255,255,.94); border-color: #d7dfe8; color: #34445a; box-shadow: 0 2px 8px rgba(30,45,65,.08); }
+.lab-webgl-fallback { background: #eef2f6; color: #526173; }
