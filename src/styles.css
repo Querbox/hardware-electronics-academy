@@ -1033,3 +1033,79 @@ footer span { color: #84909d; }
   .charge-flow-visual p,.charge-flow-legend,.charge-direction-labels { font-size: 16px; line-height: 1.6; }
   .wire-cut { font-size: 12px; }
 }
+
+
+/* Interactive charge-flow experiment */
+.charge-interaction {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+  background: #fff;
+  color: #263445;
+}
+.charge-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 14px; }
+.charge-control label { font-size: 15px; color: #34445a; }
+.charge-control strong { font-size: 16px; color: #3159a8; }
+.charge-control input { grid-column: 1 / -1; width: 100%; accent-color: #5268c8; }
+.charge-live-result {
+  display: grid;
+  gap: 5px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #edf4ff;
+  color: #263e72;
+}
+.charge-live-result span { font-size: 14px; font-weight: 700; }
+.charge-live-result strong { font-size: 30px; line-height: 1.2; }
+.charge-live-result p { margin: 0; font-size: 14px; line-height: 1.5; }
+.charge-discovery {
+  padding: 13px;
+  border: 1px solid #e3e9f1;
+  border-radius: 10px;
+  color: #34445a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.charge-discovery>b { display: block; margin-bottom: 4px; color: #1d2b3a; }
+.charge-presets,.charge-answer-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.charge-presets button,.charge-check-toggle,.charge-answer-options button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #cfd9e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #263e72;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.charge-presets button:hover,.charge-check-toggle:hover,.charge-answer-options button:hover { background: #edf4ff; border-color: #91a6d9; }
+.charge-check { display: grid; gap: 10px; }
+.charge-question {
+  padding: 14px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #263445;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.charge-answer-options button.selected { background: #e8efff; border-color: #5268c8; }
+.charge-question p { margin: 10px 0 0; font-weight: 650; }
+.charge-question .charge-correct { color: #18764f; }
+.charge-question .charge-incorrect { color: #9a4a22; }
+@media (min-width: 801px) {
+  .charge-control label,.charge-control strong,.charge-live-result span,.charge-live-result p,
+  .charge-discovery,.charge-presets button,.charge-check-toggle,.charge-question,.charge-answer-options button {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+@media (max-width: 520px) {
+  .charge-control { grid-template-columns: 1fr; }
+  .charge-control strong { justify-self: start; }
+  .charge-amount-example { flex-wrap: wrap; }
+}
