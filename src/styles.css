@@ -793,3 +793,34 @@ footer span { color: #84909d; }
   .project-selector-copy strong { font-size: 15px; }
   .project-workbench-heading h2 { font-size: 21px; }
 }
+
+
+/* Virtual lab readability: larger instructional text on laptop screens */
+@media (min-width: 801px) {
+  .lab-mode-switch button { font-size: 13px; padding: 12px 16px; }
+  .circuit-simulator-heading h2 { font-size: 23px; }
+  .circuit-simulator-heading p { font-size: 14px; line-height: 1.65; }
+  .experiment-layout { gap: 16px; }
+  .experiment-guide,.experiment-calculator { padding: 18px; }
+  .experiment-progress { font-size: 12px; }
+  .experiment-progress b { font-size: 13px; }
+  .experiment-step { grid-template-columns: 34px minmax(0,1fr); gap: 12px; padding: 13px; }
+  .experiment-step-number { width: 30px; height: 30px; font-size: 12px; }
+  .experiment-step b { font-size: 14px; line-height: 1.4; }
+  .experiment-step small { font-size: 12px; line-height: 1.6; }
+  .experiment-current-step { padding: 17px; }
+  .experiment-current-step h3 { font-size: 18px; }
+  .experiment-current-step>p { font-size: 14px; line-height: 1.75; }
+  .experiment-check { font-size: 13px; line-height: 1.55; }
+  .experiment-step-actions button,.experiment-reset { font-size: 13px; padding: 10px 13px; }
+  .calculator-title { font-size: 15px; }
+  .experiment-calculator>p { font-size: 13px; line-height: 1.65; }
+  .experiment-calculator>label { font-size: 13px; }
+  .experiment-calculator>label b { font-size: 14px; }
+  .experiment-result span { font-size: 13px; }
+  .experiment-result strong { font-size: 25px; }
+  .experiment-result small { font-size: 11px; }
+  .experiment-caution span { font-size: 12px; line-height: 1.6; }
+  .simulator-launch-heading h3 { font-size: 20px; }
+  .simulator-launch-heading p { font-size: 13px; line-height: 1.65; }
+}
