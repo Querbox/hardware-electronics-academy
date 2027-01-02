@@ -131,10 +131,19 @@ function VoltageVisual() {
 }
 
 function WaterVisual() {
+  const [pressure,setPressure] = useState(6)
+  const [opening,setOpening] = useState(5)
+  const flow = pressure * opening / 10
   return <div className="concept-visual water-visual">
-    <div className="water-tanks"><div className="water-tank high"><i/></div><span>→</span><div className="water-pipe"><i/></div><span>→</span><div className="water-tank low"><i/></div></div>
-    <p>Als Analogie: Druckunterschied ≈ Spannung, Durchfluss ≈ Stromstärke, Engstelle ≈ Widerstand.</p>
-    <small>Das ist ein Vergleich zum Einstieg, keine exakte physikalische Entsprechung.</small>
+    <p>Vergleiche den Stromkreis mit Wasser in einem Rohr. Verändere den Druck und die Größe der Öffnung.</p>
+    <div className="water-tanks"><div className="water-tank high"><i style={{height:(pressure*8)+'%'}}/></div><span>→</span><div className="water-pipe"><i style={{height:(opening*10)+'%',opacity:Math.max(.25,opening/10)}}/></div><span>→</span><div className="water-tank low"><i/></div></div>
+    <div className="water-interaction">
+      <label>Wasserdruck-Unterschied <b>{pressure}/10</b><input type="range" min="1" max="10" value={pressure} onChange={e=>setPressure(Number(e.target.value))}/></label>
+      <label>Rohröffnung <b>{opening}/10</b><input type="range" min="1" max="10" value={opening} onChange={e=>setOpening(Number(e.target.value))}/></label>
+      <div className="voltage-live"><span>Anschaulicher Durchfluss im Modell</span><strong>{flow.toLocaleString('de-DE',{maximumFractionDigits:1})}</strong><small>Mehr Druck → mehr Durchfluss. Engere Öffnung → weniger Durchfluss.</small></div>
+    </div>
+    <p>Übertragen auf Elektrizität: Druckunterschied ≈ Spannung, Durchfluss ≈ Stromstärke, Engstelle ≈ Widerstand.</p>
+    <small>Wichtig: Das ist nur eine Analogie zum Einstieg. Elektrische Ladung verhält sich nicht in jeder Hinsicht wie Wasser.</small>
   </div>
 }
 
