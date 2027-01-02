@@ -18,7 +18,25 @@ function CircuitVisual({ active }: { active: boolean }) {
   </div>
 }
 
-function OhmsLaw() {
+function ResistanceVisual() {
+  const [voltage,setVoltage] = useState(6)
+  const [resistance,setResistance] = useState(1000)
+  const current = voltage / resistance * 1000
+  return <div className="concept-visual resistance-visual">
+    <p>Der Widerstand ist wie eine Engstelle: Bei gleicher Spannung lässt ein größerer Widerstand weniger Strom fließen.</p>
+    <div className="resistor-visual"><span/> <b>R</b> <span/></div>
+    <div className="resistance-interaction">
+      <label>Spannung <b>{voltage} V</b><input type="range" min="1" max="12" value={voltage} onChange={e=>setVoltage(Number(e.target.value))}/></label>
+      <label>Widerstand <b>{resistance} Ω</b><input type="range" min="100" max="2200" step="100" value={resistance} onChange={e=>setResistance(Number(e.target.value))}/></label>
+      <div className="resistance-flow" aria-label="Stromfluss wird mit größerem Widerstand geringer"><i style={{width:Math.min(current/60*100,100)+'%'}}/></div>
+      <div className="voltage-live"><span>Strom durch den Widerstand</span><strong>{current.toLocaleString('de-DE',{maximumFractionDigits:2})} mA</strong><small>I = U / R = {voltage} V / {resistance} Ω</small></div>
+      <p>{resistance >= 1500 ? 'Der Widerstand ist groß – dadurch fließt weniger Strom.' : resistance <= 300 ? 'Der Widerstand ist klein – dadurch fließt mehr Strom.' : 'Verändere den Widerstand und beobachte, wie sich der Strom verändert.'}</p>
+    </div>
+    <div className="concept-equation">R = U / I</div>
+    <p>Merke: Bei gleicher Spannung gilt: Je größer R, desto kleiner I.</p>
+  </div>
+}
+\nfunction OhmsLaw() {
   const [voltage, setVoltage] = useState(6)
   const [resistance, setResistance] = useState(1000)
   const current = voltage / resistance * 1000
@@ -96,10 +114,19 @@ function ChargeVisual() {
 }
 
 function VoltageVisual() {
+  const [energy, setEnergy] = useState(6)
+  const [charge, setCharge] = useState(2)
+  const voltage = energy / charge
   return <div className="concept-visual voltage-visual">
-    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">ΔV →</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
+    <p>Stell dir vor, jede Ladungsmenge bekommt Energie mit auf den Weg. Spannung sagt, wie viel Energie auf eine Ladungseinheit entfällt.</p>
+    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">U = ?</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
+    <div className="voltage-interaction">
+      <label>Energie: <b>{energy} Joule</b><input type="range" min="1" max="12" value={energy} onChange={e=>setEnergy(Number(e.target.value))}/></label>
+      <label>Ladungsmenge: <b>{charge} Coulomb</b><input type="range" min="1" max="6" value={charge} onChange={e=>setCharge(Number(e.target.value))}/></label>
+      <div className="voltage-live"><span>Spannung zwischen den Punkten</span><strong>{voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} V</strong><small>{energy} J ÷ {charge} C = {voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} J/C</small></div>
+    </div>
     <div className="concept-equation">1 V = 1 J / C</div>
-    <p>Spannung ist Energie pro Ladungsmenge – gemessen zwischen zwei Punkten.</p>
+    <p>Merke: Mehr Energie pro Coulomb bedeutet eine höhere Spannung. Spannung wird immer zwischen zwei Punkten gemessen.</p>
   </div>
 }
 
@@ -129,7 +156,7 @@ export default function LessonExperience({ sections }: Props) {
       <div className="lesson-panel-kicker">ABSCHNITT {String(activeSection + 1).padStart(2, '0')} VON {String(sections.length).padStart(2, '0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
       <p className="classroom-explanation">{section.body}</p>
-      {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <div className="concept-visual"><div className="resistor-visual"><span/> <b>R</b> <span/></div><div className="concept-equation">R = U / I</div><p>Ein größerer Widerstand begrenzt bei gleicher Spannung den Strom stärker.</p></div>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <div className="concept-visual"><div className="demo-heading"><BookOpen size={17}/><strong>Worum geht es in diesem Abschnitt?</strong></div><p>{section.body}</p></div>}
+      {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <ResistanceVisual/>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <div className="concept-visual"><div className="demo-heading"><BookOpen size={17}/><strong>Worum geht es in diesem Abschnitt?</strong></div><p>{section.body}</p></div>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway ?? 'Beobachte das Modell und vergleiche es mit der Erklärung.'}</span></div>
       {section.example && <div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
       <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => setActiveSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : setActiveSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
