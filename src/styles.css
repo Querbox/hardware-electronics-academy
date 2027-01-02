@@ -330,3 +330,20 @@
   font-size: 15px;
   line-height: 1.75;
 }
+
+.practice-intro {
+  max-width: 78ch;
+  margin: 0 0 1.25rem;
+  color: var(--muted, #64748b);
+  line-height: 1.65;
+}
+.practice-guidance {
+  margin: .75rem 0;
+  padding: .7rem .85rem;
+  border-left: 3px solid var(--accent, #64748b);
+  border-radius: 0 .55rem .55rem 0;
+  background: var(--surface-soft, rgba(100, 116, 139, .08));
+  color: var(--text-secondary, #475569);
+  font-size: .92rem;
+  line-height: 1.5;
+}
