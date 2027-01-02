@@ -617,3 +617,11 @@ footer span { color: #84909d; }
   .gamification-panel { margin: 19px 0 27px; padding: 16px; }
   .gamification-badges { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Connect theory lessons with the practical AI wearable project. */
+.project-lesson-bridge{margin:28px 0;padding:24px 26px;border:1px solid #cfe3ed;border-radius:20px;background:linear-gradient(120deg,#f0f8fc 0%,#f4f2ff 100%);}
+.project-lesson-bridge h3{margin:8px 0 9px;color:#17283b;font-size:1.2rem;}
+.project-lesson-bridge p{max-width:76ch;color:#536579;line-height:1.65;margin:0 0 14px;}
+.project-lesson-bridge .text-button{padding:0;color:#176b91;font-weight:700;}
+@media(prefers-color-scheme:dark){.project-lesson-bridge{background:linear-gradient(120deg,#172b3b,#25243e);border-color:#344b60}.project-lesson-bridge h3{color:#eef6fb}.project-lesson-bridge p{color:#bdcbd7}.project-lesson-bridge .text-button{color:#8edbfa}}
