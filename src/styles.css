@@ -1375,3 +1375,16 @@ footer span { color: #84909d; }
   .lesson-text { gap: 10px; }
   .lesson-text p { padding: 13px 14px; font-size: 16px; line-height: 1.7; }
 }
+
+.voltage-live .voltage-meaning {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #d5e2f8;
+  color: #263e72;
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 600;
+}
+@media (min-width:801px) {
+  .voltage-live .voltage-meaning { font-size: 16px; }
+}
