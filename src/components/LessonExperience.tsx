@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BookOpen, Lightbulb, Play, Radio, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
@@ -169,6 +169,8 @@ function InterfaceVisual({ index }: { index: number }) {
 \nexport default function LessonExperience({ sections }: Props) {
   const [mode, setMode] = useState<'interactive' | 'reading'>('interactive')
   const [activeSection, setActiveSection] = useState(0)
+  const panelRef = useRef<HTMLElement | null>(null)
+  const goToSection = (next: number) => { setActiveSection(next); panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   const [circuitClosed, setCircuitClosed] = useState(true)
   const section = sections[activeSection]
 
@@ -178,9 +180,9 @@ function InterfaceVisual({ index }: { index: number }) {
       <button role="tab" aria-selected={mode === 'reading'} className={mode === 'reading' ? 'selected' : ''} onClick={() => setMode('reading')}><BookOpen size={15}/> Ausführlich nachlesen</button>
     </div>
     <div className="lesson-topic-nav" aria-label="Lektionsabschnitte">
-      {sections.map((item, index) => <button key={item.heading} className={activeSection === index ? 'active' : ''} onClick={() => setActiveSection(index)}><span>{String(index + 1).padStart(2, '0')}</span>{item.heading.replace(/^\d+\.\s*/, '')}</button>)}
+      {sections.map((item, index) => <button key={item.heading} className={activeSection === index ? 'active' : ''} onClick={() => goToSection(index)}><span>{String(index + 1).padStart(2, '0')}</span>{item.heading.replace(/^\d+\.\s*/, '')}</button>)}
     </div>
-    {mode === 'interactive' ? <section className="lesson-interactive-panel">
+    {mode === 'interactive' ? <section ref={panelRef} className="lesson-interactive-panel">
       <div className="lesson-panel-kicker">ABSCHNITT {String(activeSection + 1).padStart(2, '0')} VON {String(sections.length).padStart(2, '0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
       <LessonText text={section.body} className="explanation-flow"/>
@@ -199,7 +201,7 @@ function InterfaceVisual({ index }: { index: number }) {
       </aside>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway ?? 'Beobachte das Modell und vergleiche es mit der Erklärung.'}</span></div>
       {section.example && <div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
-      <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => setActiveSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : setActiveSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
+      <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => goToSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : goToSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
     </section> : <div className="lesson-reading-list">
       <div className="reading-intro"><BookOpen size={18}/><span>Ausführliche Erklärungen, Beispiele, typische Denkfehler und weiterführende Quellen.</span></div>
       {sections.map((item, index) => <article className="reading-article" key={item.heading}>
