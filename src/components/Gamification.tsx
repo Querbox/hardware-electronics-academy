@@ -19,7 +19,7 @@ export function awardLearningXP(amount: number, reason: 'quiz' | 'lesson' | 'exp
   window.dispatchEvent(new CustomEvent('he-academy-xp', { detail: { amount, reason, key } }))
 }
 
-export default function Gamification({ compact = false }: { compact?: boolean }) {
+export default function Gamification({ compact = false, classroom = false }: { compact?: boolean; classroom?: boolean }) {
   const [profile, setProfile] = useState<Profile>(readProfile)
   const [notice, setNotice] = useState('')
   useEffect(() => {
@@ -52,11 +52,11 @@ export default function Gamification({ compact = false }: { compact?: boolean })
   const progress = profile.xp % 100
   const nextBadge = useMemo(() => badges.find(b => !profile.earned.includes(b.id)), [profile.earned])
   return <section className={compact ? 'gamification-compact' : 'gamification-panel'}>
-    <div className="gamification-top"><div className="gamification-level-icon"><Zap size={19}/></div><div className="gamification-level-copy"><span>DEIN LEVEL</span><strong>Level {level} · {level === 1 ? 'Einsteiger' : level < 4 ? 'Entdecker' : level < 8 ? 'Tüftler' : 'Elektronik-Profi'}</strong></div><div className="gamification-xp"><b>{profile.xp}</b><span>XP</span></div></div>
+    <div className="gamification-top"><div className="gamification-level-icon"><Zap size={19}/></div><div className="gamification-level-copy"><span>{classroom ? 'EURES KLASSEN-LEVEL' : 'DEIN LEVEL'}</span><strong>Level {level} · {level === 1 ? 'Einsteiger' : level < 4 ? 'Entdecker' : level < 8 ? 'Tüftler' : 'Elektronik-Profi'}</strong></div><div className="gamification-xp"><b>{profile.xp}</b><span>XP</span></div></div>
     <div className="gamification-progress"><div style={{ width: progress + '%' }}/></div>
-    <div className="gamification-meta"><span>{progress}/100 XP bis Level {level + 1}</span><span><Flame size={13}/> {profile.streak} {profile.streak === 1 ? 'Tag' : 'Tage'} Serie</span></div>
-    {!compact && <><div className="gamification-badges-title"><Trophy size={16}/> Deine Erfolge <span>{profile.earned.length}/{badges.length}</span></div><div className="gamification-badges">{badges.map(b => <div key={b.id} className={profile.earned.includes(b.id) ? 'gamification-badge unlocked' : 'gamification-badge'} title={b.description}><span>{profile.earned.includes(b.id) ? b.icon : '🔒'}</span><b>{b.name}</b><small>{b.description}</small></div>)}</div><div className="gamification-daily"><Star size={16}/><div><b>Nächstes Abzeichen</b><span>{nextBadge ? nextBadge.description : 'Alle bisherigen Abzeichen gesammelt – stark!'}</span></div></div></>}
+    <div className="gamification-meta"><span>{progress}/100 XP bis Level {level + 1}</span><span><Flame size={13}/> {profile.streak} {profile.streak === 1 ? 'Lerntag' : 'Lerntage'} in Folge</span></div>
+    {!compact && <><div className="gamification-badges-title"><Trophy size={16}/> {classroom ? 'Unsere Klassen-Erfolge' : 'Deine Erfolge'} <span>{profile.earned.length}/{badges.length}</span></div><div className="gamification-badges">{badges.map(b => <div key={b.id} className={profile.earned.includes(b.id) ? 'gamification-badge unlocked' : 'gamification-badge'} title={b.description}><span>{profile.earned.includes(b.id) ? b.icon : '🔒'}</span><b>{b.name}</b><small>{b.description}</small></div>)}</div><div className="gamification-daily"><Star size={16}/><div><b>{classroom ? 'Nächstes Team-Abzeichen' : 'Nächstes Abzeichen'}</b><span>{nextBadge ? nextBadge.description : 'Alle bisherigen Abzeichen gesammelt – stark!'}</span></div></div></>}
     {notice && <div className="gamification-toast"><Gem size={15}/>{notice}</div>}
-    <p className="gamification-footnote">XP und Erfolge werden lokal in diesem Browser gespeichert.</p>
+    <p className="gamification-footnote">{classroom ? 'Klassen-XP und Erfolge werden lokal auf diesem Gerät gespeichert.' : 'XP und Erfolge werden lokal in diesem Browser gespeichert.'}</p>
   </section>
 }
