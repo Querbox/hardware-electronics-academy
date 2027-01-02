@@ -28,7 +28,7 @@ const steps = [
 
 export default function CircuitSimulator() {
   const [voltage, setVoltage] = useState(5)
-  const [resistance, setResistance] = useState(330)
+  const [resistance, setResistance] = useState(1000)
   const [forwardVoltage, setForwardVoltage] = useState(2)
   const [step, setStep] = useState(0)
   const [completed, setCompleted] = useState<number[]>([])
@@ -41,6 +41,7 @@ export default function CircuitSimulator() {
   const ledState = currentMa > 0 && currentMa <= 20 ? 'lit' : 'off'
   const circuitStatus = currentMa <= 0 ? 'Kein LED-Strom: Prüfe Versorgung und Flussspannung.' : currentMa > 20 ? 'Achtung: Der Modellstrom liegt über 20 mA. Widerstand erhöhen oder Versorgung reduzieren.' : resistorPower > 0.25 ? 'Achtung: Die berechnete Widerstandsleistung übersteigt 0,25 W. Verwende einen ausreichend dimensionierten Widerstand.' : 'Modellbetrieb innerhalb des eingestellten 20-mA-Zielbereichs. Bauteildaten trotzdem prüfen.'
   const [answer, setAnswer] = useState<'double' | 'half' | 'same' | null>(null)
+  const [challengeResult, setChallengeResult] = useState<'correct' | 'adjust' | 'setup' | null>(null)
 
   function toggleComplete() {
     setCompleted(previous => previous.includes(step) ? previous.filter(item => item !== step) : [...previous, step])
@@ -99,8 +100,15 @@ export default function CircuitSimulator() {
           <input aria-label="Vorwiderstand" type="range" min="220" max="2200" step="10" value={resistance} onChange={event => setResistance(Number(event.target.value))}/>
           <label><span>Angenommene LED-Flussspannung</span><b>{forwardVoltage.toLocaleString('de-DE')} V</b></label>
           <input aria-label="LED-Flussspannung" type="range" min="1.6" max="3.2" step="0.1" value={forwardVoltage} onChange={event => setForwardVoltage(Number(event.target.value))}/>
+          <div className="experiment-challenge">
+            <div className="eyebrow">DEINE RECHENAUFGABE</div>
+            <strong>Finde einen passenden Vorwiderstand</strong>
+            <p>Stelle 5 V Versorgung und 2 V LED-Flussspannung ein. Wähle anschließend einen Widerstand, sodass der Modellstrom zwischen 8 und 12 mA liegt.</p>
+            <button type="button" onClick={() => setChallengeResult(voltage !== 5 || forwardVoltage !== 2 ? 'setup' : currentMa >= 8 && currentMa <= 12 ? 'correct' : 'adjust')}>Meine Lösung prüfen</button>
+            {challengeResult && <p className={challengeResult === 'correct' ? 'challenge-feedback correct' : 'challenge-feedback'}>{challengeResult === 'correct' ? 'Richtig! Dein Widerstand ergibt einen Modellstrom im Zielbereich. Erkläre, warum mehrere Widerstandswerte passen können.' : challengeResult === 'setup' ? 'Prüfe zuerst die Vorgaben: 5 V Versorgung und 2 V LED-Flussspannung.' : 'Noch nicht im Zielbereich. Verändere den Widerstand und beobachte, wie sich der Strom verändert.'}</p>}
+          </div>
           <div className="experiment-result"><span>Berechneter Strom</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I ≈ (U − U_F) / R</small><div className="experiment-metrics"><div><span>Spannung am Widerstand</span><b>{resistorVoltage.toFixed(2).replace('.', ',')} V</b></div><div><span>LED-Leistung (Modell)</span><b>{ledPowerMw.toFixed(1).replace('.', ',')} mW</b></div><div><span>Widerstandsleistung</span><b>{resistorPower.toFixed(3).replace('.', ',')} W</b></div><div><span>Vergleichs-Nennleistung</span><b>{resistorPowerRating}</b></div></div><p className={currentMa > 20 || resistorPower > 0.25 ? 'experiment-status warning' : 'experiment-status'}>{circuitStatus}</p></div>
-          <button type="button" className="experiment-reset" onClick={() => { setVoltage(5); setResistance(330); setForwardVoltage(2); setAnswer(null) }}><RotateCcw size={14}/> Ausgangswerte wiederherstellen</button>
+          <button type="button" className="experiment-reset" onClick={() => { setVoltage(5); setResistance(1000); setForwardVoltage(2); setAnswer(null); setChallengeResult(null) }}><RotateCcw size={14}/> Ausgangswerte wiederherstellen</button>
           <div className="experiment-caution"><Info size={15}/><span>Vereinfachtes Gleichstrommodell: Die LED wird mit einer festen Flussspannung angenähert; reale LEDs haben eine nichtlineare Kennlinie und ihre Flussspannung hängt vom Strom und der Temperatur ab. Der Vergleich mit 20 mA und 0,25 W ist nur eine Lernorientierung, keine Freigabe für konkrete Bauteile. Prüfe stets die Datenblätter, Grenzwerte und Temperaturbedingungen.</span></div>
         </aside>
       </div>
