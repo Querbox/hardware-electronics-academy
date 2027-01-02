@@ -26,7 +26,7 @@ export const academyModules = [
 
 export const firstLesson = {
   title: 'Strom, Spannung und Widerstand',
-  duration: 'ca. 35–45 Minuten inklusive Videos und Übungen',
+  duration: 'ca. 35–45 Minuten inklusive Erklärungen und Übungen',
   introduction: 'In dieser Lektion lernst du die drei wichtigsten elektrischen Grundgrößen kennen. Du sollst danach nicht nur Formeln wiederholen, sondern erklären können, was in einem einfachen Gleichstromkreis passiert und wie du erste Werte berechnest.',
   learningGoals: [
     'Spannung, Stromstärke und Widerstand mit Symbol und Einheit benennen.',
@@ -108,7 +108,8 @@ export const firstLesson = {
   furtherReading: [
     { title: 'Ohmsches Gesetz – Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/sites/grd/0201113.htm', note: 'Fachliche Vertiefung mit Messreihen und Kennlinien.' },
     { title: 'Elektrotechnik einfach erklärt – Videoübersicht', url: 'https://www.elektrotechnik-einfach.de/youtube/', note: 'Thematisch sortierte Videos zu Grundlagen, Bauteilen, Arduino und Messgeräten.' },
-    { title: 'Serlo: Stromkreis und Ohmsches Gesetz', url: 'https://de.serlo.org/mathe/24417/stromkreis-das-ohmsche-gesetz', note: 'Kostenlose Lernressource mit CC BY-SA 4.0 gekennzeichnetem Material.' }
+    { title: 'Serlo: Stromkreis und Ohmsches Gesetz', url: 'https://de.serlo.org/mathe/24417/stromkreis-das-ohmsche-gesetz', note: 'Kostenlose Lernressource mit CC BY-SA 4.0 gekennzeichnetem Material.' },
+    { title: 'Fluke: Multimeter sicher verwenden', url: 'https://www.fluke.com/en-us/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide', note: 'Sicherheitsgrundlagen für Messungen.' }
   ]
 }
 
