@@ -2015,3 +2015,66 @@ footer span { color: #84909d; }
   .project-version-cards { grid-template-columns:1fr; }
   .project-workbench-heading { align-items:flex-start; }
 }
+
+/* Use the full workspace width across overview, Academy, lessons, lab and projects. */
+.page {
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(24px,2.7vw,46px) clamp(22px,3vw,58px) 36px;
+}
+.page .lead { max-width:900px;font-size:16px;line-height:1.7; }
+.lesson-view { width:100%;max-width:none; }
+.lesson-heading,.lesson-intro,.goals-card,.classroom-sequence,
+.lesson-interactive-panel,.practice-card,.quiz-card,.further-reading,
+.project-lesson-bridge { width:100%;max-width:none; }
+.lesson-interactive-panel { min-width:0; }
+.lesson-interactive-panel .interactive-demo,
+.lesson-interactive-panel .concept-visual { width:100%; }
+.lesson-interactive-panel canvas { max-width:100%; }
+.module-list,.academy-list { width:100%; }
+@media(max-width:700px) {
+ .page { padding:22px 15px 28px; }
+}
+
+/* Schematic workshop */
+.schematic-workshop {
+ margin:30px 0;padding:clamp(18px,2.3vw,30px);
+ border:1px solid #dce5f0;border-radius:20px;background:#f7f9fc;color:#263445;
+ display:grid;gap:20px;
+}
+.schematic-heading { display:flex;justify-content:space-between;align-items:flex-start;gap:20px; }
+.schematic-heading h2 { margin:7px 0;color:#1e355d;font-size:clamp(24px,2.1vw,32px); }
+.schematic-heading p { margin:0;max-width:850px;color:#526174;font-size:16px;line-height:1.65; }
+.schematic-level { flex:none;padding:8px 12px;border-radius:8px;background:#eaf0ff;color:#315493;font-size:13px;font-weight:850; }
+.schematic-layout { display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,2fr);gap:18px;align-items:stretch; }
+.schematic-toolbox,.schematic-canvas-area { padding:20px;border:1px solid #dce5f0;border-radius:15px;background:#fff; }
+.schematic-toolbox h3 { margin:0;color:#203e70;font-size:20px; }
+.schematic-toolbox>p { color:#526174;font-size:15px;line-height:1.55; }
+.schematic-toolbox>button { width:100%;display:grid;grid-template-columns:25px 1fr;align-items:center;gap:4px 10px;margin-top:9px;padding:12px;border:1px solid #dce5f0;border-radius:10px;background:#f8faff;color:#294a83;text-align:left;font-size:16px;font-weight:800;cursor:pointer; }
+.schematic-toolbox>button svg { grid-row:span 2;width:20px;height:20px; }
+.schematic-toolbox>button small { color:#62738a;font-size:13px;font-weight:500; }
+.schematic-toolbox>button:hover { border-color:#8199d7;background:#edf3ff; }
+.schematic-toolbox>button.schematic-reset { display:flex;justify-content:center;background:#fff;color:#526174;font-size:15px; }
+.schematic-canvas-area { min-width:0;display:flex;flex-direction:column; }
+.schematic-canvas-title { display:flex;justify-content:space-between;align-items:center;gap:10px;color:#203e70;font-size:18px; }
+.schematic-canvas-title span { color:#718096;font-size:13px; }
+.schematic-svg { width:100%;height:auto;min-height:270px;max-height:430px;margin:12px 0;overflow:visible;background:linear-gradient(0deg,#fff,#fbfdff);border:1px solid #e8edf4;border-radius:12px; }
+.schematic-status { display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:#f0f5ff;color:#344c70;font-size:15px; }
+.schematic-status>span { width:10px;height:10px;border-radius:50%;background:#c66b65; }
+.schematic-status>span.is-closed { background:#2e9b72;box-shadow:0 0 0 4px #dff3e9; }
+.schematic-status>button,.schematic-task>button { margin-left:auto;padding:10px 14px;border:1px solid #cbd8eb;border-radius:9px;background:#fff;color:#315493;font-size:15px;font-weight:750;cursor:pointer; }
+.schematic-parts-summary { display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#34465d;font-size:15px; }
+.schematic-parts-summary>b { margin-right:6px; }
+.schematic-parts-summary span { padding:7px 11px;border-radius:8px;background:#eaf0ff;color:#315493;font-weight:700; }
+.schematic-task { display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px;border:1px solid #d9e4f2;border-radius:13px;background:#fff; }
+.schematic-task>div { flex:1 1 350px; }
+.schematic-task h3 { margin:5px 0;color:#203e70;font-size:19px; }
+.schematic-task p { margin:5px 0;color:#526174;font-size:16px;line-height:1.6; }
+.schematic-task .schematic-hint { flex:1 0 100%;padding:12px;background:#edf4ff;border-radius:9px;color:#344c70; }
+.schematic-check { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#34465d;font-size:15px; }
+.schematic-check label { display:flex;align-items:center;gap:9px; }
+.schematic-check input { width:18px;height:18px;accent-color:#526dc4; }
+.schematic-check strong { color:#25805b;font-size:15px; }
+@media(max-width:850px) { .schematic-layout { grid-template-columns:1fr; } .schematic-toolbox { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; } .schematic-toolbox h3,.schematic-toolbox>p { grid-column:1/-1; } .schematic-toolbox>button { margin:0; } }
+@media(max-width:540px) { .schematic-heading { flex-direction:column; } .schematic-toolbox { grid-template-columns:1fr 1fr; } .schematic-toolbox>button { font-size:14px; } .schematic-svg { min-height:190px; } .schematic-canvas-title { flex-direction:column;align-items:flex-start; } }
