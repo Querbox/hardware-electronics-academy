@@ -32,6 +32,7 @@ function App() {
   const [activeModule, setActiveModule] = useState<1 | 2 | 3 | 4>(1)
   const [answer, setAnswer] = useState<number | null>(null)
   const visibleNavigation = classroomMode ? navigation.filter(item => ['overview', 'academy', 'lab'].includes(item.id)) : navigation
+  const visibleModules = classroomMode ? modules.slice(0, 4) : modules
   const current = navigation.find(item => item.id === section)
   const activeLesson = activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : activeModule === 3 ? thirdLesson : fourthLesson
 
@@ -51,11 +52,11 @@ function App() {
             </button>
           })}
         </nav>
-        <div className="sidebar-bottom">
+        {!classroomMode && <div className="sidebar-bottom">
           <div className="help-card"><Lightbulb size={18} /><div><strong>Neugierig bleiben.</strong><p>Jeder Profi hat einmal bei null angefangen.</p></div></div>
           {!classroomMode && <button className="nav-item"><Settings2 size={18} /><span>Einstellungen</span></button>}
-          {!classroomMode && <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Dein persönlicher Bereich</span></div></div>}
-        </div>
+          <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Dein persönlicher Bereich</span></div></div>
+        </div>}
       </aside>
 
       <main className="main-content">
@@ -70,7 +71,7 @@ function App() {
           {!classroomMode && <Gamification />}
           {!classroomMode && <section className="progress-honesty"><div className="stat-icon purple"><Activity size={19} /></div><div><strong>Lernfortschritt wird noch nicht erfasst</strong><p>Wir zeigen erst dann Prozentwerte und Lernzeiten an, wenn abgeschlossene Lektionen tatsächlich gespeichert werden.</p></div></section>}
           <section className="section-heading"><div><div className="eyebrow">{classroomMode ? 'UNTERRICHTSPLAN' : 'WEITERLERNEN'}</div><h2>{classroomMode ? 'Unser Lernpfad' : 'Dein Lernpfad'}</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
-          <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 4 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{classroomMode ? (index < 4 ? 'Gemeinsam durcharbeiten' : 'Späteres Thema') : (index < 4 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung')}</div></div><span className="module-arrow">→</span></button>)}</div>
+          <div className="module-list">{visibleModules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 4 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{classroomMode ? (index < 4 ? 'Gemeinsam durcharbeiten' : 'Späteres Thema') : (index < 4 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung')}</div></div><span className="module-arrow">→</span></button>)}</div>
           <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">{classroomMode ? 'GEMEINSAM EXPERIMENTIEREN' : 'AUSPROBIEREN'}</div><h2>{classroomMode ? 'Das virtuelle Labor' : 'Dein virtuelles Labor wartet'}</h2><p>{classroomMode ? 'Hier probieren wir die Erklärungen gemeinsam aus. Beginnt am besten mit dem Schaltungssimulator.' : 'Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.'}</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
         </div>}
 
@@ -78,7 +79,7 @@ function App() {
           <div className="eyebrow">{classroomMode ? 'UNTERRICHTSEINHEITEN' : 'WISSEN AUFBAUEN'}</div>
           <h1>{classroomMode ? 'Themen gemeinsam erarbeiten' : 'Die Academy'}</h1>
           <p className="lead">{classroomMode ? 'Wählt ein Thema aus und arbeitet die Abschnitte gemeinsam durch. Die Lehrkraft kann die Experimente an der Tafel oder am Beamer zeigen.' : 'Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.'}</p>
-          {!showLesson && <div className="module-list academy-list">{modules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index < 4) { setActiveModule((index + 1) as 1 | 2 | 3 | 4); setShowLesson(true); setAnswer(null) } }} disabled={index > 3}>
+          {!showLesson && <div className="module-list academy-list">{visibleModules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index < 4) { setActiveModule((index + 1) as 1 | 2 | 3 | 4); setShowLesson(true); setAnswer(null) } }} disabled={index > 3}>
             <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-state">{index < 4 ? 'Lektion verfügbar · Fortschritt nicht gespeichert' : 'In Vorbereitung'}</div></div><span className="module-arrow">{index < 4 ? '→' : '·'}</span>
           </button>)}</div>}
           {showLesson && <div className="lesson-view">
