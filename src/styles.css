@@ -1341,3 +1341,37 @@ footer span { color: #84909d; }
   background: linear-gradient(110deg,#f1f5ff,#fff 75%);
 }
 .explanation-step:nth-child(3) p strong { color: #244b9b; }
+
+
+/* Shared lesson text: readable paragraph rhythm and directly highlighted key terms */
+.lesson-text {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 82ch;
+}
+.lesson-text p {
+  position: relative;
+  margin: 0;
+  padding: 15px 18px 15px 20px;
+  border: 1px solid #e1e8f2;
+  border-left: 4px solid #91a8e8;
+  border-radius: 11px;
+  background: linear-gradient(110deg,#f8faff,#fff 78%);
+  color: #34445a;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.lesson-text p strong {
+  color: #203f83;
+  font-weight: 800;
+  background: linear-gradient(transparent 58%,#dce7ff 58%);
+  padding: 0 2px;
+}
+.lesson-interactive-panel > .lesson-text { grid-column: 1; }
+.reading-article .lesson-text { margin-top: 8px; }
+.reading-article .lesson-text p { background: #fff; }
+@media (max-width:760px) {
+  .lesson-text { gap: 10px; }
+  .lesson-text p { padding: 13px 14px; font-size: 16px; line-height: 1.7; }
+}
