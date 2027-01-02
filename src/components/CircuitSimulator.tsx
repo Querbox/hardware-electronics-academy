@@ -42,6 +42,8 @@ export default function CircuitSimulator() {
   const circuitStatus = currentMa <= 0 ? 'Kein LED-Strom: Prüfe Versorgung und Flussspannung.' : currentMa > 20 ? 'Achtung: Der Modellstrom liegt über 20 mA. Widerstand erhöhen oder Versorgung reduzieren.' : resistorPower > 0.25 ? 'Achtung: Die berechnete Widerstandsleistung übersteigt 0,25 W. Verwende einen ausreichend dimensionierten Widerstand.' : 'Modellbetrieb innerhalb des eingestellten 20-mA-Zielbereichs. Bauteildaten trotzdem prüfen.'
   const [answer, setAnswer] = useState<'double' | 'half' | 'same' | null>(null)
   const [challengeResult, setChallengeResult] = useState<'correct' | 'adjust' | 'setup' | null>(null)
+  const [faultChoice, setFaultChoice] = useState<string | null>(null)
+  const [faultChecked, setFaultChecked] = useState(false)
 
   function toggleComplete() {
     setCompleted(previous => previous.includes(step) ? previous.filter(item => item !== step) : [...previous, step])
@@ -107,8 +109,23 @@ export default function CircuitSimulator() {
             <button type="button" onClick={() => setChallengeResult(voltage !== 5 || forwardVoltage !== 2 ? 'setup' : currentMa >= 8 && currentMa <= 12 ? 'correct' : 'adjust')}>Meine Lösung prüfen</button>
             {challengeResult && <p className={challengeResult === 'correct' ? 'challenge-feedback correct' : 'challenge-feedback'}>{challengeResult === 'correct' ? 'Richtig! Dein Widerstand ergibt einen Modellstrom im Zielbereich. Erkläre, warum mehrere Widerstandswerte passen können.' : challengeResult === 'setup' ? 'Prüfe zuerst die Vorgaben: 5 V Versorgung und 2 V LED-Flussspannung.' : 'Noch nicht im Zielbereich. Verändere den Widerstand und beobachte, wie sich der Strom verändert.'}</p>}
           </div>
+          <div className="experiment-challenge fault-challenge">
+            <div className="eyebrow">FEHLERSUCHE · FALL 01</div>
+            <strong>Die LED bleibt dunkel – was ist passiert?</strong>
+            <p>Bei der Sichtprüfung fällt auf: Die LED ist entgegen ihrer Durchlassrichtung angeschlossen. Welche Fehlerursache erklärt, dass kein Strom fließt?</p>
+            <div className="fault-options">
+              {([
+                { value: 'reversed', label: 'Die LED ist verpolt.' },
+                { value: 'high-resistance', label: 'Der Vorwiderstand ist etwas zu groß.' },
+                { value: 'voltage', label: 'Die Versorgungsspannung ist zu hoch.' },
+                { value: 'power', label: 'Der Widerstand hat eine zu hohe Nennleistung.' }
+              ]).map(option => <button type="button" key={option.value} className={faultChoice === option.value ? 'selected' : ''} onClick={() => { setFaultChoice(option.value); setFaultChecked(false) }}>{option.label}</button>)}
+            </div>
+            <button type="button" disabled={!faultChoice} onClick={() => setFaultChecked(true)}>Diagnose prüfen</button>
+            {faultChecked && <p className={faultChoice === 'reversed' ? 'challenge-feedback correct' : 'challenge-feedback'}>{faultChoice === 'reversed' ? 'Richtig. Eine normale LED leitet in Durchlassrichtung. Drehe sie im spannungsfreien Aufbau korrekt herum und prüfe Anode und Kathode anhand des Datenblatts.' : 'Das passt nicht zum beschriebenen Fehler. Ein etwas größerer Widerstand reduziert den Strom, und eine zu hohe Nennleistung ist nicht die Ursache für einen offenen Stromkreis. Prüfe die Polung der LED.'}</p>}
+          </div>
           <div className="experiment-result"><span>Berechneter Strom</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I ≈ (U − U_F) / R</small><div className="experiment-metrics"><div><span>Spannung am Widerstand</span><b>{resistorVoltage.toFixed(2).replace('.', ',')} V</b></div><div><span>LED-Leistung (Modell)</span><b>{ledPowerMw.toFixed(1).replace('.', ',')} mW</b></div><div><span>Widerstandsleistung</span><b>{resistorPower.toFixed(3).replace('.', ',')} W</b></div><div><span>Vergleichs-Nennleistung</span><b>{resistorPowerRating}</b></div></div><p className={currentMa > 20 || resistorPower > 0.25 ? 'experiment-status warning' : 'experiment-status'}>{circuitStatus}</p></div>
-          <button type="button" className="experiment-reset" onClick={() => { setVoltage(5); setResistance(1000); setForwardVoltage(2); setAnswer(null); setChallengeResult(null) }}><RotateCcw size={14}/> Ausgangswerte wiederherstellen</button>
+          <button type="button" className="experiment-reset" onClick={() => { setVoltage(5); setResistance(1000); setForwardVoltage(2); setAnswer(null); setChallengeResult(null); setFaultChoice(null); setFaultChecked(false) }}><RotateCcw size={14}/> Ausgangswerte wiederherstellen</button>
           <div className="experiment-caution"><Info size={15}/><span>Vereinfachtes Gleichstrommodell: Die LED wird mit einer festen Flussspannung angenähert; reale LEDs haben eine nichtlineare Kennlinie und ihre Flussspannung hängt vom Strom und der Temperatur ab. Der Vergleich mit 20 mA und 0,25 W ist nur eine Lernorientierung, keine Freigabe für konkrete Bauteile. Prüfe stets die Datenblätter, Grenzwerte und Temperaturbedingungen.</span></div>
         </aside>
       </div>
