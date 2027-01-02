@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Battery, Lightbulb, Plus, RotateCcw, ToggleLeft, Cable } from 'lucide-react'
+import { Battery, Lightbulb, Plus, RotateCcw, ToggleLeft } from 'lucide-react'
 
 type Part = 'battery' | 'resistor' | 'led' | 'switch'
 const symbols: Record<Part,string> = { battery:'Batterie', resistor:'Widerstand', led:'LED', switch:'Schalter' }
@@ -10,7 +10,6 @@ export default function SchematicWorkshop() {
   const [task,setTask] = useState(false)
   const [checked,setChecked] = useState(false)
   const add=(part:Part)=>setParts(old=>old.includes(part)?old:[...old,part])
-  const valid=parts.includes('battery')&&parts.includes('resistor')&&parts.includes('led')&&parts.includes('switch')
   return <section className="schematic-workshop">
     <div className="schematic-heading"><div><span className="eyebrow">INTERAKTIVE WERKSTATT</span><h2>Schaltplan selbst zeichnen</h2><p>Bauteile auswählen, den Stromkreis lesen und verstehen, wie ein Schaltplan zum echten Aufbau passt.</p></div><span className="schematic-level">MODUL 01 · ÜBUNG</span></div>
     <div className="schematic-layout">
