@@ -8,7 +8,7 @@ import ComponentLibrary from './components/ComponentLibrary'
 import Gamification, { awardLearningXP } from './components/Gamification'
 import { academyModules, firstLesson, secondLesson, thirdLesson, fourthLesson } from './data/academy'
 import {
-  Activity, BookOpen, CircuitBoard, Compass, FlaskConical,
+  BookOpen, CircuitBoard, Compass, FlaskConical,
   FolderKanban, Lightbulb, Menu, Search, Settings2, Zap,
 } from 'lucide-react'
 
@@ -42,7 +42,7 @@ function App() {
           <div className="brand-mark"><Zap size={21} fill="currentColor" /></div>
           <div><strong>H&E Academy</strong><span>{classroomMode ? 'GEMEINSAM LERNEN' : 'LEARN • BUILD • EXPLORE'}</span></div>
         </div>
-        <div className="workspace-label">LERNBEREICH</div>
+        <div className="workspace-label">{classroomMode ? 'UNTERRICHT' : 'LERNBEREICH'}</div>
         <nav className="navigation">
           {visibleNavigation.map(item => {
             const Icon = item.icon
@@ -53,8 +53,8 @@ function App() {
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card"><Lightbulb size={18} /><div><strong>Neugierig bleiben.</strong><p>Jeder Profi hat einmal bei null angefangen.</p></div></div>
-          <button className="nav-item"><Settings2 size={18} /><span>Einstellungen</span></button>
-          <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Dein persönlicher Bereich</span></div></div>
+          {!classroomMode && <button className="nav-item"><Settings2 size={18} /><span>Einstellungen</span></button>}
+          {!classroomMode && <div className="profile"><div className="avatar">F</div><div><strong>Mein Lernplatz</strong><span>Dein persönlicher Bereich</span></div></div>}
         </div>
       </aside>
 
@@ -75,23 +75,23 @@ function App() {
         </div>}
 
         {section === 'academy' && <div className="page">
-          <div className="eyebrow">WISSEN AUFBAUEN</div>
-          <h1>Die Academy</h1>
+          <div className="eyebrow">{classroomMode ? 'UNTERRICHTSEINHEITEN' : 'WISSEN AUFBAUEN'}</div>
+          <h1>{classroomMode ? 'Themen gemeinsam erarbeiten' : 'Die Academy'}</h1>
           <p className="lead">{classroomMode ? 'Wählt ein Thema aus und arbeitet die Abschnitte gemeinsam durch. Die Lehrkraft kann die Experimente an der Tafel oder am Beamer zeigen.' : 'Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.'}</p>
           {!showLesson && <div className="module-list academy-list">{modules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index < 4) { setActiveModule((index + 1) as 1 | 2 | 3 | 4); setShowLesson(true); setAnswer(null) } }} disabled={index > 3}>
             <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-state">{index < 4 ? 'Lektion verfügbar · Fortschritt nicht gespeichert' : 'In Vorbereitung'}</div></div><span className="module-arrow">{index < 4 ? '→' : '·'}</span>
           </button>)}</div>}
           {showLesson && <div className="lesson-view">
             <button className="text-button back-button" onClick={() => setShowLesson(false)}>← Zurück zu den Modulen</button>
-            <div className="lesson-heading"><span className="pill current">MODUL 0{activeModule} · LEKTION 01</span><h2>{activeLesson.title}</h2><p>{activeLesson.duration}</p></div>
+            <div className="lesson-heading"><span className="pill current">{classroomMode ? `UNTERRICHT · MODUL 0${activeModule}` : `MODUL 0${activeModule} · LEKTION 01`}</span><h2>{activeLesson.title}</h2><p>{activeLesson.duration}</p></div>
             <p className="lesson-intro">{activeLesson.introduction}</p>
             <section className="goals-card"><h3>Das wirst du danach können</h3><ul>{activeLesson.learningGoals.map(goal => <li key={goal}>{goal}</li>)}</ul></section>
             {activeModule === 1 ? <LessonExperience sections={firstLesson.sections} /> : activeModule === 2 ? <ComponentsLessonExperience sections={secondLesson.sections} /> : activeModule === 3 ? <MicrocontrollerLessonExperience sections={thirdLesson.sections} /> : <LessonExperience sections={fourthLesson.sections} />}
-            <section className="practice-card"><div className="eyebrow">SELBST ÜBEN</div><h2>Wende dein Wissen an</h2>{activeLesson.practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
-            <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{activeLesson.furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>
-            <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>Teste dein Verständnis</h2><p>{activeLesson.question}</p><div className="quiz-options">{activeLesson.answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => { setAnswer(index); const lesson = activeLesson; if (index === lesson.correctAnswer) awardLearningXP(10, 'quiz', `quiz-module-${activeModule}`) }}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
+            <section className="practice-card"><div className="eyebrow">{classroomMode ? 'GEMEINSAME AUFGABE' : 'SELBST ÜBEN'}</div><h2>{classroomMode ? 'Besprecht die Aufgabe gemeinsam' : 'Wende dein Wissen an'}</h2>{activeLesson.practice.map((task,index)=><div className="practice-task" key={task.prompt}><b>Aufgabe {index+1}</b><p>{task.prompt}</p><details><summary>Lösungsweg anzeigen</summary><p>{task.solution}</p></details></div>)}</section>
+            {!classroomMode && <section className="further-reading"><h3>Quellen und Vertiefung</h3><p>Diese Materialien wurden für die Lektion ausgewählt und dienen zum Nachlesen und Wiederholen.</p>{activeLesson.furtherReading.map(resource=><a href={resource.url} target="_blank" rel="noreferrer" key={resource.title}>{resource.title} ↗<small>{resource.note}</small></a>)}</section>}
+            <section className="quiz-card"><div className="eyebrow">WISSENSCHECK</div><h2>{classroomMode ? 'Wissenscheck für die Klasse' : 'Teste dein Verständnis'}</h2><p>{activeLesson.question}</p><div className="quiz-options">{activeLesson.answers.map((item, index) => <button key={item} className={answer === index ? 'quiz-option selected' : 'quiz-option'} onClick={() => { setAnswer(index); const lesson = activeLesson; if (index === lesson.correctAnswer) awardLearningXP(10, 'quiz', `quiz-module-${activeModule}`) }}><span className="quiz-letter">{String.fromCharCode(65 + index)}</span>{item}</button>)}</div>
               {answer !== null && <div className={answer === activeLesson.correctAnswer ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>{answer === activeLesson.correctAnswer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz. Schau dir die Erklärung noch einmal an.'}<p>{activeLesson.explanation}</p></div>}
-              <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => { awardLearningXP(40, 'lesson', `lesson-module-${activeModule}`); setShowLesson(false) }}>Lektion abschließen <span>→</span></button>
+              <button className="primary-button quiz-submit" disabled={answer === null} onClick={() => { if (!classroomMode) awardLearningXP(40, 'lesson', `lesson-module-${activeModule}`); setShowLesson(false) }}>{classroomMode ? 'Zurück zur Themenübersicht' : 'Lektion abschließen'} <span>→</span></button>
             </section>
           </div>}
         </div>}
