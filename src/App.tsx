@@ -74,6 +74,17 @@ function App() {
           <section className="section-heading"><div><div className="eyebrow">{classroomMode ? 'UNTERRICHTSPLAN' : 'WEITERLERNEN'}</div><h2>{classroomMode ? 'Unser Lernpfad' : 'Dein Lernpfad'}</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
           <div className="module-list">{visibleModules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 4 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{classroomMode ? (index < 4 ? 'Gemeinsam durcharbeiten' : 'Späteres Thema') : (index < 4 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung')}</div></div><span className="module-arrow">→</span></button>)}</div>
           <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">{classroomMode ? 'AUSPROBIEREN UND ENTDECKEN' : 'AUSPROBIEREN'}</div><h2>{classroomMode ? 'Das virtuelle Labor' : 'Dein virtuelles Labor wartet'}</h2><p>{classroomMode ? 'Probiere die Erklärungen direkt aus. Starte am besten mit dem Schaltungssimulator.' : 'Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.'}</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
+          <section className="academy-method">
+            <div className="eyebrow">SO LERNST DU HIER</div><h2>Vom Verstehen zum eigenen Hardwareprojekt</h2>
+            <p>Jedes größere Thema verbindet Erklärung, Anschauung und eigenes Ausprobieren.</p>
+            <div className="academy-method-grid">
+              <button onClick={()=>setSection('academy')}><span>01</span><BookOpen/><b>Verstehen</b><small>Kurze Erklärungen, Beispiele und Videos</small></button>
+              <button onClick={()=>setSection('lab')}><span>02</span><CircuitBoard/><b>Simulieren</b><small>Schaltungen und Bauteile virtuell testen</small></button>
+              <button onClick={()=>setSection('academy')}><span>03</span><Lightbulb/><b>Zeichnen</b><small>Schaltpläne lesen und selbst erstellen</small></button>
+              <button onClick={()=>setSection('lab')}><span>04</span><FlaskConical/><b>Experimentieren</b><small>Werte verändern und Fehler finden</small></button>
+              <button onClick={()=>setSection('projects')}><span>05</span><FolderKanban/><b>Bauen</b><small>Das Gelernte im AI Wearable anwenden</small></button>
+            </div>
+          </section>
         </div>}
 
         {section === 'academy' && <div className="page">
