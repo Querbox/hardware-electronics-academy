@@ -100,7 +100,7 @@ function Jumper({ points, color }: { points: [number, number, number][], color: 
 
 function Scene({ voltage, connected, lit }: { voltage: number; connected: boolean; lit: boolean }) {
   return <>
-    <color attach="background" args={['#111925']} />
+    <color attach="background" args={['#eef2f6']} />
     <ambientLight intensity={0.85} />
     <directionalLight position={[3, 5, 4]} intensity={2.1} castShadow />
     <pointLight position={[-3, 3, -2]} intensity={1.2} color="#9182ff" />
