@@ -167,6 +167,18 @@ export default function LessonExperience({ sections }: Props) {
       <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
       <div className="explanation-flow">{section.body.split(/\\n\\n+/).map((paragraph, index) => <div className="explanation-step" key={index}><span className="explanation-step-number">{String(index + 1).padStart(2, '0')}</span><p>{paragraph}</p></div>)}</div>
       {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <ResistanceVisual/>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <div className="concept-visual"><div className="demo-heading"><BookOpen size={17}/><strong>Worum geht es in diesem Abschnitt?</strong></div><p>{section.body}</p></div>}
+      {sections.length === 6 && <aside className="visual-cheat-sheet" aria-label="Visueller Spickzettel Elektronik-Grundlagen">
+        <div className="cheat-sheet-heading"><span className="cheat-sheet-icon">✦</span><div><strong>Dein Spickzettel</strong><small>Die wichtigsten Zeichen und Einheiten auf einen Blick</small></div></div>
+        <div className="cheat-sheet-grid">
+          <div className="cheat-fact"><span className="cheat-symbol negative">−</span><b>Elektron</b><small>negativ geladen</small></div>
+          <div className="cheat-fact"><span className="cheat-symbol positive">+</span><b>Proton</b><small>positiv geladen</small></div>
+          <div className="cheat-fact"><span className="cheat-symbol">I</span><b>Stromstärke</b><small>Ampere (A)</small></div>
+          <div className="cheat-fact"><span className="cheat-symbol">U</span><b>Spannung</b><small>Volt (V)</small></div>
+          <div className="cheat-fact"><span className="cheat-symbol">R</span><b>Widerstand</b><small>Ohm (Ω)</small></div>
+          <div className="cheat-fact"><span className="cheat-symbol formula">U = R · I</span><b>Ohmsches Gesetz</b><small>Spannung = Widerstand × Strom</small></div>
+        </div>
+        <div className="cheat-direction"><b>Stromrichtungen merken:</b><span><strong>− → +</strong> Elektronen bewegen sich so im Metall.</span><span><strong>+ → −</strong> So zeigt der technische Strompfeil im Schaltplan.</span></div>
+      </aside>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway ?? 'Beobachte das Modell und vergleiche es mit der Erklärung.'}</span></div>
       {section.example && <div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
       <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => setActiveSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : setActiveSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
