@@ -927,3 +927,109 @@ footer span { color: #84909d; }
   .wearable-project .project-milestone span,
   .wearable-project .project-version-cards article p { font-size: 16px; line-height: 1.65; }
 }
+
+
+/* Module 01: simple, high-contrast visual for charge flow and current */
+.charge-flow-visual { gap: 16px; }
+.charge-flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  color: #34445a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.charge-flow-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.electron-dot,.current-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+}
+.electron-dot { background: #dce8ff; color: #3159a8; }
+.current-arrow { background: #e4f5ed; color: #18764f; }
+.charge-wire {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) 56px 32px;
+  align-items: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid #d9e2ef;
+  border-radius: 12px;
+  background: #f7faff;
+}
+.wire-end {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8edf5;
+  color: #263445;
+  font-size: 18px;
+  font-weight: 800;
+}
+.wire-track {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  min-width: 0;
+  height: 42px;
+  border-top: 5px solid #8295b0;
+  border-bottom: 5px solid #8295b0;
+  background: #e9f0fa;
+}
+.wire-track i {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #dce8ff;
+  color: #3159a8;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 800;
+  animation: charge-drift 1.8s ease-in-out infinite alternate;
+}
+@keyframes charge-drift { from { transform: translateX(5px); } to { transform: translateX(-5px); } }
+.wire-cut {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border-left: 2px dashed #e19b37;
+  border-right: 2px dashed #e19b37;
+  color: #8a5a18;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+.charge-direction-labels {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #34445a;
+  font-size: 14px;
+}
+.charge-amount-example {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eef4ff;
+  color: #263e72;
+}
+.charge-amount-example strong { font-size: 20px; }
+.charge-amount-example span { font-size: 18px; color: #6b7b91; }
+@media (min-width: 801px) {
+  .charge-flow-visual p,.charge-flow-legend,.charge-direction-labels { font-size: 16px; line-height: 1.6; }
+  .wire-cut { font-size: 12px; }
+}
