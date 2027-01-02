@@ -36,7 +36,8 @@ function ResistanceVisual() {
     <p>Merke: Bei gleicher Spannung gilt: Je größer R, desto kleiner I.</p>
   </div>
 }
-\nfunction OhmsLaw() {
+
+function OhmsLaw() {
   const [voltage, setVoltage] = useState(6)
   const [resistance, setResistance] = useState(1000)
   const current = voltage / resistance * 1000
