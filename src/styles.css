@@ -824,3 +824,32 @@ footer span { color: #84909d; }
   .simulator-launch-heading h3 { font-size: 20px; }
   .simulator-launch-heading p { font-size: 13px; line-height: 1.65; }
 }
+
+
+/* User readability standard: no instructional text below 16px in the Virtual Lab */
+@media (min-width: 801px) {
+  .lab-hub .experiment-progress,
+  .lab-hub .experiment-progress b,
+  .lab-hub .experiment-step b,
+  .lab-hub .experiment-step small,
+  .lab-hub .experiment-current-step h3,
+  .lab-hub .experiment-current-step>p,
+  .lab-hub .experiment-check,
+  .lab-hub .experiment-step-actions button,
+  .lab-hub .experiment-reset,
+  .lab-hub .calculator-title,
+  .lab-hub .experiment-calculator>p,
+  .lab-hub .experiment-calculator>label,
+  .lab-hub .experiment-calculator>label b,
+  .lab-hub .experiment-result span,
+  .lab-hub .experiment-result small,
+  .lab-hub .experiment-caution span,
+  .lab-hub .simulator-launch-heading p,
+  .lab-hub .simulator-attribution {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .lab-hub .experiment-step-number { font-size: 14px; }
+  .lab-hub .experiment-result strong { font-size: 28px; }
+  .lab-hub .simulator-launch-heading h3 { font-size: 22px; }
+}
