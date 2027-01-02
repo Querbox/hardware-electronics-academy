@@ -1152,3 +1152,92 @@ footer span { color: #84909d; }
   .voltage-live span,.voltage-live small,.resistance-interaction>p { font-size: 16px; line-height: 1.6; }
   .voltage-live strong { font-size: 30px; }
 }
+
+
+/* Module lesson layout: larger, full-width visuals and segmented explanations */
+.lesson-interactive-panel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 20px;
+}
+.lesson-interactive-panel > h2,
+.lesson-interactive-panel > .lesson-panel-kicker,
+.lesson-interactive-panel > .explanation-flow,
+.lesson-interactive-panel > .concept-visual,
+.lesson-interactive-panel > .interactive-demo,
+.lesson-interactive-panel > .lesson-interactive-takeaway,
+.lesson-interactive-panel > .lesson-example,
+.lesson-interactive-panel > .lesson-panel-actions {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+}
+.explanation-flow {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+.explanation-step {
+  display: grid;
+  grid-template-columns: 38px minmax(0,1fr);
+  align-items: start;
+  gap: 13px;
+  padding: 17px 18px;
+  border: 1px solid #e0e7f0;
+  border-radius: 13px;
+  background: linear-gradient(110deg,#f8faff,#fff 72%);
+}
+.explanation-step-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e8efff;
+  color: #405bb3;
+  font-size: 14px;
+  font-weight: 800;
+}
+.explanation-step p {
+  margin: 2px 0 0;
+  color: #34445a;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.lesson-interactive-panel > .concept-visual,
+.lesson-interactive-panel > .interactive-demo {
+  padding: 24px;
+  border-radius: 16px;
+  width: 100%;
+}
+.lesson-interactive-panel .charge-flow-visual .charge-wire {
+  min-height: 112px;
+  grid-template-columns: 46px minmax(0,1fr) 70px 46px;
+  gap: 14px;
+  padding: 18px;
+}
+.lesson-interactive-panel .charge-flow-visual .wire-end {
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+}
+.lesson-interactive-panel .charge-flow-visual .wire-track { height: 66px; }
+.lesson-interactive-panel .charge-flow-visual .wire-track i { width: 30px; height: 30px; font-size: 18px; }
+.lesson-interactive-panel .charge-flow-visual .charge-interaction { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.lesson-interactive-panel .charge-flow-visual .charge-live-result,
+.lesson-interactive-panel .charge-flow-visual .charge-discovery,
+.lesson-interactive-panel .charge-flow-visual .charge-check { grid-column: 1 / -1; }
+.lesson-interactive-panel .charge-flow-visual .charge-amount-example strong { font-size: 26px; }
+.lesson-interactive-panel .concept-visual > p { font-size: 16px; line-height: 1.7; }
+.lesson-interactive-panel .lesson-interactive-takeaway,
+.lesson-interactive-panel .lesson-example { padding: 18px 20px; font-size: 16px; }
+@media (max-width:760px) {
+  .lesson-interactive-panel { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .lesson-interactive-panel .charge-flow-visual .charge-interaction { grid-template-columns: 1fr; }
+  .lesson-interactive-panel .charge-flow-visual .charge-live-result,
+  .lesson-interactive-panel .charge-flow-visual .charge-discovery,
+  .lesson-interactive-panel .charge-flow-visual .charge-check { grid-column: 1; }
+  .explanation-step { grid-template-columns: 30px minmax(0,1fr); padding: 13px; gap: 10px; }
+  .explanation-step-number { width: 28px; height: 28px; }
+  .lesson-interactive-panel > .concept-visual,.lesson-interactive-panel > .interactive-demo { padding: 16px; }
+}
