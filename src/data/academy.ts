@@ -17,7 +17,7 @@ export type LessonSection = {
 
 export const academyModules = [
   { number: '01', title: 'Elektronik verstehen', detail: 'Ladung, Spannung, Strom, Widerstand und einfache Stromkreise' , status: 'Verfügbar' },
-  { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Dioden, Kondensatoren, Transistoren und Multimeter' , status: 'Verfügbar' },
+  { number: '02', title: 'Bauteile & Messen', detail: 'LEDs, Widerstände, Kondensatoren und sichere Multimeter-Messungen' , status: 'Verfügbar' },
   { number: '03', title: 'Mikrocontroller', detail: 'XIAO nRF52840, GPIO, Sensoren und erste Programme' , status: 'Verfügbar' },
   { number: '04', title: 'Kommunikation & Systeme', detail: 'UART, I²C, SPI, Bluetooth Low Energy und Datenprotokolle' , status: 'Verfügbar' },
   { number: '05', title: 'Schaltungen & PCB-Design', detail: 'Schaltpläne, KiCad, Löten und Stromversorgung', status: 'In Vorbereitung' },
