@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { BookOpen, Lightbulb, Play, Radio, Zap } from 'lucide-react'
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
 
@@ -115,13 +117,37 @@ function ChargeVisual() {
   </div>
 }
 
-function VoltageVisual() {
+
+function Voltage3DScene() {
+  return <>
+    <color attach="background" args={['#f0f5ff']} />
+    <ambientLight intensity={1.1} />
+    <directionalLight position={[4, 6, 3]} intensity={2} castShadow />
+    <mesh position={[-1.45, 0.18, 0]} castShadow receiveShadow><boxGeometry args={[1.45, 0.36, 1.15]}/><meshStandardMaterial color="#5979c9" roughness={0.55}/></mesh>
+    <mesh position={[1.45, -0.52, 0]} castShadow receiveShadow><boxGeometry args={[1.45, 0.36, 1.15]}/><meshStandardMaterial color="#67a98e" roughness={0.55}/></mesh>
+    <mesh position={[-1.45, 0.42, 0]}><sphereGeometry args={[0.2, 28, 20]}/><meshStandardMaterial color="#f0b84c" metalness={0.12} roughness={0.3}/></mesh>
+    <mesh position={[1.45, -0.28, 0]}><sphereGeometry args={[0.2, 28, 20]}/><meshStandardMaterial color="#f0b84c" metalness={0.12} roughness={0.3}/></mesh>
+    <mesh position={[0, -0.08, 0]} rotation={[0, 0, -0.22]}><boxGeometry args={[2.05, 0.08, 0.12]}/><meshStandardMaterial color="#9aa8bd"/></mesh>
+    <gridHelper args={[5, 10, '#c6d2e5', '#dce5f1']} position={[0, -0.72, 0]} />
+    <OrbitControls enablePan={false} minDistance={4} maxDistance={8} maxPolarAngle={Math.PI/2.05}/>
+  </>
+}
+
+function Voltage3DModel() {
+  return <div className="voltage-3d-card">
+    <div className="voltage-3d-heading"><b>Spannung als Höhenunterschied</b><span>3D-MODELL · DREHEN MIT DER MAUS</span></div>
+    <div className="voltage-3d-canvas"><Canvas shadows camera={{position:[4,3.2,5],fov:42}}><Voltage3DScene/></Canvas></div>
+    <div className="voltage-3d-labels"><span><b>Höher</b> mehr Lageenergie</span><span><b>Tiefer</b> weniger Lageenergie</span></div>
+    <p>Wie eine Kugel auf einer Rampe einen Höhenunterschied erlebt, beschreibt Spannung einen elektrischen Unterschied zwischen zwei Punkten. Die Kugel ist nur ein Vergleich – Elektronen rollen nicht wie Kugeln durch das Kabel.</p>
+  </div>
+}
+\nfunction VoltageVisual() {
   const [energy, setEnergy] = useState(6)
   const [charge, setCharge] = useState(2)
   const voltage = energy / charge
   return <div className="concept-visual voltage-visual">
     <p>Stell dir vor, jede Ladungsmenge bekommt Energie mit auf den Weg. Spannung sagt, wie viel Energie auf eine Ladungseinheit entfällt.</p>
-    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">U = E / Q</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
+    <Voltage3DModel/><div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">U = E / Q</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
     <div className="voltage-interaction">
       <label>Energie: <b>{energy} Joule</b><input type="range" min="1" max="12" value={energy} onChange={e=>setEnergy(Number(e.target.value))}/></label>
       <label>Ladungsmenge: <b>{charge} Coulomb</b><input type="range" min="1" max="6" value={charge} onChange={e=>setCharge(Number(e.target.value))}/></label>
