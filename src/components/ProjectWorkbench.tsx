@@ -30,7 +30,7 @@ const milestones = [
 ]
 
 export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Props) {
-  const [tab, setTab] = useState<'plan' | 'messages' | 'lab'>('plan')
+  const [tab, setTab] = useState<'plan' | 'messages' | 'lab' | 'wearable'>('plan')
   const [checked, setChecked] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('he-academy-lora-materials') || '[]') as string[] } catch { return [] }
   })
@@ -63,20 +63,22 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
 
   return <div className="project-workbench">
     <div className="project-workbench-heading">
-      <div><span className="eyebrow">INTERAKTIVER PROJEKTARBEITSPLATZ</span><h2>Baue deinen LoRa Messenger</h2><p>Von der Idee über den ersten Funkversuch bis zum eigenen Handgerät. Alle Werkzeuge an einem Ort.</p></div>
+      <div><span className="eyebrow">INTERAKTIVER PROJEKTARBEITSPLATZ</span><h2>{tab === 'wearable' ? 'Dein AI Wearable entwickeln' : 'Baue deinen LoRa Messenger'}</h2><p>{tab === 'wearable' ? 'Ein kompakter KI-Begleiter, der Sprache erfasst und daraus persönliche Erinnerungen macht – inspiriert von Friend und Omi.' : 'Von der Idee über den ersten Funkversuch bis zum eigenen Handgerät. Alle Werkzeuge an einem Ort.'}</p></div>
       <div className="project-progress-ring"><strong>{completed}%</strong><span>Projektplan</span></div>
     </div>
 
-    <div className="project-version-cards">
+    {tab !== 'wearable' && <div className="project-version-cards">
       <article><span>VERSION 01</span><h3>Einfacher Prototyp</h3><strong>25–45 € / Gerät</strong><p>Funknachrichten mit zwei Entwicklungsboards testen.</p><small>Schwierigkeit 2/10</small></article>
       <article><span>VERSION 02</span><h3>Eigenes Handheld</h3><strong>45–80 € / Gerät</strong><p>Display, Tasten, Akku und eigenes Gehäuse integrieren.</p><small>Schwierigkeit 5/10</small></article>
       <article><span>VERSION 03</span><h3>Professioneller Nachbau</h3><strong>Preis offen</strong><p>Eigene Platine, robustes Gehäuse und Produktreife.</p><small>Schwierigkeit 7/10</small></article>
     </div>
-    <div className="project-note project-meshtastic-note"><b>Software-Strategie:</b> Wir starten mit <a href="https://meshtastic.org/" target="_blank" rel="noreferrer">Meshtastic</a> als Open-Source-Basis. Erst wenn zwei Geräte zuverlässig kommunizieren, entwickeln wir schrittweise unsere eigene Retro-Oberfläche und prüfen, welche Firmware-Anpassungen sinnvoll sind. Kosten sind grobe Planwerte und hängen stark von Board, Display, Akku, Gehäuse und Versand ab.</div>
+    </div>}
+    {tab !== 'wearable' && <div className="project-note project-meshtastic-note"><b>Software-Strategie:</b> Wir starten mit <a href="https://meshtastic.org/" target="_blank" rel="noreferrer">Meshtastic</a> als Open-Source-Basis. Erst wenn zwei Geräte zuverlässig kommunizieren, entwickeln wir schrittweise unsere eigene Retro-Oberfläche und prüfen, welche Firmware-Anpassungen sinnvoll sind. Kosten sind grobe Planwerte und hängen stark von Board, Display, Akku, Gehäuse und Versand ab.</div>}
     <div className="project-tabs" role="tablist" aria-label="Projektbereiche">
       <button type="button" role="tab" aria-selected={tab === 'plan'} className={tab === 'plan' ? 'active' : ''} onClick={() => setTab('plan')}><Wrench size={16}/> Plan & Material</button>
       <button type="button" role="tab" aria-selected={tab === 'messages'} className={tab === 'messages' ? 'active' : ''} onClick={() => setTab('messages')}><Radio size={16}/> Nachrichten testen</button>
       <button type="button" role="tab" aria-selected={tab === 'lab'} className={tab === 'lab' ? 'active' : ''} onClick={() => setTab('lab')}><FlaskConical size={16}/> Virtuelle Werkbank</button>
+      <button type="button" role="tab" aria-selected={tab === 'wearable'} className={tab === 'wearable' ? 'active' : ''} onClick={() => setTab('wearable')}><Radio size={16}/> AI Wearable</button>
     </div>
 
     {tab === 'plan' && <div className="project-tool-grid">
@@ -126,6 +128,21 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       </section>
     </div>}
 
+    {tab === 'wearable' && <div className="project-tool-grid">
+      <section className="project-tool-card project-wide"><div className="project-tool-title"><div><span className="eyebrow">AI WEARABLE · PRODUKTIDEE</span><h3>Ein persönlicher KI-Begleiter zum Tragen</h3></div><Radio size={22}/></div>
+        <p>Das Gerät soll Sprache im Alltag erfassen und daraus durch KI durchsuchbare Transkripte, Zusammenfassungen und persönliche Erinnerungen erstellen. Die Produktidee orientiert sich an Friend und Omi, wird aber als eigenes Hardware- und Softwareprojekt entwickelt.</p>
+        <div className="project-version-cards"><article><span>PHASE 01</span><h3>Funktionsprototyp</h3><strong>Budget: ca. 100 €</strong><p>Vorhandene Hardware nutzen, Mikrofonaufnahme und Datenspeicherung testen.</p></article><article><span>PHASE 02</span><h3>Kompaktes Wearable</h3><strong>Größe optimieren</strong><p>Akku, Mikrofon, Speicher und Gehäuse tragbar integrieren.</p></article><article><span>PHASE 03</span><h3>KI-Erlebnis</h3><strong>App & Assistenz</strong><p>Transkription, Zusammenfassungen, Erinnerungen und Synchronisierung ergänzen.</p></article></div></section>
+      <section className="project-tool-card"><div className="project-tool-title"><div><span className="eyebrow">01 · START-HARDWARE</span><h3>Geplanter erster Aufbau</h3></div><CircuitBoard size={22}/></div><div className="project-material-list">
+        <label className="project-material"><span><b>Seeed XIAO nRF52840 Sense</b><small>Mikrocontroller mit integriertem Mikrofon und Bluetooth Low Energy – unser Startboard.</small></span><em>Startboard</em></label>
+        <label className="project-material"><span><b>microSD-Speicher</b><small>Für längere Audioaufnahmen; Schnittstelle und geeignete Erweiterung müssen noch festgelegt werden.</small></span><em>Speicher</em></label>
+        <label className="project-material"><span><b>LiPo-Akku ca. 800 mAh</b><small>Mit passender Lade- und Schutzschaltung.</small></span><em>Energie</em></label>
+        <label className="project-material"><span><b>Gehäuse & Befestigung</b><small>Klein, leicht und tragbar – zum Beispiel als Anhänger oder Clip.</small></span><em>Mechanik</em></label>
+        <label className="project-material"><span><b>Bluetooth-Synchronisierung</b><small>Audio später an Smartphone oder Companion-App übertragen.</small></span><em>Verbindung</em></label></div></section>
+      <section className="project-tool-card"><div className="project-tool-title"><div><span className="eyebrow">02 · PRODUKTZIELE</span><h3>Was das Wearable können soll</h3></div><CheckCircle2 size={22}/></div><ul className="project-feature-list"><li>Audio im Alltag kontinuierlich oder gezielt aufnehmen</li><li>Aufnahmen lokal speichern und später synchronisieren</li><li>Sprache per KI transkribieren und zusammenfassen</li><li>Persönliche Erinnerungen und Gesprächskontext auffindbar machen</li><li>Langfristiges Ziel: bis zu 24 Stunden Laufzeit – noch zu messen und zu bestätigen</li></ul><p className="project-note">24 Stunden sind ein Entwicklungsziel, keine zugesicherte Laufzeit. Den echten Verbrauch müssen wir messen.</p></section>
+      <section className="project-tool-card project-wide"><div className="project-tool-title"><div><span className="eyebrow">03 · ENTWICKLUNGSPLAN</span><h3>Meilensteine</h3></div><CheckCircle2 size={22}/></div><div className="project-milestones">
+        {['XIAO nRF52840 Sense in Betrieb nehmen und Mikrofon testen','Audio aufnehmen und Qualität sowie Dateigröße messen','Speicherlösung für längere Aufnahmen auswählen und testen','Stromaufnahme in Aufnahme-, Ruhe- und Übertragungsphasen messen','Akku mit geeigneter Lade- und Schutzschaltung integrieren','Kompaktes Gehäuse und tragbare Befestigung entwickeln','Bluetooth-Synchronisierung und Companion-App prototypisch umsetzen','KI-Transkription, Zusammenfassungen und Erinnerungen integrieren'].map((item,index)=><label key={item} className="project-milestone"><input type="checkbox"/><span><small>PHASE {String(index+1).padStart(2,'0')}</small>{item}</span></label>)}</div></section>
+      <section className="project-tool-card project-wide"><div className="project-tool-title"><div><span className="eyebrow">04 · PRIVATSPHÄRE & SICHERHEIT</span><h3>Wichtige Produktfragen</h3></div><BookOpen size={22}/></div><div className="project-troubleshooting"><details><summary>Wie wird Audio verarbeitet?</summary><p>Wir trennen Aufnahme, Speicherung, Übertragung und KI-Verarbeitung. Der erste Prototyp soll zunächst zuverlässig aufnehmen und speichern – KI kommt danach.</p></details><details><summary>Wie gehen wir mit Privatsphäre um?</summary><p>Aufnahmen müssen klar erkennbar und kontrollierbar sein. Für Gespräche mit anderen Personen sind Einwilligung und geltende rechtliche Vorgaben zu beachten. Keine heimliche Aufnahme.</p></details><details><summary>Wie erreichen wir lange Akkulaufzeit?</summary><p>Wir messen den Stromverbrauch in Aufnahme-, Ruhe- und Übertragungsphasen. Erst danach dimensionieren wir Akku und Energiesparmodi.</p></details></div></section>
+    </div>}
     {tab === 'messages' && <div className="project-message-layout">
       <section className="project-tool-card">
         <div className="project-tool-title"><div><span className="eyebrow">NACHRICHTEN-PLAYGROUND</span><h3>Textnachricht vorbereiten</h3></div><Smartphone size={22}/></div>
