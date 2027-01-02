@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, Lightbulb, Play, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
+import LessonText from './LessonText'
 
 type Props = { sections: readonly LessonSection[] }
 
@@ -165,7 +166,7 @@ export default function LessonExperience({ sections }: Props) {
     {mode === 'interactive' ? <section className="lesson-interactive-panel">
       <div className="lesson-panel-kicker">ABSCHNITT {String(activeSection + 1).padStart(2, '0')} VON {String(sections.length).padStart(2, '0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/, '')}</h2>
-      <div className="explanation-flow">{section.body.split(/\n\s*\n+/).map((paragraph, index) => <div className="explanation-step" key={index}><span className="explanation-step-number">{String(index + 1).padStart(2, '0')}</span><p>{paragraph.split(/(Elektronen|elektrischer Strom|Stromstärke|Ampere \\(A\\)|Coulomb \\(C\\)|technische Stromrichtung|Minus nach Plus|Plus nach Minus)/gi).map((part, partIndex) => /^(Elektronen|elektrischer Strom|Stromstärke|Ampere \\(A\\)|Coulomb \\(C\\)|technische Stromrichtung|Minus nach Plus|Plus nach Minus)$/i.test(part) ? <strong key={partIndex}>{part}</strong> : part)}</p></div>)}</div>
+      <LessonText text={section.body} className="explanation-flow"/>
       {sections.length === 6 ? <>{activeSection === 0 && <ChargeVisual/>}{activeSection === 1 && <VoltageVisual/>}{activeSection === 2 && <ResistanceVisual/>}{activeSection === 3 && <OhmsLaw/>}{activeSection === 4 && <div className="interactive-demo"><div className="demo-heading"><Zap size={17}/><strong>Schließe den Stromkreis</strong></div><p>Schalte den Stromkreis und beobachte den Unterschied.</p><CircuitVisual active={circuitClosed}/><button className="demo-action" onClick={() => setCircuitClosed(!circuitClosed)}>{circuitClosed ? 'Schalter öffnen' : 'Schalter schließen'}</button></div>}{activeSection === 5 && <WaterVisual/>}</> : <div className="concept-visual"><div className="demo-heading"><BookOpen size={17}/><strong>Worum geht es in diesem Abschnitt?</strong></div><p>{section.body}</p></div>}
       {sections.length === 6 && <aside className="visual-cheat-sheet" aria-label="Visueller Spickzettel Elektronik-Grundlagen">
         <div className="cheat-sheet-heading"><span className="cheat-sheet-icon">✦</span><div><strong>Dein Spickzettel</strong><small>Die wichtigsten Zeichen und Einheiten auf einen Blick</small></div></div>
@@ -185,7 +186,7 @@ export default function LessonExperience({ sections }: Props) {
     </section> : <div className="lesson-reading-list">
       <div className="reading-intro"><BookOpen size={18}/><span>Ausführliche Erklärungen, Beispiele, typische Denkfehler und weiterführende Quellen.</span></div>
       {sections.map((item, index) => <article className="reading-article" key={item.heading}>
-        <div className="reading-number">{String(index + 1).padStart(2, '0')}</div><div><h3>{item.heading.replace(/^\d+\.\s*/, '')}</h3><p>{item.body}</p>
+        <div className="reading-number">{String(index + 1).padStart(2, '0')}</div><div><h3>{item.heading.replace(/^\d+\.\s*/, '')}</h3><LessonText text={item.body}/>
           {item.example && <div className="example-card"><strong>Praxisbeispiel</strong><p>{item.example}</p></div>}
           {item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}
           {item.commonMistake && <div className="mistake-card"><strong>Typischer Denkfehler</strong><p>{item.commonMistake}</p></div>}
