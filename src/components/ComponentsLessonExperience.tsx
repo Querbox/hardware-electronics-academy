@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BookOpen, Lightbulb, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
@@ -40,21 +40,23 @@ function MeterDemo() {
 export default function ComponentsLessonExperience({sections}:Props) {
   const [mode,setMode]=useState<'interactive'|'reading'>('interactive')
   const [active,setActive]=useState(0)
+  const panelRef=useRef<HTMLElement|null>(null)
+  const goToSection=(next:number)=>{setActive(next);panelRef.current?.scrollIntoView({behavior:'smooth',block:'start'})}
   const section=sections[active]
   return <div className="lesson-experience">
     <div className="lesson-mode-switch" role="tablist" aria-label="Lernmodus">
       <button role="tab" aria-selected={mode==='interactive'} className={mode==='interactive'?'selected':''} onClick={()=>setMode('interactive')}><Zap size={15}/> Interaktiv lernen</button>
       <button role="tab" aria-selected={mode==='reading'} className={mode==='reading'?'selected':''} onClick={()=>setMode('reading')}><BookOpen size={15}/> Ausführlich nachlesen</button>
     </div>
-    <div className="lesson-topic-nav">{sections.map((item,index)=><button key={item.heading} className={active===index?'active':''} onClick={()=>setActive(index)}><span>{String(index+1).padStart(2,'0')}</span>{item.heading.replace(/^\d+\.\s*/,'')}</button>)}</div>
-    {mode==='interactive'?<section className="lesson-interactive-panel">
+    <div className="lesson-topic-nav">{sections.map((item,index)=><button key={item.heading} className={active===index?'active':''} onClick={()=>goToSection(index)}><span>{String(index+1).padStart(2,'0')}</span>{item.heading.replace(/^\d+\.\s*/,'')}</button>)}</div>
+    {mode==='interactive'?<section ref={panelRef} className="lesson-interactive-panel">
       <div className="lesson-panel-kicker">ABSCHNITT {String(active+1).padStart(2,'0')} VON {String(sections.length).padStart(2,'0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/,'')}</h2>
       <LessonText text={section.body} className="explanation-flow"/>
       {active===0?<LedDemo/>:active===1?<div className="component-demo"><div className="component-demo-title">Widerstand und Verlustleistung</div><div className="resistor-visual"><span/><b>330 Ω</b><span/></div><p>Ein Widerstand wandelt elektrische Energie in Wärme um. Prüfe immer auch die zulässige Verlustleistung.</p><div className="concept-equation">P = U · I = I² · R</div></div>:active===2?<CapacitorDemo/>:<MeterDemo/>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway}</span></div>
       {section.example&&<div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
-      <div className="lesson-panel-actions"><button disabled={active===0} onClick={()=>setActive(active-1)}>← Zurück</button><button onClick={()=>active===sections.length-1?setMode('reading'):setActive(active+1)}>{active===sections.length-1?'Theorie nachlesen':'Nächster Abschnitt →'}</button></div>
+      <div className="lesson-panel-actions"><button disabled={active===0} onClick={()=>goToSection(active-1)}>← Zurück</button><button onClick={()=>active===sections.length-1?setMode('reading'):goToSection(active+1)}>{active===sections.length-1?'Theorie nachlesen':'Nächster Abschnitt →'}</button></div>
     </section>:<div className="lesson-reading-list"><div className="reading-intro"><BookOpen size={18}/><span>Ausführliche Erklärungen, Rechenbeispiele, typische Denkfehler und Quellen.</span></div>{sections.map((item,index)=><article className="reading-article" key={item.heading}><div className="reading-number">{String(index+1).padStart(2,'0')}</div><div><h3>{item.heading.replace(/^\d+\.\s*/,'')}</h3><LessonText text={item.body}/>{item.example&&<div className="example-card"><strong>Praxisbeispiel</strong><p>{item.example}</p></div>}{item.takeaway&&<div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}{item.commonMistake&&<div className="mistake-card"><strong>Typischer Denkfehler</strong><p>{item.commonMistake}</p></div>}{item.resources&&<div className="resource-list"><strong>Weiterlernen in diesem Abschnitt</strong>{item.resources.map(resource=><a className="resource-link" href={resource.url} key={resource.title} target="_blank" rel="noreferrer"><span className="resource-kind">{resource.kind}</span><span className="resource-copy"><b>{resource.title}</b><small>{resource.note}</small></span><span className="resource-arrow">↗</span></a>)}</div>}</div></article>)}</div>}
   </div>
 }
