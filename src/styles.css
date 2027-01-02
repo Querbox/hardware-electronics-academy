@@ -1320,3 +1320,24 @@ footer span { color: #84909d; }
   .cheat-fact b,.cheat-fact small,.cheat-direction { font-size: 16px; }
   .cheat-direction>b { font-size: 17px; }
 }
+
+
+/* Clear reading hierarchy in lesson explanations */
+.explanation-step p {
+  margin: 0;
+  color: #34445a;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 76ch;
+}
+.explanation-step p strong {
+  color: #1d376b;
+  font-weight: 800;
+  background: linear-gradient(transparent 62%,#e6edff 62%);
+  padding: 0 2px;
+}
+.explanation-step:nth-child(3) {
+  border-color: #cbd9f4;
+  background: linear-gradient(110deg,#f1f5ff,#fff 75%);
+}
+.explanation-step:nth-child(3) p strong { color: #244b9b; }
