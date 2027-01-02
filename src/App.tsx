@@ -27,9 +27,11 @@ const modules = academyModules
 function App() {
   const [section, setSection] = useState<Section>('overview')
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [classroomMode, setClassroomMode] = useState(true)
   const [showLesson, setShowLesson] = useState(false)
   const [activeModule, setActiveModule] = useState<1 | 2 | 3 | 4>(1)
   const [answer, setAnswer] = useState<number | null>(null)
+  const visibleNavigation = classroomMode ? navigation.filter(item => ['overview', 'academy', 'lab'].includes(item.id)) : navigation
   const current = navigation.find(item => item.id === section)
   const activeLesson = activeModule === 1 ? firstLesson : activeModule === 2 ? secondLesson : activeModule === 3 ? thirdLesson : fourthLesson
 
@@ -38,11 +40,11 @@ function App() {
       <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
         <div className="brand">
           <div className="brand-mark"><Zap size={21} fill="currentColor" /></div>
-          <div><strong>H&E Academy</strong><span>LEARN • BUILD • EXPLORE</span></div>
+          <div><strong>H&E Academy</strong><span>{classroomMode ? 'GEMEINSAM LERNEN' : 'LEARN • BUILD • EXPLORE'}</span></div>
         </div>
         <div className="workspace-label">LERNBEREICH</div>
         <nav className="navigation">
-          {navigation.map(item => {
+          {visibleNavigation.map(item => {
             const Icon = item.icon
             return <button key={item.id} className={section === item.id ? 'nav-item active' : 'nav-item'} onClick={() => { setSection(item.id); setMobileOpen(false) }}>
               <Icon size={18} /><span>{item.label}</span>{item.id === 'lab' && <span className="nav-tag">BETA</span>}
@@ -60,22 +62,23 @@ function App() {
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menü öffnen"><Menu /></button>
           <div className="breadcrumb">H&E ACADEMY <span>/</span> {current?.label.toUpperCase()}</div>
-          <div className="top-actions"><Gamification compact /><div className="status-dot" /> <span>Dein Lernplatz</span><button className="search-button" aria-label="Suche"><Search size={18} /></button></div>
+          <div className="top-actions">{!classroomMode && <Gamification compact />}<button type="button" className={classroomMode ? 'classroom-toggle active' : 'classroom-toggle'} aria-pressed={classroomMode} onClick={() => { setClassroomMode(value => !value); if (!classroomMode && ['components','projects'].includes(section)) setSection('overview') }}>{classroomMode ? 'Klassenmodus an' : 'Klassenmodus'}</button>{!classroomMode && <><div className="status-dot" /> <span>Dein Lernplatz</span><button className="search-button" aria-label="Suche"><Search size={18} /></button></>}</div>
         </header>
 
         {section === 'overview' && <div className="page">
-          <div className="welcome-row"><div><div className="eyebrow">DEIN EINSTIEG IN DIE ELEKTRONIK</div><h1>Hallo Fabi. <span>Bereit, etwas zu bauen?</span></h1><p className="lead">Verstehe, wie elektronische Dinge funktionieren – und entwickle Schritt für Schritt deine eigenen Ideen.</p></div><div className="hero-symbol"><CircuitBoard size={54} strokeWidth={1.1} /><span className="symbol-pulse" /></div></div>
-          <Gamification />
-          <section className="progress-honesty"><div className="stat-icon purple"><Activity size={19} /></div><div><strong>Lernfortschritt wird noch nicht erfasst</strong><p>Wir zeigen erst dann Prozentwerte und Lernzeiten an, wenn abgeschlossene Lektionen tatsächlich gespeichert werden.</p></div></section>
-          <section className="section-heading"><div><div className="eyebrow">WEITERLERNEN</div><h2>Dein Lernpfad</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
-          <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 4 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{index < 4 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung'}</div></div><span className="module-arrow">→</span></button>)}</div>
-          <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">AUSPROBIEREN</div><h2>Dein virtuelles Labor wartet</h2><p>Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
+          <div className="welcome-row"><div><div className="eyebrow">{classroomMode ? 'GEMEINSAMER UNTERRICHT' : 'DEIN EINSTIEG IN DIE ELEKTRONIK'}</div><h1>{classroomMode ? <>Willkommen im Elektronik-Unterricht.</> : <>Hallo Fabi. <span>Bereit, etwas zu bauen?</span></>}</h1><p className="lead">{classroomMode ? 'Wir lernen Schritt für Schritt. Erst verstehen, dann gemeinsam ausprobieren und zum Schluss eine kleine Aufgabe lösen.' : 'Verstehe, wie elektronische Dinge funktionieren – und entwickle Schritt für Schritt deine eigenen Ideen.'}</p></div><div className="hero-symbol"><CircuitBoard size={54} strokeWidth={1.1} /><span className="symbol-pulse" /></div></div>
+          {!classroomMode && <Gamification />}
+          {!classroomMode && <section className="progress-honesty"><div className="stat-icon purple"><Activity size={19} /></div><div><strong>Lernfortschritt wird noch nicht erfasst</strong><p>Wir zeigen erst dann Prozentwerte und Lernzeiten an, wenn abgeschlossene Lektionen tatsächlich gespeichert werden.</p></div></section>
+          </section>}
+          <section className="section-heading"><div><div className="eyebrow">{classroomMode ? 'UNTERRICHTSPLAN' : 'WEITERLERNEN'}</div><h2>{classroomMode ? 'Unser Lernpfad' : 'Dein Lernpfad'}</h2></div><button className="text-button" onClick={() => setSection('academy')}>Alle Module <span>→</span></button></section>
+          <div className="module-list">{modules.map((module, index) => <button className="module-card" key={module.number} onClick={() => setSection('academy')}><div className="module-number">{module.number}</div><div className="module-info"><div className="module-title-row"><h3>{module.title}</h3><span className={index < 4 ? 'pill current' : 'pill'}>{module.status}</span></div><p>{module.detail}</p><div className="module-state">{classroomMode ? (index < 4 ? 'Gemeinsam durcharbeiten' : 'Späteres Thema') : (index < 4 ? 'Lektionsinhalte verfügbar' : 'In Vorbereitung')}</div></div><span className="module-arrow">→</span></button>)}</div>
+          <section className="quick-lab"><div className="quick-icon"><FlaskConical size={24} /></div><div><div className="eyebrow">{classroomMode ? 'GEMEINSAM EXPERIMENTIEREN' : 'AUSPROBIEREN'}</div><h2>{classroomMode ? 'Das virtuelle Labor' : 'Dein virtuelles Labor wartet'}</h2><p>{classroomMode ? 'Hier probieren wir die Erklärungen gemeinsam aus. Beginnt am besten mit dem Schaltungssimulator.' : 'Stecke Bauteile zusammen und entdecke, was in einem Stromkreis passiert.'}</p></div><button className="primary-button" onClick={() => setSection('lab')}>Labor öffnen <span>↗</span></button></section>
         </div>}
 
         {section === 'academy' && <div className="page">
           <div className="eyebrow">WISSEN AUFBAUEN</div>
           <h1>Die Academy</h1>
-          <p className="lead">Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.</p>
+          <p className="lead">{classroomMode ? 'Wählt ein Thema aus und arbeitet die Abschnitte gemeinsam durch. Die Lehrkraft kann die Experimente an der Tafel oder am Beamer zeigen.' : 'Dein Lernpfad vom ersten Stromkreis bis zum eigenen Hardwareprodukt. Starte mit Modul 01 – die weiteren Module werden Schritt für Schritt freigeschaltet.'}</p>
           {!showLesson && <div className="module-list academy-list">{modules.map((m, index) => <button className="module-card" key={m.number} onClick={() => { if (index < 4) { setActiveModule((index + 1) as 1 | 2 | 3 | 4); setShowLesson(true); setAnswer(null) } }} disabled={index > 3}>
             <div className="module-number">{m.number}</div><div className="module-info"><div className="module-title-row"><h3>{m.title}</h3><span className={index === 0 ? 'pill current' : 'pill'}>{m.status}</span></div><p>{m.detail}</p><div className="module-state">{index < 4 ? 'Lektion verfügbar · Fortschritt nicht gespeichert' : 'In Vorbereitung'}</div></div><span className="module-arrow">{index < 4 ? '→' : '·'}</span>
           </button>)}</div>}
@@ -93,9 +96,9 @@ function App() {
             </section>
           </div>}
         </div>}
-        {section === 'lab' && <div className="page"><div className="eyebrow">INTERAKTIV LERNEN</div><h1>Virtual Lab</h1><p className="lead">Deine virtuelle Werkbank. Experimentiere mit Spannung und Widerstand und beobachte die Auswirkungen direkt in 3D.</p><LabHub /></div>}
-        {section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne elektronische Bauteile nicht nur auswendig: entdecke ihre Funktion, Anschlüsse, typische Anwendungen und wichtige Sicherheitsregeln.</p><ComponentLibrary /></div>}
-        {section === 'projects' && <div className="page">
+        {section === 'lab' && <div className="page"><div className="eyebrow">INTERAKTIV LERNEN</div><h1>Virtual Lab</h1><p className="lead">{classroomMode ? 'Wählt ein Experiment aus. Verändert immer nur einen Wert und besprecht gemeinsam, was sich dadurch verändert.' : 'Deine virtuelle Werkbank. Experimentiere mit Spannung und Widerstand und beobachte die Auswirkungen direkt in 3D.'}</p><LabHub /></div>}
+        {!classroomMode && section === 'components' && <div className="page"><div className="eyebrow">DEINE WERKZEUGKISTE</div><h1>Bauteilbibliothek</h1><p className="lead">Lerne elektronische Bauteile nicht nur auswendig: entdecke ihre Funktion, Anschlüsse, typische Anwendungen und wichtige Sicherheitsregeln.</p><ComponentLibrary /></div>}
+        {!classroomMode && section === 'projects' && <div className="page">
           <div className="eyebrow">VOM WISSEN ZUM PROTOTYP</div><h1>Deine Projekte</h1><p className="lead">Sammle Experimente und entwickle eigene Hardwareideen – vom ersten Konzept bis zum funktionierenden Gerät.</p>
           <article className="project-card">
             <div className="project-visual">
