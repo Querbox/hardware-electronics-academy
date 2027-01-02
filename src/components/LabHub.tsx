@@ -4,15 +4,16 @@ import Sandbox from './Sandbox'
 import VirtualLab from './VirtualLab'
 import CircuitSimulator from './CircuitSimulator'
 
-type LabMode = 'sandbox' | '3d' | 'circuit'
+type LabMode = 'circuit' | 'sandbox' | '3d'
 
 export default function LabHub() {
-  const [mode, setMode] = useState<LabMode>('sandbox')
+  const [mode, setMode] = useState<LabMode>('circuit')
 
   return (
     <div className="lab-hub">
+      <div className="lab-classroom-intro"><strong>So arbeitet ihr im Labor</strong><p>Startet mit dem geführten Experiment. Verändert immer nur einen Wert und beobachtet, was passiert. Die Sandbox und die 3D-Werkbank sind zusätzliche Werkzeuge für später.</p></div>
       <div className="lab-mode-switch" role="tablist" aria-label="Labor auswählen">
-        <button id="lab-tab-sandbox" type="button" role="tab" aria-selected={mode === 'sandbox'} aria-controls="lab-panel-sandbox" className={mode === 'sandbox' ? 'active' : ''} onClick={() => setMode('sandbox')}><Boxes size={16}/> Sandbox</button>
+        <button id="lab-tab-sandbox" type="button" role="tab" aria-selected={mode === 'sandbox'} aria-controls="lab-panel-sandbox" className={mode === 'sandbox' ? 'active' : ''} onClick={() => setMode('sandbox')}><Boxes size={16}/> Freie Sandbox</button>
         <button
           id="lab-tab-3d"
           type="button"
