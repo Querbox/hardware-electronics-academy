@@ -1109,3 +1109,46 @@ footer span { color: #84909d; }
   .charge-control strong { justify-self: start; }
   .charge-amount-example { flex-wrap: wrap; }
 }
+
+
+/* Module 01 interactive voltage, resistance and water analogy controls */
+.voltage-interaction,.resistance-interaction,.water-interaction {
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+  background: #fff;
+  color: #263445;
+}
+.voltage-interaction>label,.resistance-interaction>label,.water-interaction>label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: 15px;
+  color: #34445a;
+}
+.voltage-interaction>label b,.resistance-interaction>label b,.water-interaction>label b { color: #3159a8; }
+.voltage-interaction input,.resistance-interaction input,.water-interaction input { grid-column: 1 / -1; width: 100%; accent-color: #5268c8; }
+.voltage-live {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 11px;
+  background: #edf4ff;
+  color: #263e72;
+}
+.voltage-live span { font-size: 14px; font-weight: 700; }
+.voltage-live strong { font-size: 28px; line-height: 1.2; }
+.voltage-live small { font-size: 13px; line-height: 1.5; color: #536887; }
+.resistance-flow { height: 14px; overflow: hidden; border-radius: 20px; background: #e8edf5; }
+.resistance-flow i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#7c9ee8,#4b6bc3); transition: width .2s ease; }
+.resistance-interaction>p { margin: 0; color: #526174; font-size: 14px; line-height: 1.5; }
+.water-interaction { margin: 12px 0; }
+@media (min-width: 801px) {
+  .voltage-interaction>label,.resistance-interaction>label,.water-interaction>label,
+  .voltage-live span,.voltage-live small,.resistance-interaction>p { font-size: 16px; line-height: 1.6; }
+  .voltage-live strong { font-size: 30px; }
+}
