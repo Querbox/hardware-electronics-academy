@@ -48,7 +48,7 @@ export const firstLesson = {
     },
     {
       heading: '2. Spannung – Unterschied im elektrischen Potenzial',
-      body: 'Die elektrische Spannung U ist die Potenzialdifferenz zwischen zwei Punkten. Sie gibt an, wie viel Energie pro Ladungsmenge übertragen werden kann: 1 Volt entspricht 1 Joule pro Coulomb. Spannung wird immer zwischen zwei Punkten gemessen – eine einzelne Stelle hat nicht „einfach so“ eine Spannung.',
+      body: 'Die elektrische Spannung U beschreibt den Unterschied im elektrischen Potenzial zwischen zwei Punkten. Sie sagt aus, wie viel Energie auf eine bestimmte elektrische Ladungsmenge entfällt. Dafür gilt die Formel U = E / Q: Energie E geteilt durch Ladung Q.\n\nEin Volt ist genau ein Joule pro Coulomb (1 V = 1 J/C). Das bedeutet: Wenn 1 Coulomb Ladung zwischen zwei Punkten 1 Joule Energie umsetzt oder überträgt, beträgt die Spannung zwischen diesen Punkten 1 Volt.\n\nBeispiel aus dem Experiment: Bei 3 Joule Energie und 3 Coulomb Ladung rechnest du 3 J / 3 C = 1 J/C. Deshalb ist U = 1 V. Ja – in diesem Beispiel beträgt die Spannung also genau 1 Volt.\n\nSpannung wird immer zwischen zwei Punkten gemessen. Eine einzelne Stelle hat nicht „einfach so“ eine Spannung; entscheidend ist der Potenzialunterschied zwischen den beiden Messpunkten.',
       example: 'Eine ideale 9-V-Batterie stellt zwischen ihren Anschlüssen eine Potenzialdifferenz von 9 V bereit. Ob Strom fließt, hängt zusätzlich davon ab, ob ein leitender Stromkreis angeschlossen ist.',
       takeaway: 'Spannung U = Energie pro Ladung. Einheit: Volt (V).',
       commonMistake: 'Spannung und Strom sind nicht dasselbe. Eine Spannungsquelle kann Spannung anliegen haben, obwohl der Stromkreis offen ist und praktisch kein Strom fließt.',
