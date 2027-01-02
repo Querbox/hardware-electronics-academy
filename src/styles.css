@@ -2127,3 +2127,82 @@ footer span { color: #84909d; }
 .code-lab-explain { border:1px solid #d8e4f4;background:#edf4ff;color:#344c70; }
 @media(max-width:850px) { .code-lab-workspace { grid-template-columns:1fr; } }
 @media(max-width:560px) { .code-lab-heading { flex-direction:column; } .code-lab-exercises { grid-template-columns:1fr; } .code-lab-exercises button { display:grid;grid-template-columns:32px 1fr;align-items:center; } .code-lab-exercises button>small { grid-column:2; } }
+
+
+/* Project 01: consistent light theme and readable laptop typography. */
+.messages-project,
+.messages-project .project-selector,
+.messages-project .project-workbench-heading,
+.messages-project .project-tool-card,
+.messages-project .project-version-cards article,
+.messages-project .project-tabs,
+.messages-project .project-message-layout,
+.messages-project .project-chat,
+.messages-project .project-troubleshooting details {
+  color:#263445;
+}
+.messages-project .project-selector-card.messages {
+  background:#f4f7fc !important;
+  border:1px solid #dce5f0 !important;
+  color:#263445 !important;
+  box-shadow:0 4px 16px rgba(27,45,75,.05);
+}
+.messages-project .project-selector-card.messages .project-selector-copy small,
+.messages-project .project-selector-card.messages .project-selector-copy em,
+.messages-project .project-selector-card.messages .project-selector-arrow { color:#526174 !important; }
+.messages-project .project-selector-card.messages .project-selector-copy strong { color:#203e70 !important; }
+.messages-project .project-selector-card.messages .project-selector-icon { background:#e4ecff !important;color:#3159a8 !important; }
+.messages-project .project-selector-card.messages.active { background:#eaf1ff !important;border-color:#8199d7 !important; }
+.messages-project .project-workbench-heading { padding:clamp(22px,2.4vw,34px);background:#fff !important;border:1px solid #dce5f0 !important; }
+.messages-project .project-workbench-heading h2 { color:#20344f !important;font-size:clamp(26px,2.2vw,34px) !important; }
+.messages-project .project-workbench-heading p { color:#526174 !important;font-size:17px !important;line-height:1.7; }
+.messages-project .project-version-cards article { background:#fff !important;border:1px solid #dce5f0 !important; }
+.messages-project .project-version-cards article h3 { color:#203e70 !important;font-size:20px !important; }
+.messages-project .project-version-cards article p { color:#526174 !important;font-size:16px !important;line-height:1.65; }
+.messages-project .project-version-cards article strong { font-size:17px !important; }
+.messages-project .project-tabs { background:#fff !important;border:1px solid #dce5f0 !important; }
+.messages-project .project-tabs button { color:#405675 !important;font-size:16px !important; }
+.messages-project .project-tabs button.active { background:#eaf0ff !important;color:#294a83 !important; }
+.messages-project .project-tool-card { background:#fff !important;color:#263445 !important;border:1px solid #dce5f0 !important; }
+.messages-project .project-tool-card h3 { color:#203e70 !important;font-size:21px !important; }
+.messages-project .project-tool-card p,
+.messages-project .project-tool-card li,
+.messages-project .project-tool-card label,
+.messages-project .project-tool-card .project-muted,
+.messages-project .project-tool-card .project-note { font-size:16px !important;line-height:1.65; }
+.messages-project .project-tool-card p,
+.messages-project .project-tool-card li,
+.messages-project .project-tool-card .project-muted { color:#526174 !important; }
+.messages-project .project-tool-card .eyebrow { color:#64748b !important;font-size:13px !important; }
+.messages-project .project-tool-card .project-note { background:#f1f5fa !important;border:1px solid #dce5f0 !important;color:#40516a !important; }
+.messages-project .architecture-option { background:#f8fafc !important;border:1px solid #dce5f0 !important;color:#263445 !important; }
+.messages-project .architecture-option strong { color:#203e70 !important;font-size:17px !important; }
+.messages-project .architecture-option span { color:#526174 !important;font-size:16px !important;line-height:1.6; }
+.messages-project .architecture-option b { color:#3159a8 !important;font-size:15px !important; }
+.messages-project .project-material,
+.messages-project .project-milestone,
+.messages-project .project-troubleshooting details { background:#f8fafc !important;border:1px solid #dce5f0 !important;color:#263445 !important; }
+.messages-project .project-material b,
+.messages-project .project-milestone span,
+.messages-project .project-troubleshooting summary { color:#263445 !important;font-size:16px !important; }
+.messages-project .project-material small,
+.messages-project .project-troubleshooting details p { color:#526174 !important;font-size:16px !important;line-height:1.6; }
+.messages-project .project-material em,
+.messages-project .project-milestone small { color:#5268c8 !important;font-size:13px !important; }
+.messages-project .project-milestone { padding:13px 15px; }
+.messages-project .project-runtime { background:#edf3ff !important;color:#25477f !important; }
+.messages-project .project-runtime strong { font-size:28px !important; }
+.messages-project .project-runtime span { font-size:15px !important; }
+.messages-project .project-troubleshooting summary { padding:4px 0; }
+.messages-project .project-learning-links button { background:#f8fafc !important;border:1px solid #dce5f0 !important;color:#263445 !important;font-size:16px !important; }
+.messages-project .project-learning-links button b { color:#203e70 !important;font-size:17px !important; }
+.messages-project .project-learning-links button small { color:#526174 !important;font-size:15px !important; }
+.messages-project .project-tool-card textarea { background:#fff !important;color:#263445 !important;border:1px solid #cbd5e1 !important;font-size:16px !important; }
+.messages-project .project-chat-message { background:#edf3ff !important;color:#263445 !important; }
+.messages-project .project-chat-message p { color:#263445 !important;font-size:16px !important; }
+.messages-project .project-chat-message small { color:#526174 !important;font-size:13px !important; }
+.messages-project button { font-size:16px; }
+@media(max-width:900px) {
+  .messages-project .project-selector { grid-template-columns:1fr; }
+  .messages-project .project-tool-grid,.messages-project .project-message-layout { grid-template-columns:1fr; }
+}
