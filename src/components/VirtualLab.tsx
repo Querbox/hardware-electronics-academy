@@ -132,6 +132,7 @@ export default function VirtualLab() {
       <div><div className="eyebrow">DEIN ERSTES EXPERIMENT</div><h2>Bring die LED zum Leuchten</h2><p>Verändere die Werte und beobachte, wie sich der Strom im Stromkreis verändert.</p></div>
       <span className="pill current">3D · EXPERIMENT 01</span>
     </div>
+    <div className="lab-section-label">1 · Schaltung ansehen</div>
     <div className="lab-workspace">
       <div className="lab-canvas-wrap">
         <div className="canvas-hint">3D-ANSICHT · ZIEHEN ZUM DREHEN · SCROLLEN ZUM ZOOMEN</div>
@@ -140,7 +141,7 @@ export default function VirtualLab() {
         </Canvas>
         <div className="canvas-status"><span className={lit ? 'led-indicator on' : 'led-indicator'} />{status === 'on' ? 'LED leuchtet · Strom im Modellbereich' : status === 'overcurrent' ? 'Warnung: LED-Strom zu hoch' : status === 'dim' ? 'LED möglicherweise sehr schwach' : status === 'off' ? 'Spannung reicht im Modell nicht aus' : 'Stromkreis unterbrochen'}</div>
       </div>
-      <aside className="lab-controls">
+      <aside className="lab-controls"><div className="lab-section-label">2 · Werte verändern</div>
         <div className="control-heading"><Zap size={17}/> <strong>Schaltung steuern</strong></div>
         <label className="lab-range-label"><span>Spannung</span><b>{voltage} V</b></label>
         <input aria-label="Spannung in Volt" type="range" min="3" max="12" step="1" value={voltage} onChange={e => setVoltage(Number(e.target.value))}/>
@@ -152,11 +153,12 @@ export default function VirtualLab() {
         <button className="reset-lab" onClick={() => { setVoltage(9); setResistance(1000); setConnected(true) }}><RotateCcw size={14}/> Zurücksetzen</button>
       </aside>
     </div>
+    <div className="lab-section-label">3 · Ergebnis verstehen</div>
     <div className="lab-readouts">
       <div><span><Activity size={14}/> Stromstärke</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I = (U − U_F) / R</small></div>
       <div><span><Zap size={14}/> Spannung</span><strong>{voltage} V</strong><small>Spannungsquelle</small></div>
       <div><span><Lightbulb size={14}/> LED-Status</span><strong>{status === 'on' ? 'Leuchtet' : status === 'overcurrent' ? 'Überstrom' : status === 'dim' ? 'Schwach' : 'Aus'}</strong><small>{status === 'on' ? '1–20 mA · vereinfachtes Modell' : status === 'overcurrent' ? 'Über 20 mA · zu hoher Strom' : status === 'dim' ? 'Unter 1 mA · sehr schwach' : 'Kein ausreichender Strom'}</small></div>
     </div>
-    <div className="lab-explain"><strong>Was passiert hier?</strong><p>Bei {voltage} V, einer angenommenen LED-Flussspannung U_F = 2 V und {resistance} Ω ergibt sich näherungsweise I = (U − U_F) / R = {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird mit einer festen Modell-Flussspannung von 2 V angenähert; die restliche Spannung fällt am Vorwiderstand ab. Unter 1 mA ist sie im Modell sehr schwach, zwischen 1 und 20 mA leuchtet sie, oberhalb von 20 mA wird eine Überstromwarnung angezeigt. Reale LEDs haben je nach Typ eine eigene Kennlinie und zulässige Grenzwerte. Das ist eine Lernnäherung, keine reale Bauteilfreigabe.</small></div>
+    <div className="lab-explain"><strong>Warum leuchtet die LED?</strong><p>Bei {voltage} V, einer angenommenen LED-Flussspannung U_F = 2 V und {resistance} Ω ergibt sich näherungsweise I = (U − U_F) / R = {currentMa.toFixed(2).replace('.', ',')} mA. Ein größerer Widerstand verringert den Strom. Öffnest du den Stromkreis, fließt kein Strom mehr.</p><small>Didaktisches vereinfachtes Modell: Die LED wird mit einer festen Modell-Flussspannung von 2 V angenähert; die restliche Spannung fällt am Vorwiderstand ab. Unter 1 mA ist sie im Modell sehr schwach, zwischen 1 und 20 mA leuchtet sie, oberhalb von 20 mA wird eine Überstromwarnung angezeigt. Reale LEDs haben je nach Typ eine eigene Kennlinie und zulässige Grenzwerte. Das ist eine Lernnäherung, keine reale Bauteilfreigabe.</small></div>
   </div>
 }
