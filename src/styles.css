@@ -2078,3 +2078,16 @@ footer span { color: #84909d; }
 .schematic-check strong { color:#25805b;font-size:15px; }
 @media(max-width:850px) { .schematic-layout { grid-template-columns:1fr; } .schematic-toolbox { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; } .schematic-toolbox h3,.schematic-toolbox>p { grid-column:1/-1; } .schematic-toolbox>button { margin:0; } }
 @media(max-width:540px) { .schematic-heading { flex-direction:column; } .schematic-toolbox { grid-template-columns:1fr 1fr; } .schematic-toolbox>button { font-size:14px; } .schematic-svg { min-height:190px; } .schematic-canvas-title { flex-direction:column;align-items:flex-start; } }
+
+.academy-method { margin:28px 0 12px;padding:clamp(20px,2.4vw,32px);border:1px solid #dce5f0;border-radius:18px;background:#f7f9fc;color:#263445; }
+.academy-method h2 { margin:8px 0;color:#203e70;font-size:clamp(22px,2vw,30px); }
+.academy-method>p { margin:0 0 18px;color:#526174;font-size:16px;line-height:1.65; }
+.academy-method-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px; }
+.academy-method-grid button { min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px 15px;border:1px solid #dce5f0;border-radius:13px;background:#fff;color:#294a83;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.academy-method-grid button:hover { transform:translateY(-2px);border-color:#9aadd8;box-shadow:0 7px 18px rgba(40,65,110,.08); }
+.academy-method-grid button>span { color:#71839b;font-size:12px;font-weight:850;letter-spacing:.08em; }
+.academy-method-grid button>svg { width:25px;height:25px;color:#526dc4; }
+.academy-method-grid button>b { color:#203e70;font-size:17px; }
+.academy-method-grid button>small { color:#5c6e83;font-size:14px;line-height:1.5; }
+@media(max-width:1100px) { .academy-method-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:650px) { .academy-method-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .academy-method-grid button { padding:14px 12px; } }
