@@ -98,6 +98,7 @@ export const firstLesson = {
   ] satisfies LessonSection[],
   practice: [
     { prompt: 'An 100 Ω liegen 5 V. Wie groß ist der Strom?', solution: 'I = 5 V / 100 Ω = 0,05 A = 50 mA.' },
+    { prompt: 'Unser AI Wearable soll mit einem 3,7-V-Akku betrieben werden. Warum reicht die Angabe 3,7 V allein nicht aus, um die Akkulaufzeit zu bestimmen?', solution: 'Wir benötigen zusätzlich die Akkukapazität in mAh und die mittlere Stromaufnahme des gesamten Geräts. Als grobe Näherung gilt: Laufzeit (h) = Kapazität (mAh) / mittlerer Strom (mA). In der Praxis reduzieren Verluste und Betriebszustände die Laufzeit.' },
     { prompt: 'Durch 220 Ω fließen 0,02 A. Welche Spannung liegt am Widerstand?', solution: 'U = R · I = 220 Ω · 0,02 A = 4,4 V.' },
     { prompt: 'An 12 V fließen 0,03 A durch einen ohmschen Widerstand. Wie groß ist R?', solution: 'R = U / I = 12 V / 0,03 A = 400 Ω. Der Widerstand beträgt 400 Ohm.' }
   ],
@@ -171,7 +172,8 @@ export const secondLesson = {
     { prompt: 'Eine LED hat beispielhaft 2 V Flussspannung. Du versorgst sie mit 5 V und möchtest etwa 10 mA. Welcher Vorwiderstand ergibt sich rechnerisch?', solution: 'R = (5 V − 2 V) / 0,01 A = 300 Ω. Ein passender nächsthöherer Normwert ist beispielsweise 330 Ω.' },
     { prompt: 'An einem Widerstand liegen 4 V an, durch ihn fließen 20 mA. Wie groß ist die Verlustleistung?', solution: 'P = U · I = 4 V · 0,02 A = 0,08 W.' },
     { prompt: 'Wie schließt du ein Multimeter an, um die Spannung an einem Widerstand zu messen?', solution: 'Im Spannungsmessbereich mit der roten Leitung in V/Ω und der schwarzen in COM parallel zu den beiden Anschlüssen des Widerstands.' },
-    { prompt: 'Du möchtest den Strom durch eine LED messen. Wie gehst du vor?', solution: 'Schaltung ausschalten, Stromkreis an geeigneter Stelle öffnen, Messgerät mit richtiger Strombuchse und passendem abgesichertem Messbereich in Reihe einsetzen und erst dann wieder einschalten. Danach ausschalten und die Messleitung zurück in V/Ω stecken. Niemals im Strommessmodus parallel an die Spannungsquelle anschließen.' }
+    { prompt: 'Du möchtest den Strom durch eine LED messen. Wie gehst du vor?', solution: 'Schaltung ausschalten, Stromkreis an geeigneter Stelle öffnen, Messgerät mit richtiger Strombuchse und passendem abgesichertem Messbereich in Reihe einsetzen und erst dann wieder einschalten. Danach ausschalten und die Messleitung zurück in V/Ω stecken. Niemals im Strommessmodus parallel an die Spannungsquelle anschließen.' },
+    { prompt: 'Beim AI Wearable soll ein Mikrofon dauerhaft Audiodaten liefern. Welche drei Mess- oder Datenblattwerte helfen dir, den Energiebedarf abzuschätzen?', solution: 'Wichtig sind die Versorgungsspannung, die Stromaufnahme des Mikrofons bzw. Boards in den relevanten Betriebszuständen und die Akkukapazität. Für eine realistische Laufzeit muss zusätzlich der Verbrauch von Speicher und Bluetooth berücksichtigt und später gemessen werden.' },
   ],
   question: 'Wie wird die Spannung an einem Bauteil mit dem Multimeter gemessen?',
   answers: ['In Reihe zum Bauteil', 'Parallel zum Bauteil', 'Mit der Strommessbuchse direkt an Plus und Minus'],
@@ -246,7 +248,8 @@ export const thirdLesson = {
   practice: [
     { prompt: 'Was macht ein GPIO im Modus OUTPUT?', solution: 'Er gibt einen digitalen Logikzustand aus, zum Beispiel HIGH oder LOW.' },
     { prompt: 'Warum darfst du am GPIO des XIAO nRF52840 Sense nicht einfach 5 V anlegen?', solution: 'Die I/O-Pins arbeiten mit 3,3 V. Mehr als 3,3 V kann den Mikrocontroller beschädigen.' },
-    { prompt: 'Welche Aufgabe hat setup() in einem Arduino-Sketch?', solution: 'setup() wird einmal beim Start ausgeführt und richtet typischerweise Pins und Hardware ein.' }
+    { prompt: 'Welche Aufgabe hat setup() in einem Arduino-Sketch?', solution: 'setup() wird einmal beim Start ausgeführt und richtet typischerweise Pins und Hardware ein.' },
+    { prompt: 'Warum ist es sinnvoll, beim AI Wearable zuerst eine kurze Mikrofonaufnahme zu testen, bevor du Speicher und Bluetooth integrierst?', solution: 'So prüfst du eine Funktion nach der anderen. Du kannst Mikrofonzugriff, Signalqualität und Programmablauf getrennt testen und Fehler leichter eingrenzen.' },
   ],
   question: 'Welche Aussage über die GPIO-Pins des XIAO nRF52840 Sense ist richtig?',
   answers: ['Sie sind 5-V-tolerant.', 'Sie arbeiten mit 3,3-V-Logik.', 'Sie können nur als Ausgänge genutzt werden.'],
@@ -330,7 +333,8 @@ export const fourthLesson = {
     { prompt: 'Du möchtest zwei Mikrocontroller mit einer einfachen seriellen Punkt-zu-Punkt-Verbindung koppeln. Welche Schnittstelle eignet sich und wie verbindest du die Datenleitungen?', solution: 'UART. TX von Gerät A wird mit RX von Gerät B verbunden und RX von A mit TX von B. Zusätzlich GND verbinden und auf beiden Seiten dieselben seriellen Parameter einstellen.' },
     { prompt: 'Ein Sensor und ein OLED-Display sollen über nur zwei gemeinsame Datenleitungen mit dem Mikrocontroller kommunizieren. Welche Schnittstelle ist naheliegend und was muss jedes Gerät typischerweise haben?', solution: 'I²C über SDA und SCL. Die Geräte benötigen unterschiedliche Adressen; Pull-ups und kompatible Pegel müssen vorhanden sein.' },
     { prompt: 'Welche drei SPI-Signale teilen sich mehrere Geräte typischerweise und wie wählt der Controller ein einzelnes Gerät aus?', solution: 'SCK, MOSI und MISO werden typischerweise geteilt. Über eine separate CS/SS-Leitung wird das jeweilige Gerät ausgewählt.' },
-    { prompt: 'Welche Pins des XIAO nRF52840 sind laut Seeed-Dokumentation für I²C vorgesehen?', solution: 'D4 ist SDA und D5 ist SCL. Vor dem Aufbau die aktuelle Hersteller-Pinmap und das konkrete Board prüfen.' }
+    { prompt: 'Welche Pins des XIAO nRF52840 sind laut Seeed-Dokumentation für I²C vorgesehen?', solution: 'D4 ist SDA und D5 ist SCL. Vor dem Aufbau die aktuelle Hersteller-Pinmap und das konkrete Board prüfen.' },
+    { prompt: 'Warum ist Bluetooth Low Energy für die Synchronisierung eines Wearables interessant, und was muss trotzdem getestet werden?', solution: 'BLE ist für kurze Datenübertragungen mit geringem Energiebedarf ausgelegt. Trotzdem müssen Verbindungsstabilität, Datenrate, Übertragungsdauer und tatsächlicher Energieverbrauch im eigenen Aufbau gemessen werden.' },
   ],
   question: 'Welche Aussage zu I²C ist richtig?',
   answers: ['I²C nutzt SDA und SCL und adressiert Geräte typischerweise über Bus-Adressen.', 'I²C benötigt für jedes Gerät immer eine eigene MOSI- und MISO-Leitung.', 'I²C ist ein Funkstandard für Smartphone-Verbindungen.'],
