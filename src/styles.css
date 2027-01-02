@@ -1592,3 +1592,9 @@ footer span { color: #84909d; }
   .mcu-flow { grid-template-columns:1fr; }
   .mcu-flow>b { transform:rotate(90deg); }
 }
+
+/* Keep the newly selected lesson section visible without manual scrolling. */
+.lesson-interactive-panel { scroll-margin-top: 92px; }
+@media (max-width: 760px) {
+  .lesson-interactive-panel { scroll-margin-top: 68px; }
+}
