@@ -1891,3 +1891,127 @@ footer span { color: #84909d; }
 .lab-meter-tabs button.active { background:#3157a0;border-color:#3157a0;color:#fff; }
 @media(max-width:760px) { .lab-experiment-picker { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:520px) { .lab-experiment-picker button { padding:11px; } .lab-experiment-picker button>b { font-size:16px; } .lab-simple-experiment { padding:15px; } }
+
+/* Projects use the available desktop width instead of a narrow centered column. */
+.page:has(.project-workbench) {
+  width:100%;
+  max-width:none;
+  padding-left:clamp(24px,3vw,58px);
+  padding-right:clamp(24px,3vw,58px);
+}
+.project-workbench { width:100%;max-width:none;gap:22px; }
+.project-workbench-heading { min-height:150px;padding:clamp(24px,2.4vw,36px); }
+.project-workbench-heading h2 { font-size:clamp(26px,2vw,34px); }
+.project-workbench-heading p { max-width:900px;font-size:16px;line-height:1.65; }
+.project-version-cards article { padding:clamp(18px,1.8vw,26px);min-height:170px; }
+.project-version-cards article>span,.project-version-cards small { font-size:13px;letter-spacing:.06em; }
+.project-version-cards h3 { font-size:19px;margin:12px 0; }
+.project-version-cards strong { font-size:19px; }
+.project-version-cards p { font-size:16px;line-height:1.6;min-height:0; }
+.project-meshtastic-note { padding:16px 18px;font-size:16px;line-height:1.7; }
+.project-tabs { padding:8px;gap:9px; }
+.project-tabs button { padding:13px 17px;font-size:16px; }
+.project-tool-grid { gap:18px; }
+.project-tool-card { padding:clamp(20px,2vw,30px); }
+.project-tool-title h3 { font-size:21px; }
+.project-muted,.project-tool-card p,.project-tool-card li,
+.project-material small,.project-material b,.project-material em,
+.project-milestone,.project-milestone span,.project-note,
+.architecture-option span,.architecture-option b,
+.project-troubleshooting details p,.project-feature-list li {
+  font-size:16px;
+  line-height:1.65;
+}
+.project-tool-card .eyebrow { font-size:13px; }
+.architecture-option { padding:18px;gap:12px; }
+.architecture-option strong { font-size:18px; }
+.project-material { padding:14px 16px; }
+.project-material em { font-size:14px; }
+.project-milestone { padding:15px 16px; }
+.project-milestone small { font-size:13px; }
+.project-runtime strong { font-size:32px; }
+.project-runtime span { font-size:15px; }
+.project-learning-links button { padding:18px; }
+.project-learning-links button b { font-size:17px; }
+.project-learning-links button small { font-size:15px; }
+.project-progress-ring span { font-size:12px; }
+
+/* Messages · Off-grid receives the same bright, readable design as the wearable. */
+.messages-project .project-workbench-heading {
+  background:#fff;
+  border:1px solid #e1e7ef;
+  color:#17212b;
+  box-shadow:0 4px 16px rgba(27,45,75,.045);
+}
+.messages-project .project-workbench-heading .eyebrow { color:#64748b; }
+.messages-project .project-workbench-heading h2 { color:#17212b; }
+.messages-project .project-workbench-heading p { color:#526174; }
+.messages-project .project-progress-ring { border-color:#647bd0; }
+.messages-project .project-progress-ring strong { color:#263e72; }
+.messages-project .project-progress-ring span { color:#526174; }
+.messages-project .project-version-cards article {
+  background:#fff;border:1px solid #e0e6ee;color:#263445;
+  box-shadow:0 4px 16px rgba(27,45,75,.045);
+}
+.messages-project .project-version-cards article>span,
+.messages-project .project-version-cards article small { color:#64748b; }
+.messages-project .project-version-cards h3 { color:#25364a; }
+.messages-project .project-version-cards strong { color:#5268c8; }
+.messages-project .project-version-cards p { color:#526174; }
+.messages-project .project-meshtastic-note {
+  background:#f0f5ff;border:1px solid #dce6f4;border-left:4px solid #627bd0;
+  color:#40516a;
+}
+.messages-project .project-meshtastic-note a { color:#3159a8; }
+.messages-project .project-tabs { background:#fff;border:1px solid #e0e6ee; }
+.messages-project .project-tabs button { color:#4d6078; }
+.messages-project .project-tabs button.active { background:#eaf0ff;border-color:#cdd9f5;color:#2d4d91; }
+.messages-project .project-tool-card {
+  background:#fff;color:#243244;border:1px solid #e0e6ee;
+  box-shadow:0 4px 16px rgba(27,45,75,.045);
+}
+.messages-project .project-tool-title h3,
+.messages-project .project-tool-card h3,
+.messages-project .project-tool-card b { color:#1d2b3a; }
+.messages-project .project-tool-title .eyebrow,
+.messages-project .project-tool-card .eyebrow { color:#64748b; }
+.messages-project .project-tool-card p,
+.messages-project .project-tool-card li,
+.messages-project .project-tool-card small,
+.messages-project .project-tool-card .project-muted { color:#526174; }
+.messages-project .project-tool-card .project-note {
+  background:#f3f6fa;border-color:#e0e6ee;color:#46566a;
+}
+.messages-project .architecture-option {
+  background:#f8fafc;border-color:#dfe6ef;color:#263445;
+}
+.messages-project .architecture-option strong { color:#243b65; }
+.messages-project .architecture-option span { color:#526174; }
+.messages-project .architecture-option b { color:#3159a8; }
+.messages-project .architecture-option.active { background:#edf3ff;border-color:#8298d8; }
+.messages-project .project-material,
+.messages-project .project-milestone,
+.messages-project .project-troubleshooting details {
+  background:#f8fafc;border-color:#e2e8f0;color:#263445;
+}
+.messages-project .project-material b,
+.messages-project .project-milestone span { color:#263445; }
+.messages-project .project-material small,
+.messages-project .project-troubleshooting details p { color:#526174; }
+.messages-project .project-material em,
+.messages-project .project-milestone small { color:#5268c8; }
+.messages-project .project-troubleshooting summary { color:#263445;font-size:17px; }
+.messages-project .project-runtime { background:#edf3ff;color:#25477f; }
+.messages-project .project-learning-links button { background:#f8fafc;border-color:#e0e6ee;color:#263445; }
+.messages-project .project-learning-links button b { color:#263445; }
+.messages-project .project-learning-links button small { color:#526174; }
+@media(max-width:900px) {
+  .page:has(.project-workbench) { padding-left:22px;padding-right:22px; }
+  .project-tool-grid { grid-template-columns:1fr; }
+  .project-wide { grid-column:auto; }
+}
+@media(max-width:620px) {
+  .page:has(.project-workbench) { padding-left:14px;padding-right:14px; }
+  .project-version-cards { grid-template-columns:1fr; }
+  .project-workbench-heading { align-items:flex-start; }
+}
