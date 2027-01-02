@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { BookOpen, Lightbulb, Zap } from 'lucide-react'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
+import LessonVideos from './LessonVideos'
 
 type Props = { sections: readonly LessonSection[] }
 
@@ -40,7 +41,8 @@ function MeterDemo() {
 export default function ComponentsLessonExperience({sections}:Props) {
   const [mode,setMode]=useState<'interactive'|'reading'>('interactive')
   const [active,setActive]=useState(0)
-  const panelRef=useRef<HTMLElement|null>(null)
+  const panelRef=useRef<HTMLElement|      <LessonVideos resources={section.resources}/>
+null>(null)
   const goToSection=(next:number)=>{setActive(next);panelRef.current?.scrollIntoView({behavior:'smooth',block:'start'})}
   const section=sections[active]
   return <div className="lesson-experience">
