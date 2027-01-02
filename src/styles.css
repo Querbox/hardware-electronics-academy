@@ -1735,3 +1735,40 @@ footer span { color: #84909d; }
   .voltage-3d-heading { padding:12px 13px 0; }
   .voltage-3d-labels { padding:0 12px; }
 }
+
+/* Embedded videos are optional learning aids, never autoplayed. */
+.lesson-videos {
+  display:grid;
+  gap:14px;
+  margin:22px 0;
+  padding:18px;
+  border:1px solid #d8e3f2;
+  border-radius:16px;
+  background:linear-gradient(145deg,#f6f9ff,#fff 72%);
+}
+.lesson-videos-heading { display:flex;align-items:flex-start;gap:12px; }
+.lesson-videos-heading>span {
+  display:grid;place-items:center;flex:0 0 38px;height:38px;
+  border-radius:11px;background:#e6edff;color:#425fc0;font-size:17px;font-weight:900;
+}
+.lesson-videos-heading strong { display:block;color:#263e72;font-size:18px; }
+.lesson-videos-heading small { display:block;margin-top:4px;color:#596b82;font-size:15px;line-height:1.55; }
+.lesson-video-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px; }
+.lesson-video-card { overflow:hidden;border:1px solid #dce5f0;border-radius:12px;background:#fff; }
+.lesson-video-frame { position:relative;aspect-ratio:16/9;background:#172033; }
+.lesson-video-frame iframe { position:absolute;inset:0;width:100%;height:100%;border:0; }
+.lesson-video-copy { padding:13px 15px 15px; }
+.lesson-video-copy>b { display:block;color:#263445;font-size:16px;line-height:1.45; }
+.lesson-video-copy p { margin:6px 0 9px;color:#53647b;font-size:15px;line-height:1.55; }
+.lesson-video-copy a { color:#3159a8;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px; }
+.lesson-video-external {
+  min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+  padding:20px;text-align:center;text-decoration:none;background:#f0f5ff;color:#2d4d91;
+}
+.lesson-video-external>span { display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5268c8;color:#fff;font-size:18px; }
+.lesson-video-external b { font-size:16px; }
+.lesson-video-external small { max-width:42ch;color:#64748b;font-size:13px;line-height:1.45; }
+@media(max-width:650px) {
+  .lesson-videos { padding:13px; }
+  .lesson-videos-heading strong { font-size:17px; }
+}
