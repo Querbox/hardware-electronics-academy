@@ -134,6 +134,7 @@ export const secondLesson = {
       commonMistake: 'Eine LED nicht direkt an eine Spannungsquelle anschließen. Die Flussspannung ist kein eingebauter Strombegrenzer.',
       resources: [
         { title: 'LED – Grundlagen und Anschluss', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Funktion und Kennwerte einer Leuchtdiode.' },
+        { title: 'LED Basics – Funktion und Polarität', kind: 'Video', url: 'https://www.digikey.de/en/videos/d/digi-key-electronics/led-basics-electronics-with-becky-stern-digi-key-electronics', note: 'Praktische Demonstration, wie eine LED funktioniert und wie du ihre Polung erkennst.' },
         { title: 'Elektronik-Kompendium: Elektronische Bauelemente', kind: 'Nachschlagewerk', url: 'https://www.elektronik-kompendium.de/sites/bau/', note: 'Übersicht zu Dioden, LEDs, Widerständen, Kondensatoren und Halbleitern.' }
       ]
     },
@@ -164,7 +165,8 @@ export const secondLesson = {
       takeaway: 'Spannung parallel, Strom in Reihe, Widerstand nur spannungsfrei messen.',
       commonMistake: 'Niemals eine Spannungsquelle parallel messen, während die rote Leitung in einer Strommessbuchse steckt: Das kann einen Kurzschluss verursachen. Strommessung ist ein eigener Messaufbau in Reihe – niemals einfach die Messspitzen im A- oder mA-Modus an Plus und Minus halten.',
       resources: [
-        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.fluke.com/en-us/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide', note: 'Sicherheitsregeln für Messarten, Sicherungen und spannungsfreie Widerstandsmessung.' }
+        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.fluke.com/en-us/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide', note: 'Sicherheitsregeln für Messarten, Sicherungen und spannungsfreie Widerstandsmessung.' },
+        { title: 'Multimeter: Spannung, Strom und Widerstand messen', kind: 'Video', url: 'https://www.youtube.com/watch?v=sOPhlxh0wdc', note: 'Deutschsprachige praktische Einführung mit Messarten, Bedienung und Sicherheit.' },
       ]
     }
   ] satisfies LessonSection[],
@@ -213,6 +215,7 @@ export const thirdLesson = {
       commonMistake: 'Die 5-V-Versorgung am USB-Anschluss bedeutet nicht, dass die GPIO-Pins 5-V-tolerant sind. Lege niemals 5 V direkt an einen GPIO-Eingang.',
       resources: [
         { title: 'Seeed Studio: XIAO nRF52840 – Getting Started und Pinout', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Pinbelegung, Board-Varianten und Einstieg.' },
+        { title: 'XIAO nRF52840 Sense – Board, Pins und erster LED-Test', kind: 'Video', url: 'https://www.youtube.com/watch?v=ulbGCXNCduY', note: 'Boardvorstellung, Pinout, Arduino-Einrichtung und erste praktische Tests. Das Video ist auf Englisch.' },
         { title: 'Seeed Studio: Pin Multiplexing', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO-BLE-Sense-Pin-Multiplexing/', note: 'Zuordnung von GPIO, ADC, PWM, UART, I²C und SPI.' }
       ]
     },
@@ -325,6 +328,7 @@ export const fourthLesson = {
       commonMistake: 'Pinbelegungen anderer XIAO-Modelle oder anderer Mikrocontroller nicht ungeprüft übernehmen. Die 5-V-USB-Versorgung macht GPIOs nicht 5-V-tolerant.',
       resources: [
         { title: 'Seeed Studio: XIAO nRF52840 – Pin Map', kind: 'Herstellerdokumentation', url: 'https://wiki.seeedstudio.com/XIAO_BLE/', note: 'Offizielle Zuordnung von D4/D5, UART und SPI sowie Hinweise zur Sense-Hardware.' },
+        { title: 'XIAO nRF52840 Sense – Einstieg und Schnittstellen', kind: 'Video', url: 'https://www.youtube.com/watch?v=ulbGCXNCduY', note: 'Zeigt das Board, Pinbelegung und einen Einstieg in die Arduino-Entwicklung. Das Video ist auf Englisch.' },
         { title: 'Arduino Language Reference', kind: 'Dokumentation', url: 'https://docs.arduino.cc/language-reference/', note: 'Grundlagen der Arduino-Programmierschnittstellen.' }
       ]
     }
