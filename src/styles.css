@@ -625,3 +625,50 @@ footer span { color: #84909d; }
 .project-lesson-bridge p{max-width:76ch;color:#536579;line-height:1.65;margin:0 0 14px;}
 .project-lesson-bridge .text-button{padding:0;color:#176b91;font-weight:700;}
 @media(prefers-color-scheme:dark){.project-lesson-bridge{background:linear-gradient(120deg,#172b3b,#25243e);border-color:#344b60}.project-lesson-bridge h3{color:#eef6fb}.project-lesson-bridge p{color:#bdcbd7}.project-lesson-bridge .text-button{color:#8edbfa}}
+
+
+/* Readability pass: laptop and desktop screens */
+@media (min-width: 651px) {
+  .workspace-label,.eyebrow,.breadcrumb { font-size: 12px; }
+  .brand strong { font-size: 16px; }
+  .brand span { font-size: 11px; }
+  .nav-item { font-size: 14px; }
+  .help-card strong { font-size: 13px; }
+  .help-card p { font-size: 12px; }
+  .profile strong,.profile span { font-size: 12px; }
+  .top-actions { font-size: 12px; }
+  .stat-label { font-size: 12px; }
+  .stat-card p { font-size: 11px; }
+  .module-info h3 { font-size: 15px; }
+  .module-info p { font-size: 13px; }
+  .module-progress>div:first-child { font-size: 11px; }
+  .pill,.module-state { font-size: 11px; }
+  .quick-lab p { font-size: 13px; }
+  .primary-button,.text-button { font-size: 13px; }
+  .lesson-heading p { font-size: 13px; }
+  .lesson-panel-kicker,.resource-list>strong { font-size: 11px; }
+  .lesson-topic-nav button { font-size: 12px; }
+  .lesson-section p,.classroom-explanation { font-size: 15px; line-height: 1.8; }
+  .lesson-section h3 { font-size: 18px; }
+  .takeaway { font-size: 13px; }
+  .example-card strong,.mistake-card strong { font-size: 12px; }
+  .example-card p,.mistake-card p { font-size: 13px; }
+  .practice-task>b,.practice-task details,.practice-guidance { font-size: 13px; }
+  .practice-task>p { font-size: 14px; }
+  .further-reading>p,.further-reading a { font-size: 13px; }
+  .further-reading small,.resource-copy small { font-size: 11px; }
+  .resource-kind { font-size: 10px; }
+  .resource-copy b { font-size: 13px; }
+  .quiz-option,.quiz-card>p { font-size: 14px; }
+  .quiz-feedback,.quiz-feedback p { font-size: 13px; }
+  .classroom-sequence b { font-size: 14px; }
+  .classroom-sequence span { font-size: 13px; }
+  .lab-intro-row p,.lab-range-label { font-size: 13px; }
+  .control-heading { font-size: 14px; }
+  .range-ends,.lab-readouts small,.lab-explain small { font-size: 11px; }
+  .lab-readouts span,.lab-explain p { font-size: 13px; }
+  .component-card p,.component-detail-grid p { font-size: 13px; }
+  .component-card>span { font-size: 11px; }
+  .gamification-level-copy span,.gamification-xp span,.gamification-meta { font-size: 12px; }
+  .project-lesson-bridge p { font-size: 15px; }
+}
