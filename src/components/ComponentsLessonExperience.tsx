@@ -25,14 +25,14 @@ function CapacitorDemo() {
 }
 
 function MeterDemo() {
-  const [mode, setMode] = useState<'voltage'|'resistance'|'continuity'>('voltage')
-  const labels = {voltage:'V⎓',resistance:'Ω',continuity:'Durchgang'}
-  const values = {voltage:'4,98 V',resistance:'330 Ω',continuity:'Signalton'}
+  const [mode, setMode] = useState<'voltage'|'current'|'resistance'|'continuity'>('voltage')
+  const labels = {voltage:'V⎓',current:'A⎓',resistance:'Ω',continuity:'Durchgang'}
+  const values = {voltage:'4,98 V',current:'9,1 mA',resistance:'330 Ω',continuity:'Signalton'}
   return <div className="component-demo">
-    <div className="component-demo-title"><Zap size={17}/> Messart auswählen</div>
+    <div className="component-demo-title"><Zap size={17}/> Messart auswählen <span className="simulation-label">BEISPIEL · KEINE ECHTE MESSUNG</span></div>
     <div className="meter-visual"><div className="meter-screen">{values[mode]}</div><div className="meter-dial">◉</div><div className="meter-label">MULTIMETER</div></div>
-    <div className="component-demo-actions">{(['voltage','resistance','continuity'] as const).map(item=><button key={item} className={mode===item?'active':''} onClick={()=>setMode(item)}>{labels[item]}</button>)}</div>
-    <p>{mode==='voltage'?'Gleichspannung: parallel an zwei Messpunkte anschließen.':mode==='resistance'?'Widerstand: nur an einer spannungsfreien Schaltung messen.':'Durchgang: nur spannungsfrei prüfen; der Signalton deutet auf eine niederohmige Verbindung.'}</p>
+    <div className="component-demo-actions">{(['voltage','current','resistance','continuity'] as const).map(item=><button key={item} className={mode===item?'active':''} onClick={()=>setMode(item)}>{labels[item]}</button>)}</div>
+    <p>{mode==='voltage'?'Spannung: parallel messen; rote Leitung in V/Ω, schwarze in COM.':mode==='current'?'Strom: Stromkreis ausschalten, öffnen und das Messgerät in Reihe einsetzen. Richtige abgesicherte Strombuchse wählen; niemals parallel messen.':mode==='resistance'?'Widerstand: nur spannungsfrei messen; Kondensatoren vorher fachgerecht entladen.':'Durchgang: nur spannungsfrei prüfen; der Signalton deutet auf eine niederohmige Verbindung.'}</p>
   </div>
 }
 
