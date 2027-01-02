@@ -132,7 +132,7 @@ export const secondLesson = {
       commonMistake: 'Eine LED nicht direkt an eine Spannungsquelle anschließen. Die Flussspannung ist kein eingebauter Strombegrenzer.',
       resources: [
         { title: 'LED – Grundlagen und Anschluss', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Funktion und Kennwerte einer Leuchtdiode.' },
-        { title: 'Diode – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Weiterführende Erklärung zu Dioden; Link vor Veröffentlichung fachlich prüfen.' }
+        { title: 'Elektronik-Kompendium: Elektronische Bauelemente', kind: 'Nachschlagewerk', url: 'https://www.elektronik-kompendium.de/sites/bau/', note: 'Übersicht zu Dioden, LEDs, Widerständen, Kondensatoren und Halbleitern.' }
       ]
     },
     {
@@ -142,7 +142,7 @@ export const secondLesson = {
       takeaway: 'Nicht nur den Ohm-Wert prüfen: Auch die Verlustleistung zählt.',
       commonMistake: 'Die Farbringe nicht aus einer beliebigen Richtung lesen. Toleranzring und Abstände helfen, Anfang und Ende zu erkennen.',
       resources: [
-        { title: 'Widerstand – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Grundlagen und Kennzeichnung von Widerständen.' }
+        { title: 'Widerstand – Elektronik-Kompendium', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0208071.htm', note: 'Widerstandswert, Kennzeichnung und Toleranz.' }
       ]
     },
     {
@@ -152,7 +152,7 @@ export const secondLesson = {
       takeaway: 'Kapazität beschreibt, wie viel Ladung pro Volt gespeichert wird: C = Q / U.',
       commonMistake: 'Kondensatoren können nach dem Ausschalten noch geladen sein. Vor dem Berühren oder Messen die Spannung prüfen und nach Herstellerangaben über einen geeigneten Entladewiderstand entladen. Nicht einfach mit einem Schraubendreher oder Draht kurzschließen.',
       resources: [
-        { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Grundlagen zu Kapazität und Kondensatorarten.' }
+        { title: 'Kondensator – Grundlagen', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/sites/bau/0205141.htm', note: 'Kapazität, Aufbau, Polarität und Eigenschaften.' }
       ]
     },
     {
@@ -162,14 +162,15 @@ export const secondLesson = {
       takeaway: 'Spannung parallel, Strom in Reihe, Widerstand nur spannungsfrei messen.',
       commonMistake: 'Niemals eine Spannungsquelle parallel messen, während die rote Leitung in einer Strommessbuchse steckt: Das kann einen Kurzschluss verursachen. Strommessung ist ein eigener Messaufbau in Reihe – niemals einfach die Messspitzen im A- oder mA-Modus an Plus und Minus halten.',
       resources: [
-        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.elektronik-kompendium.de/', note: 'Messarten und grundlegende Bedienung.' }
+        { title: 'Multimeter – Grundlagen und Messpraxis', kind: 'Lesetext', url: 'https://www.fluke.com/en-us/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide', note: 'Sicherheitsregeln für Messarten, Sicherungen und spannungsfreie Widerstandsmessung.' }
       ]
     }
   ] satisfies LessonSection[],
   practice: [
     { prompt: 'Eine LED hat beispielhaft 2 V Flussspannung. Du versorgst sie mit 5 V und möchtest etwa 10 mA. Welcher Vorwiderstand ergibt sich rechnerisch?', solution: 'R = (5 V − 2 V) / 0,01 A = 300 Ω. Ein passender nächsthöherer Normwert ist beispielsweise 330 Ω.' },
     { prompt: 'An einem Widerstand liegen 4 V an, durch ihn fließen 20 mA. Wie groß ist die Verlustleistung?', solution: 'P = U · I = 4 V · 0,02 A = 0,08 W.' },
-    { prompt: 'Wie schließt du ein Multimeter an, um die Spannung an einem Widerstand zu messen?', solution: 'Im Spannungsmessbereich parallel zu den beiden Anschlüssen des Widerstands.' }
+    { prompt: 'Wie schließt du ein Multimeter an, um die Spannung an einem Widerstand zu messen?', solution: 'Im Spannungsmessbereich mit der roten Leitung in V/Ω und der schwarzen in COM parallel zu den beiden Anschlüssen des Widerstands.' },
+    { prompt: 'Du möchtest den Strom durch eine LED messen. Wie gehst du vor?', solution: 'Schaltung ausschalten, Stromkreis an geeigneter Stelle öffnen, Messgerät mit richtiger Strombuchse und passendem abgesichertem Messbereich in Reihe einsetzen und erst dann wieder einschalten. Danach ausschalten und die Messleitung zurück in V/Ω stecken. Niemals im Strommessmodus parallel an die Spannungsquelle anschließen.' }
   ],
   question: 'Wie wird die Spannung an einem Bauteil mit dem Multimeter gemessen?',
   answers: ['In Reihe zum Bauteil', 'Parallel zum Bauteil', 'Mit der Strommessbuchse direkt an Plus und Minus'],
@@ -177,7 +178,7 @@ export const secondLesson = {
   explanation: 'Spannung wird zwischen zwei Punkten gemessen. Deshalb wird das Multimeter parallel zum Bauteil angeschlossen.',
   furtherReading: [
     { title: 'LED – Grundlagen', url: 'https://www.elektronik-kompendium.de/sites/bau/0201111.htm', note: 'Aufbau, Polarität und Betrieb.' },
-    { title: 'Elektronik-Kompendium', url: 'https://www.elektronik-kompendium.de/', note: 'Nachschlagewerk für Bauteile und Messpraxis.' }
+    { title: 'Fluke: Multimeter sicher verwenden', url: 'https://www.fluke.com/en-us/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide', note: 'Messpraxis und Sicherheitshinweise.' }
   ]
 }
 
