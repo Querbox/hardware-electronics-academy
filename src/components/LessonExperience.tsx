@@ -36,6 +36,12 @@ function OhmsLaw() {
 }
 
 function ChargeVisual() {
+  const [packetsPerSecond, setPacketsPerSecond] = useState(2)
+  const [chargePerPacket, setChargePerPacket] = useState(0.5)
+  const [showChallenge, setShowChallenge] = useState(false)
+  const [challengeAnswer, setChallengeAnswer] = useState<'more' | 'less' | 'same' | null>(null)
+  const current = packetsPerSecond * chargePerPacket
+  const charge = packetsPerSecond * chargePerPacket
   return <div className="concept-visual charge-flow-visual">
     <div className="charge-flow-legend">
       <span><i className="electron-dot">−</i> Elektronen bewegen sich im Metall</span>
@@ -43,12 +49,48 @@ function ChargeVisual() {
     </div>
     <div className="charge-wire" aria-label="Vereinfachte Darstellung eines Kabels mit bewegten Elektronen">
       <span className="wire-end">−</span>
-      <div className="wire-track">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: i * 0.22 + 's' }}>−</i>)}</div>
+      <div className="wire-track">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: i * 0.22 + 's', animationDuration: Math.max(0.45, 2.4 / packetsPerSecond) + 's' }}>−</i>)}</div>
       <span className="wire-cut"><b>Mess-<br/>stelle</b></span>
       <span className="wire-end">+</span>
     </div>
     <div className="charge-direction-labels"><b>Elektronen: − nach +</b><b>Strompfeil: + nach −</b></div>
-    <div className="charge-amount-example"><strong>1 A</strong><span>=</span><strong>1 C pro Sekunde</strong></div>
+    <div className="charge-interaction">
+      <div className="charge-control">
+        <label htmlFor="charge-packets">Wie viele Ladungspakete pro Sekunde?</label>
+        <strong>{packetsPerSecond} Pakete/s</strong>
+        <input id="charge-packets" type="range" min="1" max="8" step="1" value={packetsPerSecond} onChange={event => { setPacketsPerSecond(Number(event.target.value)); setChallengeAnswer(null) }}/>
+      </div>
+      <div className="charge-control">
+        <label htmlFor="charge-size">Wie viel Ladung steckt in jedem Paket?</label>
+        <strong>{chargePerPacket.toLocaleString('de-DE')} C</strong>
+        <input id="charge-size" type="range" min="0.5" max="3" step="0.5" value={chargePerPacket} onChange={event => { setChargePerPacket(Number(event.target.value)); setChallengeAnswer(null) }}/>
+      </div>
+      <div className="charge-live-result">
+        <span>Deine Stromstärke</span>
+        <strong>{current.toLocaleString('de-DE',{maximumFractionDigits:2})} A</strong>
+        <p>{packetsPerSecond} Pakete × {chargePerPacket.toLocaleString('de-DE')} C = {charge.toLocaleString('de-DE',{maximumFractionDigits:2})} C in einer Sekunde</p>
+      </div>
+      <div className="charge-discovery">
+        <b>Probier es aus:</b> Erhöhe zuerst nur die Anzahl der Pakete. Danach stelle sie zurück und vergrößere nur die Ladung pro Paket. Was fällt dir auf?
+        <div className="charge-presets">
+          <button type="button" onClick={() => { setPacketsPerSecond(1); setChargePerPacket(1); setChallengeAnswer(null) }}>1 A einstellen</button>
+          <button type="button" onClick={() => { setPacketsPerSecond(4); setChargePerPacket(1); setChallengeAnswer(null) }}>4 A einstellen</button>
+          <button type="button" onClick={() => { setPacketsPerSecond(2); setChargePerPacket(0.5); setChallengeAnswer(null) }}>Zurücksetzen</button>
+        </div>
+      </div>
+      <div className="charge-check">
+        <button type="button" className="charge-check-toggle" onClick={() => { setShowChallenge(!showChallenge); setChallengeAnswer(null) }}>{showChallenge ? 'Mini-Aufgabe schließen' : 'Mini-Aufgabe ausprobieren'}</button>
+        {showChallenge && <div className="charge-question">
+          <b>Du verdoppelst die Anzahl der Pakete pro Sekunde. Die Ladung pro Paket bleibt gleich. Was passiert mit der Stromstärke?</b>
+          <div className="charge-answer-options">
+            <button type="button" className={challengeAnswer === 'more' ? 'selected' : ''} onClick={() => setChallengeAnswer('more')}>Sie verdoppelt sich.</button>
+            <button type="button" className={challengeAnswer === 'less' ? 'selected' : ''} onClick={() => setChallengeAnswer('less')}>Sie halbiert sich.</button>
+            <button type="button" className={challengeAnswer === 'same' ? 'selected' : ''} onClick={() => setChallengeAnswer('same')}>Sie bleibt gleich.</button>
+          </div>
+          {challengeAnswer && <p className={challengeAnswer === 'more' ? 'charge-correct' : 'charge-incorrect'}>{challengeAnswer === 'more' ? 'Richtig! In derselben Zeit kommt doppelt so viel Ladung vorbei. Deshalb verdoppelt sich die Stromstärke.' : 'Noch nicht. Mehr Ladung pro Sekunde bedeutet eine größere Stromstärke. Wenn die Paketanzahl verdoppelt wird, verdoppelt sich auch die Ladung pro Sekunde.'}</p>}
+        </div>}
+      </div>
+    </div>
     <p>Merke: Stromstärke sagt, wie viel elektrische Ladung in einer Sekunde an einer Stelle vorbeikommt.</p>
   </div>
 }
