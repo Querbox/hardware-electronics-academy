@@ -121,13 +121,13 @@ function VoltageVisual() {
   const voltage = energy / charge
   return <div className="concept-visual voltage-visual">
     <p>Stell dir vor, jede Ladungsmenge bekommt Energie mit auf den Weg. Spannung sagt, wie viel Energie auf eine Ladungseinheit entfällt.</p>
-    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">U = ?</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
+    <div className="potential-poles"><div><b>+</b><span>höheres Potenzial</span></div><div className="potential-arrow">U = E / Q</div><div><b>−</b><span>niedrigeres Potenzial</span></div></div>
     <div className="voltage-interaction">
       <label>Energie: <b>{energy} Joule</b><input type="range" min="1" max="12" value={energy} onChange={e=>setEnergy(Number(e.target.value))}/></label>
       <label>Ladungsmenge: <b>{charge} Coulomb</b><input type="range" min="1" max="6" value={charge} onChange={e=>setCharge(Number(e.target.value))}/></label>
-      <div className="voltage-live"><span>Spannung zwischen den Punkten</span><strong>{voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} V</strong><small>{energy} J ÷ {charge} C = {voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} J/C</small></div>
+      <div className="voltage-live"><span>Dein Ergebnis: Spannung U</span><strong>{voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} V</strong><small>U = E / Q = {energy} J / {charge} C = {voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} J/C</small><p className="voltage-meaning">{energy} Joule Energie entfallen auf {charge} Coulomb Ladung. Das sind {voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} Joule pro Coulomb – also {voltage.toLocaleString('de-DE',{maximumFractionDigits:2})} Volt.</p></div>
     </div>
-    <div className="concept-equation">1 V = 1 J / C</div>
+    <div className="concept-equation">U = E / Q &nbsp; · &nbsp; 1 V = 1 J / C</div>
     <p>Merke: Mehr Energie pro Coulomb bedeutet eine höhere Spannung. Spannung wird immer zwischen zwei Punkten gemessen.</p>
   </div>
 }
