@@ -4,6 +4,7 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import type { LessonSection } from '../data/academy'
 import LessonText from './LessonText'
+import LessonVideos from './LessonVideos'
 
 type Props = { sections: readonly LessonSection[] }
 
@@ -225,6 +226,7 @@ export default function LessonExperience({ sections }: Props) {
         </div>
         <div className="cheat-direction"><b>Stromrichtungen merken:</b><span><strong>− → +</strong> Elektronen bewegen sich so im Metall.</span><span><strong>+ → −</strong> So zeigt der technische Strompfeil im Schaltplan.</span></div>
       </aside>}
+      <LessonVideos resources={section.resources}/>
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway ?? 'Beobachte das Modell und vergleiche es mit der Erklärung.'}</span></div>
       {section.example && <div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
       <div className="lesson-panel-actions"><button disabled={activeSection === 0} onClick={() => goToSection(activeSection - 1)}>← Zurück</button><button onClick={() => activeSection === sections.length - 1 ? setMode('reading') : goToSection(activeSection + 1)}>{activeSection === sections.length - 1 ? 'Theorie nachlesen' : 'Nächster Abschnitt →'}</button></div>
@@ -235,7 +237,7 @@ export default function LessonExperience({ sections }: Props) {
           {item.example && <div className="example-card"><strong>Praxisbeispiel</strong><p>{item.example}</p></div>}
           {item.takeaway && <div className="takeaway"><Lightbulb size={16}/><span>{item.takeaway}</span></div>}
           {item.commonMistake && <div className="mistake-card"><strong>Typischer Denkfehler</strong><p>{item.commonMistake}</p></div>}
-          {item.resources && item.resources.length > 0 && <div className="resource-list"><strong>Weiterlernen in diesem Abschnitt</strong>{item.resources.map(resource => <a className="resource-link" href={resource.url} key={resource.title} target="_blank" rel="noreferrer"><span className="resource-kind">{resource.kind}</span><span className="resource-copy"><b>{resource.title}</b><small>{resource.note}</small></span><span className="resource-arrow">↗</span></a>)}</div>}
+          <LessonVideos resources={item.resources}/>{item.resources && item.resources.length > 0 && <div className="resource-list"><strong>Weiterlernen in diesem Abschnitt</strong>{item.resources.map(resource => <a className="resource-link" href={resource.url} key={resource.title} target="_blank" rel="noreferrer"><span className="resource-kind">{resource.kind}</span><span className="resource-copy"><b>{resource.title}</b><small>{resource.note}</small></span><span className="resource-arrow">↗</span></a>)}</div>}
         </div>
       </article>)}
     </div>}
