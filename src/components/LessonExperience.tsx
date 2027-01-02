@@ -36,10 +36,20 @@ function OhmsLaw() {
 }
 
 function ChargeVisual() {
-  return <div className="concept-visual">
-    <div className="charge-flow">{Array.from({ length: 7 }, (_, i) => <span key={i} style={{ animationDelay: i * 0.18 + 's' }}>−</span>)}</div>
-    <div className="concept-equation">I = ΔQ / Δt</div>
-    <p>Stromstärke beschreibt, wie viel elektrische Ladung pro Zeit durch einen Querschnitt fließt.</p>
+  return <div className="concept-visual charge-flow-visual">
+    <div className="charge-flow-legend">
+      <span><i className="electron-dot">−</i> Elektronen bewegen sich im Metall</span>
+      <span><i className="current-arrow">→</i> Technische Stromrichtung</span>
+    </div>
+    <div className="charge-wire" aria-label="Vereinfachte Darstellung eines Kabels mit bewegten Elektronen">
+      <span className="wire-end">−</span>
+      <div className="wire-track">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: i * 0.22 + 's' }}>−</i>)}</div>
+      <span className="wire-cut"><b>Mess-<br/>stelle</b></span>
+      <span className="wire-end">+</span>
+    </div>
+    <div className="charge-direction-labels"><b>Elektronen: − nach +</b><b>Strompfeil: + nach −</b></div>
+    <div className="charge-amount-example"><strong>1 A</strong><span>=</span><strong>1 C pro Sekunde</strong></div>
+    <p>Merke: Stromstärke sagt, wie viel elektrische Ladung in einer Sekunde an einer Stelle vorbeikommt.</p>
   </div>
 }
 
