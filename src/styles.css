@@ -1858,3 +1858,36 @@ footer span { color: #84909d; }
   .virtual-lab .lab-canvas-wrap { min-height:270px; }
   .virtual-lab .canvas-hint { font-size:11px; }
 }
+
+.lab-experiment-picker { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 22px; }
+.lab-experiment-picker button { display:grid;gap:5px;text-align:left;padding:15px;border:1px solid #d5e0ed;border-radius:13px;background:#fff;color:#34465d;cursor:pointer; }
+.lab-experiment-picker button.active { border:2px solid #5574c5;background:#edf3ff;padding:14px;box-shadow:0 3px 12px rgba(48,75,134,.08); }
+.lab-experiment-picker button>span { color:#71839b;font-size:12px;font-weight:850;letter-spacing:.08em; }
+.lab-experiment-picker button>b { color:#25477f;font-size:17px; }
+.lab-experiment-picker button>small { color:#62738a;font-size:14px;line-height:1.4; }
+.lab-simple-experiment { display:grid;gap:15px;padding:22px;border:1px solid #d8e3f0;border-radius:16px;background:#fff;color:#34465d; }
+.lab-simple-experiment h3 { margin:0;color:#203e70;font-size:23px; }
+.lab-simple-experiment>p { margin:0;color:#4d5e73;font-size:16px;line-height:1.7; }
+.lab-simple-experiment label { display:grid;gap:8px;color:#40536d;font-size:16px;font-weight:700; }
+.lab-simple-experiment label b { color:#254b8b;font-size:18px; }
+.lab-simple-experiment input[type=range] { width:100%;min-height:32px;accent-color:#526dc4; }
+.lab-visual-resistor { display:flex;align-items:center;justify-content:center;gap:12px;padding:28px;border-radius:14px;background:#f0f5ff;color:#315493;font-size:22px; }
+.lab-visual-resistor b { font-size:clamp(20px,3vw,30px);letter-spacing:2px; }
+.lab-big-result { padding:16px 18px;border-radius:12px;background:#eaf2ff;color:#24477f;font-size:20px;font-weight:850;line-height:1.5; }
+.lab-observation { padding:13px 15px;border-left:4px solid #6aa88b;border-radius:8px;background:#edf7f1;color:#315b49!important; }
+.lab-task { padding:16px;border:1px solid #d7e4f2;border-radius:12px;background:#f8faff; }
+.lab-task>b { color:#24477f;font-size:18px; }
+.lab-task p { margin:7px 0;color:#34465d;font-size:16px;line-height:1.6; }
+.lab-task small { color:#65758a;font-size:14px;line-height:1.55; }
+.lab-capacitor { display:flex;align-items:center;justify-content:center;gap:18px;min-height:125px;padding:20px;border-radius:14px;background:#f0f5ff; }
+.lab-capacitor span { width:12px;height:85px;border-radius:4px;background:#49638e; }
+.lab-capacitor i { width:42%;height:62px;border-radius:8px;background:linear-gradient(90deg,#6686d8,#9bc7f1);transition:opacity .2s; }
+.lab-meter { display:grid;gap:8px;justify-items:center;padding:24px;border:8px solid #526174;border-radius:16px;background:#dcefd3;color:#193e29; }
+.lab-meter>span { color:#3e6047;font-size:12px;font-weight:850;letter-spacing:.1em; }
+.lab-meter strong { font:800 clamp(28px,4vw,42px)/1.2 ui-monospace,monospace; }
+.lab-meter small { font-size:16px;font-weight:700; }
+.lab-meter-tabs { display:flex;flex-wrap:wrap;gap:8px; }
+.lab-meter-tabs button { padding:11px 15px;border:1px solid #ccd8e8;border-radius:9px;background:#fff;color:#344c70;font-size:15px;font-weight:750;cursor:pointer; }
+.lab-meter-tabs button.active { background:#3157a0;border-color:#3157a0;color:#fff; }
+@media(max-width:760px) { .lab-experiment-picker { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .lab-experiment-picker button { padding:11px; } .lab-experiment-picker button>b { font-size:16px; } .lab-simple-experiment { padding:15px; } }
