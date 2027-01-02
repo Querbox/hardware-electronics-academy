@@ -30,6 +30,7 @@ const milestones = [
 ]
 
 export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Props) {
+  const [project, setProject] = useState<'messages' | 'wearable'>('messages')
   const [tab, setTab] = useState<'plan' | 'messages' | 'lab' | 'wearable'>('plan')
   const [checked, setChecked] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('he-academy-lora-materials') || '[]') as string[] } catch { return [] }
@@ -62,9 +63,17 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
   }
 
   return <div className="project-workbench">
+    <div className="project-selector" aria-label="Projekt auswählen">
+      <button type="button" className={project === 'messages' ? 'project-selector-card active messages' : 'project-selector-card messages'} onClick={() => { setProject('messages'); setTab('plan') }} aria-pressed={project === 'messages'}>
+        <span className="project-selector-icon"><Radio size={22}/></span><span className="project-selector-copy"><small>PROJEKT 01 · KOMMUNIKATION</small><strong>MESSAGES · OFF-GRID</strong><em>Eigenes Funk-Messengersystem mit LoRa und Meshtastic.</em></span><span className="project-selector-arrow">↗</span>
+      </button>
+      <button type="button" className={project === 'wearable' ? 'project-selector-card active wearable' : 'project-selector-card wearable'} onClick={() => { setProject('wearable'); setTab('wearable') }} aria-pressed={project === 'wearable'}>
+        <span className="project-selector-icon"><Cpu size={22}/></span><span className="project-selector-copy"><small>PROJEKT 02 · KI & HARDWARE</small><strong>AI WEARABLE</strong><em>Tragbarer KI-Begleiter mit Mikrofon, Speicher und Bluetooth.</em></span><span className="project-selector-arrow">↗</span>
+      </button>
+    </div>
     <div className="project-workbench-heading">
-      <div><span className="eyebrow">INTERAKTIVER PROJEKTARBEITSPLATZ</span><h2>{tab === 'wearable' ? 'Dein AI Wearable entwickeln' : 'Baue deinen LoRa Messenger'}</h2><p>{tab === 'wearable' ? 'Ein kompakter KI-Begleiter, der Sprache erfasst und daraus persönliche Erinnerungen macht – inspiriert von Friend und Omi.' : 'Von der Idee über den ersten Funkversuch bis zum eigenen Handgerät. Alle Werkzeuge an einem Ort.'}</p></div>
-      <div className="project-progress-ring"><strong>{completed}%</strong><span>Projektplan</span></div>
+      <div><span className="eyebrow">{project === 'wearable' ? 'PROJEKT 02 · AI WEARABLE' : 'PROJEKT 01 · MESSAGES · OFF-GRID'}</span><h2>{project === 'wearable' ? 'Dein AI Wearable entwickeln' : 'Deinen Off-Grid Messenger entwickeln'}</h2><p>{project === 'wearable' ? 'Ein kompakter KI-Begleiter, der Sprache erfasst und daraus persönliche Erinnerungen macht.' : 'Ein eigenständiges Funk-Messengersystem für Nachrichten ohne WLAN oder Mobilfunk.'}</p></div>
+      {project === 'messages' && <div className="project-progress-ring"><strong>{completed}%</strong><span>Projektplan</span></div>}
     </div>
 
     {tab !== 'wearable' && <div className="project-version-cards">
@@ -73,12 +82,11 @@ export default function ProjectWorkbench({ onOpenAcademy, onOpenComponents }: Pr
       <article><span>VERSION 03</span><h3>Professioneller Nachbau</h3><strong>Preis offen</strong><p>Eigene Platine, robustes Gehäuse und Produktreife.</p><small>Schwierigkeit 7/10</small></article>
     </div>}
     {tab !== 'wearable' && <div className="project-note project-meshtastic-note"><b>Software-Strategie:</b> Wir starten mit <a href="https://meshtastic.org/" target="_blank" rel="noreferrer">Meshtastic</a> als Open-Source-Basis. Erst wenn zwei Geräte zuverlässig kommunizieren, entwickeln wir schrittweise unsere eigene Retro-Oberfläche und prüfen, welche Firmware-Anpassungen sinnvoll sind. Kosten sind grobe Planwerte und hängen stark von Board, Display, Akku, Gehäuse und Versand ab.</div>}
-    <div className="project-tabs" role="tablist" aria-label="Projektbereiche">
+    {project === 'messages' && <div className="project-tabs" role="tablist" aria-label="Bereiche von Messages Off-Grid">
       <button type="button" role="tab" aria-selected={tab === 'plan'} className={tab === 'plan' ? 'active' : ''} onClick={() => setTab('plan')}><Wrench size={16}/> Plan & Material</button>
       <button type="button" role="tab" aria-selected={tab === 'messages'} className={tab === 'messages' ? 'active' : ''} onClick={() => setTab('messages')}><Radio size={16}/> Nachrichten testen</button>
       <button type="button" role="tab" aria-selected={tab === 'lab'} className={tab === 'lab' ? 'active' : ''} onClick={() => setTab('lab')}><FlaskConical size={16}/> Virtuelle Werkbank</button>
-      <button type="button" role="tab" aria-selected={tab === 'wearable'} className={tab === 'wearable' ? 'active' : ''} onClick={() => setTab('wearable')}><Radio size={16}/> AI Wearable</button>
-    </div>
+      </div>}
 
     {tab === 'plan' && <div className="project-tool-grid">
       <section className="project-tool-card project-wide">
