@@ -59,6 +59,7 @@ export default function MicrocontrollerLessonExperience({sections}:Props) {
     {mode==='interactive'?<section className="lesson-interactive-panel">
       <div className="lesson-panel-kicker">ABSCHNITT {String(active+1).padStart(2,'0')} VON {String(sections.length).padStart(2,'0')}</div>
       <h2>{section.heading.replace(/^\d+\.\s*/,'')}</h2>
+      <p className="classroom-explanation">{section.body}</p>
       {active===0?<div className="mcu-demo"><div className="mcu-demo-title"><Zap size={17}/> Das Grundprinzip</div><div className="mcu-flow"><span>INPUT</span><b>→</b><strong>MCU<br/><small>Programm</small></strong><b>→</b><span>OUTPUT</span></div><p>Ein Mikrocontroller liest Eingaben, verarbeitet sie und steuert Ausgänge.</p></div>:active===1?<div className="mcu-demo"><div className="mcu-demo-title">XIAO nRF52840 Sense im Überblick</div><div className="xiao-board"><div className="xiao-pin-side">{['D0','D1','D2','D3','D4','D5'].map(p=><span key={p}>{p}</span>)}</div><div className="xiao-chip">XIAO<br/><b>nRF52840</b><small>SENSE</small></div><div className="xiao-pin-side">{['D10','D9','D8','D7','D6','3V3'].map(p=><span key={p}>{p}</span>)}</div></div><p>11 GPIO · 6 ADC · BLE · IMU + PDM-Mikrofon (Sense). Alle GPIOs mit 3,3-V-Logik.</p></div>:active===2?<GpioPlayground/>:active===3?<BlinkDemo/>:<SensorDemo/>}
       <div className="lesson-interactive-takeaway"><Lightbulb size={17}/><span>{section.takeaway}</span></div>
       {section.example&&<div className="lesson-example"><b>Praxisbeispiel</b><p>{section.example}</p></div>}
