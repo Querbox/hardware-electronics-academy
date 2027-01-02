@@ -142,7 +142,7 @@ function Voltage3DModel() {
     <p>Wie eine Kugel auf einer Rampe einen Höhenunterschied erlebt, beschreibt Spannung einen elektrischen Unterschied zwischen zwei Punkten. Die Kugel ist nur ein Vergleich – Elektronen rollen nicht wie Kugeln durch das Kabel.</p>
   </div>
 }
-\nfunction VoltageVisual() {
+function VoltageVisual() {
   const [energy, setEnergy] = useState(6)
   const [charge, setCharge] = useState(2)
   const voltage = energy / charge
