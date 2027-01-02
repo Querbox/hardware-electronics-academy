@@ -853,3 +853,77 @@ footer span { color: #84909d; }
   .lab-hub .experiment-result strong { font-size: 28px; }
   .lab-hub .simulator-launch-heading h3 { font-size: 22px; }
 }
+
+
+/* AI Wearable project: switch the inherited dark project panels to an accessible light theme */
+.wearable-project .project-workbench-heading {
+  background: #fff;
+  border: 1px solid #e1e7ef;
+  border-radius: 15px;
+  padding: 24px;
+  color: #17212b;
+}
+.wearable-project .project-workbench-heading .eyebrow { color: #64748b; }
+.wearable-project .project-workbench-heading h2 { color: #17212b; }
+.wearable-project .project-workbench-heading p { color: #526174; }
+.wearable-project .project-tool-card {
+  background: #fff;
+  color: #243244;
+  border: 1px solid #e0e6ee;
+  box-shadow: 0 4px 16px rgba(27,45,75,.045);
+}
+.wearable-project .project-tool-title h3,
+.wearable-project .project-tool-card h3,
+.wearable-project .project-tool-card b { color: #1d2b3a; }
+.wearable-project .project-tool-title .eyebrow,
+.wearable-project .project-tool-card .eyebrow { color: #64748b; }
+.wearable-project .project-tool-card p,
+.wearable-project .project-tool-card li,
+.wearable-project .project-tool-card small,
+.wearable-project .project-tool-card .project-muted { color: #526174; }
+.wearable-project .project-tool-card .project-note {
+  background: #f3f6fa;
+  border-color: #e0e6ee;
+  color: #46566a;
+}
+.wearable-project .project-version-cards article {
+  background: #f7f9fc;
+  border-color: #dfe6ef;
+  color: #263445;
+}
+.wearable-project .project-version-cards article span { color: #64748b; }
+.wearable-project .project-version-cards article h3 { color: #25364a; }
+.wearable-project .project-version-cards article strong { color: #5268c8; }
+.wearable-project .project-version-cards article p,
+.wearable-project .project-version-cards article small { color: #526174; }
+.wearable-project .project-material {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+.wearable-project .project-material b { color: #243244; }
+.wearable-project .project-material small { color: #526174; }
+.wearable-project .project-material em { color: #5268c8; }
+.wearable-project .project-milestone {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #263445;
+}
+.wearable-project .project-milestone span { color: #263445; }
+.wearable-project .project-milestone small { color: #5268c8; }
+.wearable-project .project-troubleshooting details {
+  background: #f8fafc;
+  border-color: #e0e6ee;
+}
+.wearable-project .project-troubleshooting summary { color: #263445; font-size: 16px; }
+.wearable-project .project-troubleshooting details p { color: #526174; font-size: 16px; line-height: 1.65; }
+.wearable-project .project-selector-card.active.wearable { background: linear-gradient(130deg,#effaf7,#fff 75%); }
+.wearable-project .project-tool-card .project-feature-list li { color: #34445a; }
+@media (min-width: 801px) {
+  .wearable-project .project-tool-card p,
+  .wearable-project .project-tool-card li,
+  .wearable-project .project-material small,
+  .wearable-project .project-material b,
+  .wearable-project .project-milestone,
+  .wearable-project .project-milestone span,
+  .wearable-project .project-version-cards article p { font-size: 16px; line-height: 1.65; }
+}
