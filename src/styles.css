@@ -741,3 +741,55 @@ footer span { color: #84909d; }
 @media (max-width: 760px) {
   .gamification-panel .gamification-badges { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+
+/* Projects: clearly separate the two independent hardware projects */
+.project-selector {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+.project-selector-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e0e6ef;
+  border-radius: 14px;
+  background: #fff;
+  color: #263445;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(25,45,75,.035);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.project-selector-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(25,45,75,.08); }
+.project-selector-card.active.messages { border-color: #9aa9e7; background: linear-gradient(130deg,#f1f4ff,#fff 75%); box-shadow: 0 0 0 2px rgba(82,104,200,.08); }
+.project-selector-card.active.wearable { border-color: #83c9bb; background: linear-gradient(130deg,#effaf7,#fff 75%); box-shadow: 0 0 0 2px rgba(54,158,135,.08); }
+.project-selector-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+  background: #edf1ff;
+  color: #5268c8;
+}
+.project-selector-card.wearable .project-selector-icon { background: #e5f6f1; color: #238a76; }
+.project-selector-copy { display: grid; gap: 5px; min-width: 0; }
+.project-selector-copy small { color: #718096; font-size: 10px; font-weight: 750; letter-spacing: .9px; }
+.project-selector-copy strong { color: #1d2b3a; font-size: 16px; line-height: 1.3; }
+.project-selector-copy em { color: #647181; font-size: 12px; line-height: 1.5; font-style: normal; }
+.project-selector-arrow { margin-left: auto; align-self: flex-start; color: #7d8ba0; font-size: 18px; }
+.project-workbench-heading { margin-top: 6px; }
+.project-workbench-heading h2 { font-size: 25px; }
+.project-workbench-heading p { max-width: 68ch; font-size: 14px; line-height: 1.65; }
+@media(max-width:700px) {
+  .project-selector { grid-template-columns: 1fr; gap: 9px; }
+  .project-selector-card { padding: 14px; }
+  .project-selector-copy strong { font-size: 15px; }
+  .project-workbench-heading h2 { font-size: 21px; }
+}
