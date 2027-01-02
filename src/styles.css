@@ -1598,3 +1598,84 @@ footer span { color: #84909d; }
 @media (max-width: 760px) {
   .lesson-interactive-panel { scroll-margin-top: 68px; }
 }
+
+/* Readability fixes for the Ohm's law experiment and other visual demos */
+.interactive-demo {
+  color: #263445;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.interactive-demo > p,
+.interactive-demo .demo-observation {
+  color: #43536a;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.interactive-demo .demo-heading {
+  color: #304b86;
+  font-size: 17px;
+  font-weight: 800;
+}
+.interactive-demo .demo-controls label {
+  color: #46566b;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.interactive-demo .demo-controls label b {
+  display: inline-block;
+  margin-left: 6px;
+  color: #263e72;
+  font-size: 17px;
+  font-weight: 800;
+}
+.interactive-demo input[type="range"] { min-height: 28px; }
+.interactive-demo .demo-result {
+  padding: 15px 17px;
+  border: 1px solid #34324f;
+  border-radius: 10px;
+  background: #222238;
+  color: #fff;
+}
+.interactive-demo .demo-result span {
+  color: #f0edff;
+  font-size: 15px;
+  font-weight: 750;
+}
+.interactive-demo .demo-result strong {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+.interactive-demo .demo-result small {
+  display: block;
+  margin-top: 5px;
+  color: #e0dcff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.interactive-demo .demo-bar {
+  height: 9px;
+  margin-top: 12px;
+  border-radius: 99px;
+  background: #dce3ee;
+  overflow: hidden;
+}
+.interactive-demo .demo-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#5268c8,#8b7cf0);
+}
+.interactive-demo .demo-observation {
+  margin-top: 9px;
+  color: #53647b;
+  font-size: 14px;
+}
+@media (min-width: 651px) {
+  .interactive-demo > p,
+  .interactive-demo .demo-observation { font-size: 16px; }
+  .interactive-demo .demo-controls label { font-size: 16px; }
+  .interactive-demo .demo-result span { font-size: 16px; }
+  .interactive-demo .demo-result small { font-size: 15px; }
+}
