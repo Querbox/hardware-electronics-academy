@@ -35,7 +35,11 @@ export default function CircuitSimulator() {
   const currentMa = useMemo(() => Math.max(0, (voltage - forwardVoltage) / resistance * 1000), [voltage, forwardVoltage, resistance])
   const resistanceLabel = resistance >= 1000 ? `${(resistance / 1000).toLocaleString('de-DE', { maximumFractionDigits: 2 })} kΩ` : `${resistance} Ω`
   const resistorPower = currentMa * currentMa * resistance / 1000000
+  const resistorVoltage = currentMa > 0 ? voltage - forwardVoltage : 0
+  const ledPowerMw = currentMa * forwardVoltage
+  const resistorPowerRating = resistorPower <= 0.125 ? '0,125 W' : resistorPower <= 0.25 ? '0,25 W' : resistorPower <= 0.5 ? '0,5 W' : 'über 0,5 W'
   const ledState = currentMa > 0 && currentMa <= 20 ? 'lit' : 'off'
+  const circuitStatus = currentMa <= 0 ? 'Kein LED-Strom: Prüfe Versorgung und Flussspannung.' : currentMa > 20 ? 'Achtung: Der Modellstrom liegt über 20 mA. Widerstand erhöhen oder Versorgung reduzieren.' : resistorPower > 0.25 ? 'Achtung: Die berechnete Widerstandsleistung übersteigt 0,25 W. Verwende einen ausreichend dimensionierten Widerstand.' : 'Modellbetrieb innerhalb des eingestellten 20-mA-Zielbereichs. Bauteildaten trotzdem prüfen.'
   const [answer, setAnswer] = useState<'double' | 'half' | 'same' | null>(null)
 
   function toggleComplete() {
@@ -95,9 +99,9 @@ export default function CircuitSimulator() {
           <input aria-label="Vorwiderstand" type="range" min="220" max="2200" step="10" value={resistance} onChange={event => setResistance(Number(event.target.value))}/>
           <label><span>Angenommene LED-Flussspannung</span><b>{forwardVoltage.toLocaleString('de-DE')} V</b></label>
           <input aria-label="LED-Flussspannung" type="range" min="1.6" max="3.2" step="0.1" value={forwardVoltage} onChange={event => setForwardVoltage(Number(event.target.value))}/>
-          <div className="experiment-result"><span>Berechneter Strom</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I ≈ (U − U_F) / R</small><span className="experiment-power-label">Widerstandsleistung</span><b className="experiment-power-value">{resistorPower.toFixed(3).replace('.', ',')} W</b></div>
+          <div className="experiment-result"><span>Berechneter Strom</span><strong>{currentMa.toFixed(2).replace('.', ',')} mA</strong><small>I ≈ (U − U_F) / R</small><div className="experiment-metrics"><div><span>Spannung am Widerstand</span><b>{resistorVoltage.toFixed(2).replace('.', ',')} V</b></div><div><span>LED-Leistung (Modell)</span><b>{ledPowerMw.toFixed(1).replace('.', ',')} mW</b></div><div><span>Widerstandsleistung</span><b>{resistorPower.toFixed(3).replace('.', ',')} W</b></div><div><span>Vergleichs-Nennleistung</span><b>{resistorPowerRating}</b></div></div><p className={currentMa > 20 || resistorPower > 0.25 ? 'experiment-status warning' : 'experiment-status'}>{circuitStatus}</p></div>
           <button type="button" className="experiment-reset" onClick={() => { setVoltage(5); setResistance(330); setForwardVoltage(2); setAnswer(null) }}><RotateCcw size={14}/> Ausgangswerte wiederherstellen</button>
-          <div className="experiment-caution"><Info size={15}/><span>Vereinfachtes Modell: Die LED wird mit einer festen Flussspannung angenähert. Prüfe bei realen Bauteilen immer Datenblatt, zulässigen Strom und Widerstandsleistung. Diese Rechnung ersetzt keine Bauteilauslegung.</span></div>
+          <div className="experiment-caution"><Info size={15}/><span>Vereinfachtes Gleichstrommodell: Die LED wird mit einer festen Flussspannung angenähert; reale LEDs haben eine nichtlineare Kennlinie und ihre Flussspannung hängt vom Strom und der Temperatur ab. Der Vergleich mit 20 mA und 0,25 W ist nur eine Lernorientierung, keine Freigabe für konkrete Bauteile. Prüfe stets die Datenblätter, Grenzwerte und Temperaturbedingungen.</span></div>
         </aside>
       </div>
 
